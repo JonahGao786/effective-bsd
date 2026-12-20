@@ -31,7 +31,8 @@ from FormalConjectures/Wikipedia/CongruentNumber.lean.
 Copyright 2025 The Formal Conjectures Authors, Apache-2.0.
 https://github.com/google-deepmind/formal-conjectures/blob/70ff9daba9339d32f1b828ba453acad1ed4defbb/FormalConjectures/Wikipedia/CongruentNumber.lean
 
-lean/A1 includes source from Jack McCarthy's fork of Elliot Glazer's
+lean/A1 and lean/A3/Transfer.lean include source from
+Jack McCarthy's fork of Elliot Glazer's
 diophantine-z-q project, licensed under Apache-2.0. For a mapping
 of sources, contributors and changes see lean/A1/NOTICE.md.
 https://github.com/Deicyde/diophantine-z-q/tree/498e451f0c602c018d511593813d702197048412

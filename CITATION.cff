@@ -5,11 +5,11 @@ type: software
 authors:
   - family-names: GAO
     given-names: MINGZE
-version: "0.3.0"
+version: "0.4.0"
 date-released: 2026-12-20
 license: Apache-2.0
 repository-code: "https://github.com/JonahGao786/effective-bsd"
-url: "https://github.com/JonahGao786/effective-bsd/releases/tag/v0.3.0"
+url: "https://github.com/JonahGao786/effective-bsd/releases/tag/v0.4.0"
 keywords:
   - elliptic curves
   - Mordell-Weil rank
@@ -18,19 +18,23 @@ keywords:
   - descent
   - genus one
 abstract: >-
-  This version implements a terminating rank search over the rationals
-  using rigorous central derivative enclosures and independent point
-  classes modulo doubling. It includes six rank certificates, signed
-  Tunnell counts and two algorithms for computing an interval of inputs.
+  This version implements two analytic rank searches over the rationals
+  using rigorous enclosures and independent point classes modulo
+  doubling. One uses signed conductors and has six example certificates.
+  The other uses only good traces and has two examples. It also includes
+  signed Tunnell counts and two algorithms for an interval of inputs.
   Counting distinct rational classes and comparing consecutive Selmer
   orders certifies the rank and recovers the abstract primary part of
   the Tate-Shafarevich group at a specified prime. The paper supplies
   termination proofs using the announced OpenAI Family 386 results,
   which already state the two headline consequences over the rationals.
   Further results cover generators, saturation, regulators, torsors and
-  triangles with a prescribed rational cosine. Local Lean proofs verify
-  central zeros for the classes 5, 6 and 7 modulo 8 and derive the
-  triangle statement from the upstream rank lower bound. The Lean
-  formalization is partial and excludes the proofs of the Family 386
+  triangles with a prescribed rational cosine. Lean proves Turing
+  decidability of the triangle problem given the pinned rank theorem,
+  using a uniform approximation to the central value. It proves that an
+  executable Lean solver terminates and gives the correct answer under
+  the same premise. It also verifies point and doubling algorithms and
+  several rank reductions.
+  The formalization is partial and excludes the proofs of the Family 386
   inputs. This preprint has not been peer reviewed.
   Mathematical proof and Lean formalization by GPT-6.3 Astra in Codex

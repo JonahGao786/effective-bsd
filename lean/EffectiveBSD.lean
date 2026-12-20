@@ -1,9 +1,11 @@
 /-
 Copyright (c) 2026 MINGZE GAO. Released under the Apache 2.0 license.
 -/
-import EffectiveBSD.Search
-import EffectiveBSD.Triangles
-import EffectiveBSD.Witness
+import A3.Decide
+import A3.Tail
 import EffectiveBSD.Generation
-import Family386.Residue
-import Family386.Semidecision
+import EffectiveBSD.GoodEuler.FormalProduct
+import EffectiveBSD.Kummer.PrimeSearch
+import EffectiveBSD.Kummer.RationalRank
+import EffectiveBSD.RationalPoints.PointChecks
+import Executable.Decide

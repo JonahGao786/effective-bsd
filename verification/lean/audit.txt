@@ -186,3 +186,232 @@ EffectiveBSD.Descent.generation_bound.{u_1} {G : Type u_1} [AddCommGroup G] (S :
 1
 some 2
 none
+EffectiveBSD.A3.central_enclosures :
+  ∃ q,
+    Computable q ∧
+      ∀ (d k : ℕ),
+        Squarefree d →
+          ∀ (F : ℂ → ℂ),
+            OAI.NumberTheory.EllipticRank.IsLFunction (ZInQ.shortCurve (-↑d ^ 2)) F →
+              ‖F 1 - (q (d, k)).val‖ ≤ 1 / (↑k + 1)
+EffectiveBSD.A3.central_truncation {d : ℕ} (hsq : Squarefree d) {F : ℂ → ℂ}
+  (hF : OAI.NumberTheory.EllipticRank.IsLFunction (ZInQ.shortCurve (-↑d ^ 2)) F) (n : ℕ) :
+  ‖F 1 - A3.finiteValue d n‖ ≤ 36 * ↑(A3.modulus d) * (↑(A3.modulus d) + 1) / 2 ^ (2 * n ^ 2)
+EffectiveBSD.A3.semidecision :
+  ∃ T,
+    Computable₂ T ∧
+      ∀ (d : ℕ),
+        Squarefree d →
+          ∀ (F : ℂ → ℂ),
+            OAI.NumberTheory.EllipticRank.IsLFunction (ZInQ.shortCurve (-↑d ^ 2)) F → ((∃ k, T d k = true) ↔ F 1 ≠ 0)
+EffectiveBSD.computable_congruent_of_central_criterion
+  (h :
+    ∀ (d : ℕ),
+      0 < d →
+        Squarefree d →
+          ∃ L, OAI.NumberTheory.EllipticRank.IsLFunction (congruentCurve d) L ∧ (CongruentNumber d ↔ L 1 = 0)) :
+  ComputablePred CongruentNumber
+EffectiveBSD.computable_congruent_direct_of_bsd (bsd : OAI.NumberTheory.BSD.MainStatement) :
+  ComputablePred CongruentNumber
+EffectiveBSD.computable_congruent_of_bsd (bsd : OAI.NumberTheory.BSD.MainStatement) : ComputablePred CongruentNumber
+EffectiveBSD.RationalPoints.repaired_surjective (E : WeierstrassCurve ℚ) [hE : E.IsElliptic] :
+  ∃ c, RationalPoints.curve (RationalPoints.repair c) = E
+EffectiveBSD.RationalPoints.points_surjective (c : RationalPoints.Model) : Function.Surjective (RationalPoints.points c)
+EffectiveBSD.RationalPoints.D_iff (c : RationalPoints.Model) (i j : ℕ) :
+  RationalPoints.D c (i, j) = true ↔ ∃ Q, 2 • Q = RationalPoints.points c i - RationalPoints.points c j
+EffectiveBSD.RationalPoints.computable_D : Computable₂ RationalPoints.D
+EffectiveBSD.RationalPoints.computable_twoCard : Computable fun c => Nat.card ↥(RationalPoints.twoKernel c)
+EffectiveBSD.GoodEuler.localPolynomial_good {m : RationalPoints.Model} {p : ℕ} [Fact (Nat.Prime p)]
+  (h : GoodEuler.excluded (GoodEuler.integralize m) p = false) :
+  WeierstrassCurve.localPolynomial ℤ_[p] ((RationalPoints.curve m).baseChange ℚ_[p]) =
+    1 - Polynomial.C (GoodEuler.traceCode (GoodEuler.integralize m) p).val * Polynomial.X +
+      Polynomial.C ↑p * Polynomial.X ^ 2
+EffectiveBSD.GoodEuler.prim_goodCoeff : Primrec₂ GoodEuler.goodCoeff
+EffectiveBSD.GoodEuler.goodCoeff_eulerProduct (m : RationalPoints.Model) (n : ℕ) :
+  (GoodEuler.goodCoeff m n).val = (GoodEuler.incompleteEuler m) n
+SAV.AbVar.pointSel_eq_zero {k : Type} [Field k] (A : SAV.AbVar k) (K : Type) [Field K] [Algebra k K] {n : ℕ}
+  [NumberField K] [CharZero k] [SAV.PowAPI] (hn : 0 < n) (P : A.Point K) : (A.pointSel K hn) P = 0 ↔ ∃ Q, n • Q = P
+SAV.AbVar.toSha_eq_zero {k : Type} [Field k] (A : SAV.AbVar k) (K : Type) [Field K] [Algebra k K] {n : ℕ}
+  [NumberField K] [CharZero k] [SAV.PowAPI] (hn : 0 < n) (x : ↥(A.Sel K n)) :
+  (A.toSha K n) x = 0 ↔ ∃ P, (A.pointSel K hn) P = x
+SAV.AbVar.mem_range_toSha {k : Type} [Field k] (A : SAV.AbVar k) (K : Type) [Field K] [Algebra k K] {n : ℕ}
+  [NumberField K] [CharZero k] [SAV.PowAPI] (hn : 0 < n) (x : ↥(A.Sha K)) : x ∈ (A.toSha K n).range ↔ n • x = 0
+EffectiveBSD.Kummer.card_sel {k : Type} [Field k] [NumberField k] (A : SAV.AbVar k) (K : Type) [Field K] [NumberField K]
+  [Algebra k K] [Module.Finite ℤ (A.Point K)] {n : ℕ} (hn : 0 < n) :
+  Nat.card ↥(A.Sel K n) =
+    n ^ Module.finrank ℤ (A.Point K) * Nat.card ↥(Kummer.killed (A.Point K) n) *
+      Nat.card ↥(Kummer.killed (↥(A.Sha K)) n)
+EffectiveBSD.Kummer.rank_iff_threshold {k : Type} [Field k] [NumberField k] (A : SAV.AbVar k) (K : Type) [Field K]
+  [NumberField K] [Algebra k K] [Module.Finite ℤ (A.Point K)] [Finite ↥(A.Sha K)] (r : ℕ) :
+  Module.finrank ℤ (A.Point K) = r ↔
+    ∃ e,
+      have n := 2 ^ (e + 1);
+      Kummer.selBound A K n = r ∧ ∃ u, Kummer.Separate n u
+EffectiveBSD.Kummer.step_sound {k : Type} [Field k] [NumberField k] (A : SAV.AbVar k) (K : Type) [Field K]
+  [NumberField K] [Algebra k K] [Module.Finite ℤ (A.Point K)] {p j c : ℕ} (hp : Nat.Prime p) (u : Fin c → A.Point K)
+  (hu : Kummer.Separate p u) (h : Kummer.Step A K p j c) :
+  Kummer.rankFromStep A K p j = Module.finrank ℤ (A.Point K) ∧
+    Kummer.primaryFromStep A K p j = Nat.card ↥(AddCommGroup.primaryComponent (↥(A.Sha K)) p)
+EffectiveBSD.Kummer.computable_rank_primary {k : Type} [Field k] [NumberField k] (K : Type) [Field K] [NumberField K]
+  [Algebra k K] {α : Type} [Primcodable α] (F : α → SAV.AbVar k) (p : α → ℕ) (hc : Computable p)
+  (hp : ∀ (x : α), Nat.Prime (p x)) [∀ (x : α), Module.Finite ℤ ((F x).Point K)]
+  [∀ (x : α), Finite ↥(AddCommGroup.primaryComponent (↥((F x).Sha K)) (p x))] (points : (x : α) → ℕ → (F x).Point K)
+  (hpoints : ∀ (x : α), Function.Surjective (points x)) (D : α → ℕ × ℕ → Bool) (hD : Computable₂ D)
+  (hd : ∀ (x : α) (i j : ℕ), D x (i, j) = true ↔ ∃ y, p x • y = points x i - points x j)
+  (ht : Computable₂ fun x j => Nat.card ↥(Kummer.killed ((F x).Point K) (p x ^ j)))
+  (hs : Computable₂ fun x j => Nat.card ↥((F x).Sel K (p x ^ j))) :
+  Computable fun x =>
+    (Module.finrank ℤ ((F x).Point K), Nat.card ↥(AddCommGroup.primaryComponent (↥((F x).Sha K)) (p x)))
+EffectiveBSD.Kummer.affine_fg_of_upper (upper : OAI.NumberTheory.EllipticRank.Upper) (E : WeierstrassCurve ℚ)
+  (hE : E.IsElliptic) : Module.Finite ℤ E.toAffine.Point
+EffectiveBSD.Kummer.computable_code_rank_of_windows (bsd : OAI.NumberTheory.BSD.MainStatement)
+  (v : RationalPoints.Model → ℕ × ℕ → Kummer.Window) (hv : Computable₂ v)
+  (h :
+    ∀ (c : RationalPoints.Model) (L : ℂ → ℂ),
+      OAI.NumberTheory.EllipticRank.IsLFunction (RationalPoints.curve (RationalPoints.repair c)) L →
+        ∃ d, d ≠ 0 ∧ ∀ (a : ℕ), Kummer.Encloses (iteratedDeriv a (Kummer.completed d L) 1) fun i => v c (a, i)) :
+  Computable Kummer.codeRank
+EffectiveBSD.Kummer.computable_code_rank_of_selmer (F : RationalPoints.Model → SAV.AbVar ℚ)
+  (comparison :
+    ∀ (c : RationalPoints.Model), Nonempty (RationalPoints.Points (RationalPoints.repair c) ≃+ (F c).Point ℚ))
+  (mw : SAV.MW) (sha : SAV.ShaFinite) (hs : Computable₂ fun c j => Nat.card ↥((F c).Sel ℚ (2 ^ j))) :
+  Computable Kummer.codeRank
+'EffectiveBSD.A3.central_truncation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.A3.scaled_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.A3.gaussLambda_central' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.A3.approx_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.A3.value_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.A3.central_enclosures' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.A3.semidecision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.computable_congruent_of_central_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.computable_congruent_direct_of_bsd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.exists_centralExclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.computable_congruent_of_bsd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.RationalPoints.prim_repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.RationalPoints.repaired_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.RationalPoints.points_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.RationalPoints.prim_pointCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.RationalPoints.Represents.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.RationalPoints.Quartic.exists_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.RationalPoints.half_abscissa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.RationalPoints.ordinate_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.RationalPoints.halfTest_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.RationalPoints.D_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.RationalPoints.computable_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.RationalPoints.twoCount_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.RationalPoints.computable_twoCard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.GoodEuler.prim_integralize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.GoodEuler.integralize_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.GoodEuler.integralize_delta_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.GoodEuler.prim_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.GoodEuler.excluded_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.GoodEuler.prim_pointCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.GoodEuler.prim_traceCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.GoodEuler.pointCount_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.GoodEuler.traceCode_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.GoodEuler.integral_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.GoodEuler.good_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.GoodEuler.localPolynomial_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.GoodEuler.prim_goodCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.GoodEuler.goodCoeff_eulerProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAV.AbVar.pointSel_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAV.AbVar.toSha_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAV.AbVar.mem_range_toSha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SAV.AbVar.kummerQuot_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.index_multiples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.card_sel_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.card_sel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.finite_sel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.rank_isLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.rank_isLeast_dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.prime_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.selBound_eq_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.dimension_eq_rank_of_not_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.rank_isLeast_dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.certificate_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.certificate_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.rank_iff_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.threshold_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.coarse_threshold_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.threshold_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.rank_iff_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.rank_iff_coarse_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.level_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.level_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.rank_iff_dyadic_of_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.rank_iff_seen_of_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.primary_eq_of_plateau' depends on axioms: [propext, Quot.sound]
+'EffectiveBSD.Kummer.primary_eq_of_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.killed_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.card_sel_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.step_primary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.step_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.step_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.step_seen_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.rank_primary_iff_step_of_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.rank_ge_iff_separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.initialClasses_exhaust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.distinctCount_initialClasses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.computable_initialClasses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.sel_order_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.sel_order_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.models_dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.models_dyadic_of_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.search_eq_rank_of_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.computable_rank_of_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.computable_rank_of_division' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.computable_affine_rank_of_selmer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.order_eq_affine_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.positive_affine_rank_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.positive_affine_rank_of_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.rank_isLeast_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.affine_rank_iff_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.affine_rank_iff_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.computable_affine_rank_of_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.primrec_natLog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.primrec_primeStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.stepInput_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.stepInput_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.stepInput_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.computable_rank_primary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.primrec_detects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.detects_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.computable_affine_rank_of_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.separate_le_of_rank_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.finite_quotient_of_rank_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.affine_fg_of_rank_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.affine_fg_of_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.affine_fg_of_bsd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.computable_affine_rank_of_isLeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.primrec_excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.excludes_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.excludes_eventually_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.completionFactor_at_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.rank_isLeast_completed_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.computable_affine_rank_of_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.codeRank_of_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.codeRank_ofCurve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.computable_code_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.computable_code_rank_of_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.computable_code_rank_of_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Kummer.computable_code_rank_of_selmer' depends on axioms: [propext, Classical.choice, Quot.sound]
+def EffectiveBSD.Executable.solve : ℕ → Option Bool :=
+fun n => Executable.loop (Executable.stage n) 0
+EffectiveBSD.Executable.solve_iff (bsd : OAI.NumberTheory.BSD.MainStatement) (n : ℕ) :
+  Executable.solve n = some true ↔ CongruentNumber n
+EffectiveBSD.Executable.solve_eq (bsd : OAI.NumberTheory.BSD.MainStatement) (n : ℕ) :
+  Executable.solve n = some (Executable.checked bsd n)
+'EffectiveBSD.Executable.piApprox_err' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Executable.expPi_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Executable.finiteDisk_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Executable.enclosure_err' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Executable.test_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Executable.positive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Executable.loop_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Executable.stage_terminates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Executable.checked_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Executable.solve_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Executable.solve_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Executable.solve_false_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Executable.test_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Executable.stage_correct' depends on axioms: [propext, Classical.choice, Quot.sound]

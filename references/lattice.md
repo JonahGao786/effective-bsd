@@ -67,6 +67,10 @@ The [decision procedure](../algorithms/triangle_search.py) first computes $n=dk^
 
 Stage $j\ge0$ visits the new values of $u$ up to $64\cdot2^j$. Upon finding a witness it returns the actual sides. Otherwise it computes the interval at $h=12+2j$ and returns a negative answer only if zero is excluded. Each stage is finite. By the triangle–rank equivalence and (R), the central value vanishes exactly for an affirmative instance. In that case a witness eventually occurs. Otherwise a sufficiently narrow interval excludes zero. Positive records can be checked by the two equations and positivity alone. Negative records are verified by recomputing the interval.
 
+## Relation to the Lean proofs
+
+[The formal lattice tail](../lean/A3/Tail.lean) bounds the same omitted sums. [The interpreter search](executable.md) uses this bound with direct rational disks. The grouped Python evaluator and its optimizations are separate implementations.
+
 ## Cross-checks
 
 The four unittest cases cover input checking, Jacobi values by independent enumeration of squares, phase bounds by identities, and intervals for 18 squarefree inputs across all six residue classes. The comparison uses the separate Euler and derivative algorithm, including inference of the signed conductor, and rescales its completed value by $2\pi/\sqrt N$. The two intervals intersect for every tested input at $h=24$. Tests include $34$ and $41$, whose signed levels have positive sign and whose central enclosures contain zero.

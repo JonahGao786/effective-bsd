@@ -1,33 +1,48 @@
-# Local proof record for version 0.3.0
+# Local proof record for version 0.4.0
 
-These checks concern the [local Lean project](../../lean/README.md). It uses Lean 4.34.1, revision `5045d0056413266e57c625dcd7c365b10e377c52`, and Mathlib revision `d13f23b723b8a846827a245b89c10fc7d3f11612`.
+The [source project](../../lean/README.md) uses Lean 4.34.1, revision `5045d0056413266e57c625dcd7c365b10e377c52`, and Mathlib revision `d13f23b723b8a846827a245b89c10fc7d3f11612`.
 
-## Scope
+## What was proved
 
-The [printed statements](audit.txt) include the actual cardinal rank, positive rational triangle predicate, minimal local factors, and Euler product. In particular, `congruent_curve_central_zero` has only the residue and squarefreeness premises. The following theorem is the geometric conclusion about all three residue classes.
+The [printed statements](audit.txt) include the actual rational triangle predicate, cardinal rank, minimal local factors and Euler product. In particular, the following three results connect computability, termination and correctness.
 
 ```lean
-EffectiveBSD.congruent_of_mod8_of_lower (lower : OAI.NumberTheory.BSD.Lower) {n : ℕ}
-  (h : n % 8 = 5 ∨ n % 8 = 6 ∨ n % 8 = 7) : EffectiveBSD.CongruentNumber n
+EffectiveBSD.computable_congruent_direct_of_bsd (bsd : OAI.NumberTheory.BSD.MainStatement) :
+  ComputablePred CongruentNumber
+
+EffectiveBSD.Executable.solve_eq (bsd : OAI.NumberTheory.BSD.MainStatement) (n : ℕ) :
+  Executable.solve n = some (Executable.checked bsd n)
+
+EffectiveBSD.Executable.solve_iff (bsd : OAI.NumberTheory.BSD.MainStatement) (n : ℕ) :
+  Executable.solve n = some true ↔ CongruentNumber n
 ```
 
-The explicit `lower` parameter remains. An axiom audit cannot discharge it. The two [pinned statement modules](../upstream/README.md) are part of the project. The optional integration file, comparator targets and the upstream rank and finiteness proofs are outside this check.
+The first result is a statement in Mathlib's theory of recursive functions. The independent program `solve : ℕ → Option Bool` takes no proof argument. Lean defines the unbounded search by `partial_fixpoint` with least-fixed-point semantics. The equation `solve_eq` proves that it returns a Boolean on every input under the displayed premise. The two correctness theorems characterize both outputs. The residue-class theorem `congruent_of_mod8_of_lower` still needs just the lower rank inequality. The central zero theorem for the squarefree residue classes needs neither inequality.
+
+An axiom report cannot discharge an explicit theorem argument. The [21 pinned modules](../upstream/README.md) include statements and parts of the upstream descent development. The upstream rank and finiteness proofs, comparator targets and optional integration files lie outside this replay. The rank algorithms in this version require additional effective inputs.
 
 ## Verification steps
 
 | Check | Result |
 | --- | --- |
-| [Source rebuild](rebuild.txt) | 40 modules built in a new project directory from sources, with nine pinned dependency packages reused |
-| [Axioms](audit.txt) | 86 theorem reports. One uses no axioms, the rest use subsets of `propext`, `Classical.choice`, `Quot.sound` |
-| [Proof extraction](export.txt) | 73,827 declarations including 57,497 theorems, with zero imports |
-| [Empty Lean kernel](check.txt) | All 73,827 types and all 86 selected proof terms matched |
-| [Fresh replay](fresh.txt) | `leanchecker --fresh -v EffectiveBSDProof` passed on the entire selected closure |
-| [Other checkers](external.txt) | lean4lean, Nanoda and con-leche on the exported proof data |
+| [Source rebuild](rebuild.txt) | 127 modules in a new project directory using nine pinned dependency packages |
+| [Axioms](audit.txt) | 219 reports. One uses no axioms, the rest use subsets of `propext`, `Classical.choice` and `Quot.sound` |
+| [Proof extraction](export.txt) | 107,009 declarations including 82,926 theorems, with zero imports |
+| [Empty Lean kernel](check.txt) | All 107,009 types and all 219 selected proof terms matched |
+| [Fresh replay](fresh.txt) | `leanchecker --fresh -v EffectiveBSDProof` passed on the selected closure |
+| [Other checkers](external.txt) | lean4lean, Nanoda and con-leche on exported proof data |
+| [Interpreter](solver.txt) | 18 inputs, one individual search stage and one interval comparison |
 
-The source hashes and proof checks in the rebuild transcript come from the same isolated run. The fresh replay here uses the dependency closure reachable from the 86 targets, including all their proof dependencies. It does not imply replay of every unused declaration in every transitive Mathlib import. The optional `--imports` mode of the rebuild script requests that larger check separately.
+The transcript joins the successful compilation steps in dependency order. During the isolated build we reviewed warnings in the pinned sources and corrected one numerical example in `Audit.lean` by first applying `Nat.unpair_pair`. On resumption we matched source hashes against the transcript and checked for the corresponding compiled modules in that build directory. The 13 style suggestions about local instances and one deprecation of `if_pos` come from unchanged upstream files. The rebuild script checks those diagnostics by location and fails on other source warnings.
 
-The original import-free object has SHA-256 `865d0251d2ba702ac82396aea7ed71d3c689167a062af828bf1a8c83ba12c8ff` on this Windows build. It contains 1,229 constructors and 321 recursors, grouped with their inductives for 72,277 lean4lean checks. The kernel regenerated 792 additional recursors. The completed object has 74,619 declarations. Its NDJSON round trip checked names, types and proof bodies, with the metadata normalization described in [the reproduction instructions](../../lean/README.md). Nanoda counts 74,619 declarations, while con-leche counts 72,277 grouped records. The direct object check uses the completed Lean object without the interchange representation. Hashes and counts for the separate steps appear in [the transcript](external.txt). The release distributes sources to regenerate the objects. Exact binary hashes may vary by platform.
+The closure includes all proof dependencies of the 219 selected targets. The optional `--imports` mode of the rebuild script requests a larger check including unused declarations in transitive imports. The release distributes sources to regenerate the objects. Binary hashes can vary by platform.
 
-## Execution comparison
+## Proof objects
+
+The import-free object on this Windows build has SHA-256 `f3a5567e07ac84a5341e1335f5fd551551491e6aaafd49a72769cf95381324ea`. Grouping its 1,785 constructors and 492 recursors with their inductives gives 104,732 lean4lean checks. The Lean kernel regenerated 1,115 additional recursors. The resulting 108,124 declarations include 82,926 theorems. The [exchange record](external.txt) gives separate hashes for the original object, the completed object and the NDJSON stream. The graph and direct-object checks resumed from the completed interchange check after a resource scheduling pause. The three data hashes and the con-leche executable hash were verified before and after those checks. See the [reproduction instructions](../../lean/README.md) for metadata normalization. Nanoda counts individual declarations. Con-leche counts grouped records both in the stream and in its independent reading of the completed object.
+
+## Execution comparisons
+
+The [decision program run](solver.txt) uses the modules built in the isolated directory. On the 17 positive inputs its answers agreed with an independent signed enumeration. At zero it returned false. For input 5 the first stage succeeded. For the squarefree kernel 1 the endpoints of an independently computed 32-bit interval both lie in the tested Lean disk. The wrapper, compiler and interpreter are used for execution. The mathematical proofs concern the definitions inside Lean.
 
 The [count comparison](comparison.txt) tests all 4,000 signed counts for 0 through 999 against independent integer boxes, and the 999 positive-input answers against Python. The comparison is retained from 0.2.0. The count modules and evaluation script are unchanged. To repeat, run `lake env lean Evaluate.lean > evaluation.txt` in the Lean directory, then `python -B -m scripts.check_lean_counts lean/evaluation.txt` at the repository root.

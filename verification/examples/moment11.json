@@ -1,0 +1,23 @@
+{
+  "abs_discriminant": 11,
+  "accuracy": 8,
+  "format": "effective-bsd-moment-1",
+  "independent_mod_two": [],
+  "model": [
+    "0",
+    "-1",
+    "1",
+    "0",
+    "0"
+  ],
+  "moment": {
+    "bits": 14,
+    "high": 606,
+    "low": 597
+  },
+  "omitted": [
+    11
+  ],
+  "rank": 0,
+  "two_torsion_order": 1
+}

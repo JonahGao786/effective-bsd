@@ -1,5 +1,5 @@
 name = "effectivebsd"
-version = "0.3.0"
+version = "0.4.0"
 defaultTargets = ["EffectiveBSD"]
 
 [leanOptions]
@@ -12,7 +12,8 @@ rev = "d13f23b723b8a846827a245b89c10fc7d3f11612"
 
 [[lean_lib]]
 name = "OAI"
-roots = ["OAI.NumberTheory.BSD.Statement", "OAI.NumberTheory.EllipticRank.Statement"]
+roots = ["OAI.NumberTheory.BSD.Statement", "OAI.NumberTheory.ShaAV.Selmer.Finite", "OAI.NumberTheory.RankCircuits.Analytic.HW.Reduction"]
+globs = ["OAI.+"]
 
 [[lean_lib]]
 name = "A1"
@@ -20,9 +21,19 @@ roots = ["A1.OAI"]
 globs = ["A1.+"]
 
 [[lean_lib]]
+name = "A3"
+roots = ["A3.Decide", "A3.Tail"]
+globs = ["A3.+"]
+
+[[lean_lib]]
 name = "Family386"
-roots = ["Family386.Residue"]
+roots = ["Family386.Residue", "Family386.Semidecision"]
 globs = ["Family386.+"]
+
+[[lean_lib]]
+name = "Executable"
+roots = ["Executable.Decide"]
+globs = ["Executable.+"]
 
 [[lean_lib]]
 name = "EffectiveBSD"

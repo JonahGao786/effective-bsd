@@ -21,12 +21,21 @@ def readTargets : IO (List Name) := do
       let n := (s.drop start.length).trimAscii.toString.toName
       if ts.contains n then throw <| IO.userError s!"Repeated audit target {n}"
       ts := n :: ts
-  let required := [`EffectiveBSD.computable_congruent_of_criterion,
+  let required := [`EffectiveBSD.Executable.solve_iff, `EffectiveBSD.Executable.solve_eq,
+    `EffectiveBSD.computable_congruent_of_criterion,
     `EffectiveBSD.computable_tunnellDecision, `EffectiveBSD.tunnellDecision_eq_true_of_mod8,
     `EffectiveBSD.Descent.computable_rank, `EffectiveBSD.Descent.Models.search_eq,
     `EffectiveBSD.Descent.sums_of_accepts, `EffectiveBSD.Descent.generation_bound,
     `EffectiveBSD.congruent_curve_central_zero, `EffectiveBSD.congruent_of_mod8_of_lower,
-    `EffectiveBSD.computable_congruent_of_centralExclusion, `EffectiveBSD.congruent_iff_rank]
+    `EffectiveBSD.computable_congruent_of_centralExclusion, `EffectiveBSD.congruent_iff_rank,
+    `EffectiveBSD.A3.central_enclosures, `EffectiveBSD.A3.central_truncation,
+    `EffectiveBSD.computable_congruent_direct_of_bsd, `EffectiveBSD.computable_congruent_of_bsd,
+    `EffectiveBSD.RationalPoints.computable_D, `EffectiveBSD.RationalPoints.computable_twoCard,
+    `EffectiveBSD.GoodEuler.localPolynomial_good, `EffectiveBSD.GoodEuler.goodCoeff_eulerProduct,
+    `SAV.AbVar.pointSel_eq_zero, `SAV.AbVar.toSha_eq_zero, `SAV.AbVar.mem_range_toSha,
+    `EffectiveBSD.Kummer.card_sel, `EffectiveBSD.Kummer.computable_rank_primary,
+    `EffectiveBSD.Kummer.computable_code_rank_of_windows,
+    `EffectiveBSD.Kummer.computable_code_rank_of_selmer]
   for n in required do
     unless ts.contains n do throw <| IO.userError s!"Missing audit target {n}"
   return ts.reverse

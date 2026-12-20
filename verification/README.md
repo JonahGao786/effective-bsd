@@ -9,7 +9,7 @@ python -B -m algorithms.fibers 0 0 0 -36 0 --height 20
 python -B -m algorithms.fibers 0 1 1 -2 0 --height 25
 ```
 
-There are 78 tests. The signed-box histograms count ordered triples in the original four forms. The series check multiplies a truncated product and a theta series using integers. The elliptic tests use independent point enumeration, a long-model tangent formula, models with rational 4-torsion and large coordinate changes. The descent tests generate finite group models with known ranks and prescribed primary factors. These tests exercise the stopping rule without making claims about Selmer orders of arithmetic examples.
+There are 86 tests. The signed-box histograms count ordered triples in the original four forms. The series check multiplies a truncated product and a theta series using integers. The elliptic tests use independent point enumeration, a long-model tangent formula, models with rational 4-torsion and large coordinate changes. The descent tests generate finite group models with known ranks and prescribed primary factors. These tests exercise the stopping rule without making claims about Selmer orders of arithmetic examples.
 
 ## Analytic rank
 
@@ -25,6 +25,19 @@ python -B -m scripts.check_ranks --all --orders --regenerate
 The short run checks ranks 0 through 3. The last command repeats the generator and verifier for ranks 0 through 5 and performs a second integration at two quadrature orders. The [recorded results](ranks.txt) include the highest derivatives tested. The largest conductor requires substantially more time. The two quadrature rules agreeing gives an independent numerical comparison for the integration. Their shared Fourier coefficients are checked separately on smaller conductors.
 
 For the [local data comparison](../references/local.md), download Cremona's tables as described there and run `python -B -m scripts.check_cremona path/to/tables`. The script checks both SHA-256 digests and requires assertions enabled. See [the results](cremona.txt). These files are optional external references. None of the algorithms reads a database.
+
+## Incomplete moments
+
+The [second rank method](../references/moments.md) uses only good traces. It neither takes a signed level as input nor solves for it. Check the two included certificates from the repository root.
+
+```sh
+python -B -m algorithms.moments --verify verification/examples/moment11.json 0 -1 1 0 0
+python -B -m algorithms.moments --verify verification/examples/moment37.json 0 0 1 -1 0
+python -B -m algorithms.moments --order 0 --bits 8 0 0 1 -1 0
+python -B -m unittest discover -s tests -p test_moments.py -v
+```
+
+The ranks are 0 and 1 respectively. The third command gives a zeroth moment interval containing zero and carries no rank conclusion by itself. The [cross-checks](../tests/test_moments.py) include derivatives through order six using the signed-level implementation, a check that no discarded prime is counted, and tampered certificates.
 
 ## Congruent numbers in batches
 

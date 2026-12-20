@@ -1,5 +1,13 @@
 # Release history
 
+## 0.4.0 · 2026-12-20
+
+* A Lean theorem proving Turing decidability of the rational right triangle predicate from the pinned BSD rank statement. Analytic nonvanishing is semidecided uniformly using complex Gaussian sums. The proof requires no Tunnell identity.
+* A separate executable Lean solver with a finite-stage termination theorem and proofs of correctness for both answers under that statement. The program combines rational disks with an integer triangle search.
+* Primitive recursive rational point and doubling algorithms, retained Euler coefficients and a formalization of the fixed-prime rank search with the actual finite Kummer maps. The residual rank hypotheses are listed in [STATUS.md](STATUS.md).
+* A second Python rank algorithm. The paper gives the good-prime Mellin method and a logarithmic quadrature with explicit error bounds. Two finite rank certificates and checks through six derivatives accompany it.
+* A source inventory for the 21 included Family 386 modules. The external inputs (R) and (F) are still outside the standalone proof audit.
+
 ## 0.3.0 · 2026-12-20
 
 * Lean proof of central vanishing for squarefree inputs in classes 5, 6 and 7 modulo 8 with the exact upstream Euler factors. A positive triangle for every input in those classes follows from the rank lower inequality as an explicit premise.
