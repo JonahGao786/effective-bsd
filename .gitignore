@@ -1,0 +1,14 @@
+.work/
+.venv/
+.lake/
+__pycache__/
+*.py[cod]
+*.olean*
+*.ilean
+*.log
+*.aux
+*.out
+*.toc
+*.synctex.gz
+tmp/
+dist/

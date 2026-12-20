@@ -1,0 +1,659 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,textwidth=154mm,textheight=237mm,centering]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[unicode,hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Finite certificates for Mordell-Weil rank and the congruent number problem},
+ pdfauthor={MINGZE GAO},pdfkeywords={elliptic curve, descent, congruent number, rank, torsor}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Sha}{\mathop{\mathrm{Sha}}\nolimits}
+\newcommand{\Sel}{\mathop{\mathrm{Sel}}\nolimits}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\pin}{25d68c071b4859f800ddbe07a3d51f37830104d2}
+\newcommand{\paperlink}[2]{\href{https://github.com/openai/math/blob/\pin/preprints/#1-December-19-2026/paper.pdf}{#2}}
+\setlength{\emergencystretch}{1.4em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\begin{document}
+\title[Finite certificates for rank and congruent numbers]{Finite certificates for Mordell--Weil rank\\
+and the congruent number problem}
+\author{MINGZE GAO}
+\date{20 December 2026. Version 0.1.0}
+\subjclass[2020]{Primary 11G05, 11G10. Secondary 11D25, 11Y16, 14G05}
+\keywords{Mordell--Weil rank, Selmer group, congruent number, genus one}
+\thanks{Mathematical derivations, writing and software assisted by OpenAI Codex.
+This preprint has not been peer reviewed.}
+\begin{abstract}
+For an abelian variety over a number field, count points distinct modulo
+doubling and compare this count with the ratio of two successive
+$2$-power Selmer orders. More than half the predicted number of classes
+certifies the rank and the order of the entire $2$-primary
+Tate--Shafarevich group. Finiteness of this primary group guarantees
+termination. We give a second stopping test over the rationals using
+central derivatives, and a finite-fiber decision procedure for torsors.
+For congruent numbers we spell out the signed counts in Tunnell's theorem
+and implement the test with integer arithmetic. The rank and finiteness
+inputs are the announced results of OpenAI, Family~386, whose rank paper
+already states the congruent number criterion and rank computability over
+the rationals.
+\end{abstract}
+\maketitle
+
+\section{Inputs and results}
+A rank lower bound often comes from computing a height determinant.
+We instead ask whether the difference of two exhibited points has a
+rational half. On a Weierstrass curve each comparison reduces to a
+quartic and a square test. This works even when the points generate
+a subgroup of unknown index.
+
+Write $G=A(K)$ for the group of a given abelian variety over a number
+field, $r=\rk G$ and $X=\Sha(A/K)$ for the kernel of localization on
+$H^1(K,A)$. Our two external inputs have different roles.
+\begin{itemize}
+\item[(R)] For every elliptic curve $E/\Q$,
+$\rk E(\Q)=\ord_{s=1}L(E,s)$ \cite[Theorem 1.1]{rank}.
+\item[(F)] For every $A/K$ as above, $X$ is finite
+\cite[Theorem 1.1]{finite}.
+\end{itemize}
+We cite these December 19 preprints at the revision in the bibliography.
+We have not independently verified their proofs. Statements using them
+are deductions from the indicated results. Neither the leading coefficient
+formula over $\Q$ nor a Riemann hypothesis is required.
+
+\begin{theorem}\label{main}
+There is a uniform search returning $r$ and $\#X[p^\infty]$ for a
+specified prime $p$. Every return is correct. It terminates if
+$X[p^\infty]$ is finite, in particular by \textup{(F)}. Its only point
+comparisons for the rank computation are tests of membership in $pG$.
+It uses the orders of finite Selmer groups and requires no maps between them.
+\end{theorem}
+
+For $p=2$ this gives an algebraic rank algorithm, hence a decision
+procedure for congruent numbers without modular forms. Over $\Q$ a
+separate proof uses (R) and no descent computation. The finite test of
+Tunnell is much better suited to numerical work on congruent numbers.
+
+\subsection*{Attribution}
+Tunnell \cite{tunnell} gave the conditional characterization.
+Stein \cite[Propositions 1.3 and 1.5]{stein} explained the analytic
+search and the passage from rank to generators. The two conclusions
+over $\Q$ already appear in \cite[Corollaries 16.7 and 16.9]{rank},
+including the analytic stopping argument. Effective descent and its
+conditional implications are classical \cite{poonen,heuristic,silverman}.
+The stabilization of Selmer images is discussed in
+\cite[Corollary 30.1]{finite}. We give a numerical stopping inequality,
+proofs of the finite tests it uses, and applications. We make no claim of
+priority for the underlying results or methods.
+
+\section{Finite classes and successive descent}\label{desc}
+\subsection{Effective data}
+Encode a number field by an irreducible polynomial over $\Q$ and
+elements in the power basis. Use reduced rational pairs with positive
+denominator. An abelian variety is supplied by a projective model,
+its origin and finite charts for its group law and inverse. We work on
+valid inputs. In dimension one the five coefficients of a nonsingular
+Weierstrass equation suffice. The identity and the group law are then
+effective by the chord and tangent formulas. Outputs are nonnegative
+integers in binary. All enumerations below use increasing bounds on
+finite codes, including the identity from the start. No step waits
+for a prescribed number of \emph{distinct} rational points.
+
+\begin{lemma}\label{fiber}
+For $m\ge1$, the set of $K$-solutions to $[m]Q=P$ can be listed
+exhaustively. Thus $T_m=\#G[m]$ and the relation $P-P'\in mG$
+are computable, uniformly in $m$.
+\end{lemma}
+\begin{proof}
+Multiplication by $m$ is finite \'etale in characteristic zero
+\cite[Theorem 8.2]{milne}. Its graph and a fiber are obtained by
+composing the charts and imposing equality in projective coordinates.
+In affine pieces express nonvanishing by adjoining an inverse.
+Each coordinate of the resulting finite scheme satisfies a nonzero
+univariate polynomial obtained by elimination. The unit ideal gives
+an empty piece. Otherwise factor these polynomials over $K$, enumerate
+the products of the lists of linear roots and retain the tuples
+satisfying all equations. Normalize projective points and remove
+duplicates. Apply this to $P=0$ and to $P-P'$.
+\end{proof}
+
+For example, complete the square and translate the abscissa to put a
+curve over $\Q$ in the form $y^2=x^3+ax+b$. For a finite target
+$(u,v)$ the possible abscissas $z$ of a half satisfy
+\begin{equation}\label{quartic}
+z^4-2az^2-8bz+a^2-4u(z^3+az+b)=0.
+\end{equation}
+Indeed this is the tangent formula for doubling after clearing
+denominators. Clear rational coefficients, separate zero roots, and
+apply the rational root theorem. For each candidate test both rational
+ordinates, discard zero ordinates and check the double including its
+sign. For the target at infinity use infinity and the rational roots
+of the cubic with ordinate zero. In particular, counting halves of
+the origin includes the origin itself.
+
+\subsection{The effective descent input}
+For $m\ge2$ use the Selmer group for multiplication by $m$. We invoke
+Poonen's algorithmic theorem \cite[\S9, Theorem 2]{poonen}
+for computing this finite group over number fields. Here is more detail
+on its uniformity. Compute the geometric $m$-torsion by the equations of
+Lemma~\ref{fiber} over a splitting field. Choose a finite set of places
+containing the infinite places, those over $m$, and all primes outside
+which the projective group model is smooth with good reduction.
+One may enlarge the set, clearing denominators in the model, group
+identities, chart covers and smoothness certificates. Outside the set
+the local Kummer condition is unramifiedness \cite[\S9]{poonen}.
+
+There is a finite search for the unramified candidates.
+For $M=A[m](\overline K)$, a crossed homomorphism $c$ together with the
+action $\rho$ gives a homomorphism $\sigma\mapsto(c(\sigma),\rho(\sigma))$
+to $M\rtimes\operatorname{Aut}(M)$. Outside the chosen set inertia acts
+trivially, so a class unramified there has $c$ zero on inertia.
+Its splitting extension has bounded degree and ramifies only in the set.
+Effective Hermite--Minkowski enumeration gives a finite list. Indeed
+the local different exponent is at most $e-1+v_L(e)$ for a local
+extension $L$ of ramification index $e$ (normalized valuation),
+giving a discriminant bound. Discard fields ramified outside the set. Take a common Galois compositum including
+the torsion field. Enumerate cocycles modulo coboundaries on this
+finite group. Inflation is injective since the kernel of the quotient
+map acts trivially on $M$. At the remaining places test the resulting
+twists for local points \cite[\S\S7--9]{poonen}. Equivalently solve
+$\sigma Q-Q=c(\sigma)$ on $A$ for the finite local decomposition
+group in the splitting extension. This suffices since $c$ is zero
+on the absolute subgroup fixing the extension. In a basis of the
+local extension these are polynomial conditions over the base
+completion. Local solubility is decidable over real closed, algebraically
+closed and $p$-adic fields.
+
+The Kummer exact sequence \cite[\S8, (3)]{poonen} gives
+\begin{equation}\label{kummer}
+0\longrightarrow G/mG\longrightarrow\Sel_m(A/K)
+ \longrightarrow X[m]\longrightarrow0.
+\end{equation}
+By Mordell--Weil, $G\simeq\Z^r\oplus U$ with $U$ finite. Counting
+kernel and cokernel of multiplication on $U$ gives
+\begin{equation}\label{sizes}
+\#(G/mG)=m^rT_m,\qquad
+\#\Sel_m(A/K)=m^rT_m\#X[m].
+\end{equation}
+No identification of $G[p]$ with a subgroup of $G/pG$ is needed.
+For example a point of order $p$ can itself have a rational $p$-division point.
+
+\subsection{A stopping inequality}
+Put $S_0=1$ and $S_j=\#\Sel_{p^j}(A/K)$ for $j\ge1$. Let $c_j$ count
+the classes in $G/pG$ met by the points of code length at most $j$
+together with the origin. Retain one representative of each class,
+testing differences by Lemma~\ref{fiber}. Then
+\[
+ c_j\le T_p p^r,\qquad c_j=T_p p^r\quad\text{for all sufficiently large }j,
+\]
+since this quotient is finite and every representative has a finite code.
+In fact any computable increasing sequence of finite lists exhausting
+$G$ works.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For $j=1,2,\ldots$ compute $c_j$ and $S_j$. Stop as soon as
+\begin{equation}\label{stop}
+                 p c_j S_{j-1}>T_p S_j.
+\end{equation}
+Return the integer $u$ determined by $p^u=S_j/S_{j-1}$ and the integer
+$S_j/(p^{ju}T_{p^j})$. All divisions and exponent extractions here
+are exact. Indeed, \eqref{sizes} gives
+\[
+ \frac{S_j}{S_{j-1}}=p^r
+ \frac{T_{p^j}}{T_{p^{j-1}}}
+ \frac{\#X[p^j]}{\#X[p^{j-1}]}.
+\]
+Both fractions on the right are indices of nested finite $p$-groups,
+hence powers of $p$ at least one. Thus $u\ge r$. If $u\ge r+1$,
+then $p c_j\le T_pp^{r+1}\le T_pp^u$, contradicting \eqref{stop}.
+Consequently $u=r$ and both indices are one.
+
+In any abelian group $H$, equality $H[p^{j-1}]=H[p^j]$ forces
+$H[p^\infty]=H[p^j]$. An element of larger $p$-power order would
+have a multiple of order exactly $p^j$. This proves the second
+output by \eqref{sizes}. Conversely, if $X[p^\infty]$ is finite,
+both indices are eventually one since $U$ is finite. At such levels
+with $c_j=T_pp^r$ the inequality holds. Every stage is effective and
+finite, so the search terminates.
+\end{proof}
+
+The certificate consists of the level, the two orders, $T_p$ and a list
+of points pairwise distinct modulo $pG$ long enough for \eqref{stop}.
+For verification one can recompute the orders by finite descent. The
+search needs no bound on the first successful level. Computing the
+entire order of $X$ would also require controlling the support in
+primes, which the argument does not supply.
+
+\begin{corollary}\label{type}
+At a successful level the isomorphism type of $X[p^\infty]$ is computable.
+\end{corollary}
+\begin{proof}
+For $0\le i\le j$ compute $b_i=\log_p(S_i/(p^{ir}T_{p^i}))$,
+so $b_0=0$ and $b_i=\log_p\#X[p^i]$. In a cyclic factor of order
+$p^a$ the corresponding logarithm is $\min(i,a)$. Thus
+$e_i=b_i-b_{i-1}$ counts factors of order at least $p^i$ and
+$e_j=0$. The multiplicity of $\Z/p^i\Z$ is $e_i-e_{i+1}$ for
+$1\le i<j$. These are all factors by the stabilization just proved.
+\end{proof}
+
+\begin{corollary}\label{primes}
+Under \textup{(F)} one can alternatively use only prime levels, with
+\[
+ r=\min_{p\ {\rm prime}}
+       \bigl(\dim_{\mathbf F_p}\Sel_p(A/K)-\dim_{\mathbf F_p}G[p]\bigr).
+\]
+\end{corollary}
+\begin{proof}
+The expression is $r+\dim_{\mathbf F_p}X[p]$, equal to $r$ for every
+$p\nmid\#X$. At stage $h$ consider all primes $p\le h$ and the points
+of code length at most $h$ with the origin. If their class count equals
+$\#\Sel_p$, return the displayed difference, by \eqref{kummer}.
+Some fixed prime outside the finite support eventually succeeds.
+The schedule avoids waiting forever at one exceptional prime.
+\end{proof}
+
+\section{A second rank algorithm over the rationals}
+We combine the search of Stein and \cite[\S16.5]{rank} with
+Lemma~\ref{fiber}. For $E/\Q$ let $N$ be its conductor, $w$ its sign,
+$\lambda=2\pi/\sqrt N$, and $a_n$ the Dirichlet coefficients of its
+$L$-function. Set
+\[
+ F(t)=\sum_{n\ge1} a_n e^{-\lambda nt},\qquad
+ \Lambda(s)=\lambda^{-s}\Gamma(s)L(E,s).
+\]
+Clear denominators by a scaling, then use Tate's algorithm \cite{tate}
+for minimal local models and $N$. At good primes count points to get
+$a_p=p+1-\#E(\mathbf F_p)$ and use
+$a_{p^{i+1}}=a_p a_{p^i}-p a_{p^{i-1}}$ for $i\ge1$.
+At split multiplicative, nonsplit multiplicative and additive primes
+$a_p$ is respectively $1,-1,0$ and $a_{p^i}=a_p^i$.
+Use $a_1=1$ and multiplicativity at coprime indices.
+Hasse's bound on the two local roots gives
+$|a_n|\le d(n)\sqrt n\le n^2$, where $d(n)$ counts positive divisors.
+
+Modularity \cite{bcdt} gives the weight-two transformation
+$F(1/t)=wt^2F(t)$ and the Mellin integral
+$\int_0^\infty F(t)t^{s-1}\,dt=\Lambda(s)$.
+Absolute convergence at both ends follows from the transformation and
+exponential decay. For $q=e^{-\lambda t}$ the absolute tail after $M$
+terms is bounded by
+\[
+ q^{M+1}\left(\frac{(M+1)^2}{1-q}
+       +\frac{2(M+1)q}{(1-q)^2}
+       +\frac{q(1+q)}{(1-q)^3}\right).
+\]
+This follows by writing $n=M+1+i$ and summing the three geometric
+moments. Choose an integer $t\ge1$ so that the bound for $M=1$ is
+less than $q$. For instance require $q<1/16$ by a strict rational
+upper bound. Then $F(t)>0$. Compute $F(1/t)$ with shrinking error
+until its sign is determined. It is nonzero and its sign is $w$.
+
+\begin{lemma}\label{analytic}
+For every $k,h\ge0$ a rational interval of width at most $2^{-h}$
+containing $\Lambda^{(k)}(1)$ can be computed uniformly.
+\end{lemma}
+\begin{proof}
+Split the Mellin integral at $1$, invert on the lower interval and
+differentiate. For bounded $s$ the integrands and each fixed derivative
+are dominated at infinity by an exponential times a polynomial. Thus
+\begin{equation}\label{central}
+ \Lambda^{(k)}(1)=(1+w(-1)^k)\int_1^\infty F(t)(\log t)^k\,dt.
+\end{equation}
+Choose rational $0<b<\lambda$ and rational $e^{-b}<q_0<1$.
+For $t\ge1$ we have $|F(t)|\le C e^{-bt}$ where
+$C=(1+q_0)/(1-q_0)^3$. With the factor in \eqref{central}, the error
+beyond an integer $B>1$ is bounded by
+\[
+ 2C\int_B^\infty t^ke^{-bt}\,dt
+ =2Ce^{-bB}\sum_{i=0}^k\frac{k! B^{k-i}}{(k-i)!\,b^{i+1}}.
+\]
+Choose $B$ large enough to make this small, then $M$ large enough
+using the uniform Fourier bound at $q_0$ multiplied by
+$2(B-1)B^k$. On each remaining subinterval $[u,v]$ enclose
+$e^{-\lambda nt}$ and $(\log t)^k$ by their endpoint ranges
+(the zeroth power is one). Multiply the intervals, scale by the signed
+coefficient and the subinterval length, and add. Elementary constants
+and functions admit rational enclosures by series with remainder.
+For fixed $B,M$, refining the mesh and the endpoint precision drives
+the width to zero by uniform continuity. Allocate less than
+$2^{-h}/8$ to each absolute tail and less than $2^{-h}/2$ to the
+quadrature width. Strict bounds can be found by increasing precision,
+or by using rational majorants throughout.
+\end{proof}
+
+\begin{theorem}\label{analyticrank}
+Using \textup{(R)}, rank over $\Q$ is computable with point
+comparisons modulo doubling and certified nonvanishing tests alone.
+\end{theorem}
+\begin{proof}
+At stage $h=1,2,\ldots$ form $c_h$ for $p=2$. For $0\le k\le h$
+compute the intervals of Lemma~\ref{analytic}. Return $k$ if its
+interval excludes zero and
+\[
+                       2c_h>T_2\,2^k.
+\]
+The former gives $r\le k$ by (R), since the completing factor is a
+unit at $1$. The latter gives $r\ge k$ by \eqref{sizes}. Eventually
+all classes occur and the interval for $k=r$ excludes zero. This
+also covers rank zero. No test of equality to zero for a computable
+real is used.
+\end{proof}
+
+\section{Rational right triangles}
+Write $\mathcal C(n)$, for $n\in\Z_{>0}$, for the existence of
+$a,b,c\in\Q_{>0}$ with $a^2+b^2=c^2$ and $ab=2n$. Let
+$E_n\colon y^2=x^3-n^2x$, of discriminant $64n^6\ne0$.
+
+\begin{lemma}\label{triangle}
+$\mathcal C(n)$ holds exactly when $\rk E_n(\Q)>0$.
+\end{lemma}
+\begin{proof}
+From a triangle take $x=n(c+a)/b$ and $y=2nx/b$. Then $x^2-n^2=ay$ and $ax=y$ both follow from $ab=2n$
+and $c^2=a^2+b^2$, giving $y^2=x(x^2-n^2)$.
+Conversely for an affine point with $y\ne0$ take the absolute values of
+\[
+                ( (x^2-n^2)/y,\ 2nx/y,\ (x^2+n^2)/y ).
+\]
+The first two squares sum to the third. The leg product is $2n$ by
+the equation, so both legs and the hypotenuse are positive.
+
+For completeness we use the elementary doubling argument also
+formalized in \cite{cabrera}. At such a point $t=x/n\notin\{0,1,-1\}$.
+By \eqref{quartic}, $x(2P)/n=(t^2+1)^2/(4t(t^2-1))$. If
+$v=v_2(t)\ne0$ the new valuation is $-2-|v|$. If $v=0$, an odd
+numerator and denominator have squares $1$ modulo $8$, so
+$v_2(t^2+1)=1$ and $v_2(t^2-1)\ge3$. The new valuation is at most
+$-3$. Hence doubling never reaches an exceptional abscissa and after
+the first step the valuation falls by two each time. The doubles are
+distinct, giving infinite order. The other points are the origin and
+$(0,0),(\pm n,0)$, precisely the rational $2$-torsion. Mordell--Weil
+now gives the assertion.
+\end{proof}
+
+Under (F), Theorem~\ref{main} at $p=2$ now decides $\mathcal C(n)$.
+Under (R) there is also a two-search proof independent of Tunnell.
+At stage $h$ check rational triangles of code length at most $h$,
+and enclose $\Lambda(E_n,1)$ to width $2^{-h}$. Return yes upon a
+witness and no upon exclusion of zero. By Lemma~\ref{triangle} and
+(R) exactly one search succeeds. No known height cutoff is needed.
+
+\subsection{The finite criterion}
+Write $n=d s^2$ with $d$ squarefree and $s>0$. Multiplying or dividing
+all sides by $s$ gives $\mathcal C(n)\iff\mathcal C(d)$.
+For $u,v,w>0$ write
+\[
+ R_\ell(u,v,w)=\#\{(x,y,z)\in\Z^3:ux^2+vy^2+wz^2=\ell\}.
+\]
+The coordinates are ordered and independently signed. Put
+\[
+ \begin{array}{ll}
+ A=R_d(2,1,32), & B=R_d(2,1,8),\\
+ C=R_d(8,2,64), & D=R_d(8,2,16).
+ \end{array}
+\]
+
+\begin{theorem}[Tunnell with the rank input]\label{tunnell}
+Using \textup{(R)}, $\mathcal C(n)$ is equivalent to $2A=B$ for
+$d$ odd and to $2C=D$ for $d$ even.
+\end{theorem}
+\begin{proof}
+Set $(m,t)=(d,2)$ for $d$ odd and $(d/2,4)$ for $d$ even, so $m$ is
+odd in both cases. With formal variable $q$ put
+\[
+ h_t(m)=[q^m]\left(\sum_{j,z\in\Z}(-1)^z
+        q^{(4j+1)^2+8z^2}\right)\left(\sum_{x\in\Z}q^{tx^2}\right).
+\]
+By Tunnell \cite[Theorems 1 and 3, pp.~326 and 328--329]{tunnell},
+with $\beta=\int_1^\infty (u^3-u)^{-1/2}\,du>0$,
+\[
+ L(E_d,1)=
+ \begin{cases}
+   \beta h_2(m)^2/(4\sqrt d)&d\text{ odd},\\
+   \beta h_4(m)^2/(2\sqrt d)&d\text{ even}.
+ \end{cases}
+\]
+For $tx^2+y^2+8z^2=m$ the integer $y$ is odd, so exactly one of
+$y,-y$ is $1$ modulo $4$. The even $z$ terms correspond bijectively
+to representations with coefficient $32$ by $z=2z'$. Thus
+\[
+ 2h_t(m)=2R_m(t,1,32)-R_m(t,1,8).
+\]
+The right side is $2A-B$ or $2C-D$, the latter by dividing the
+equations by two. Apply (R) and Lemma~\ref{triangle}.
+\end{proof}
+
+\begin{corollary}\label{classes}
+Every positive integer $n\equiv5,6,7\pmod8$ is congruent, using
+\textup{(R)}.
+\end{corollary}
+\begin{proof}
+Here $s$ is odd, hence $d\equiv n\pmod8$. An odd integer of the
+form $tx^2+y^2+8z^2$ is $1$ or $1+t$ modulo $8$, as $y$ is odd.
+For odd $d$ this excludes $5,7$. For even $d$ we have $m\equiv3$
+modulo $4$ whereas both allowed residues are $1$ modulo $4$.
+Both counts vanish in each case. Apply Theorem~\ref{tunnell}.
+\end{proof}
+
+An independent route uses the classical root number calculation
+\cite[Theorem 3.40 and Corollary 3.41]{root}. For squarefree $d$
+the sign is $-1$ precisely in these three classes. The completed
+functional equation gives zero at the center, so (R) suffices.
+Alternatively, parity \cite[Corollary 30.2]{finite} gives odd rank
+directly. Both arguments finish with Lemma~\ref{triangle} and scaling.
+
+\subsection{Integer implementation and bounds}
+Start with $(d,s)=(n,1)$. For successive $k\ge2$ while $k^2\le d$,
+replace $(d,s)$ by $(d/k^2,ks)$ as long as $k^2\mid d$. The product
+$ds^2$ is invariant. Each division reduces $d$, and removing further
+factors cannot reintroduce a square already excluded. When the loop
+ends no prime square divides $d$.
+
+In any of the original forms the absolute coordinate for coefficient
+$u$ is bounded by $\lfloor\sqrt{d/u}\rfloor$. The program uses the
+common equation at $m$ instead. If $m\bmod8\notin\{1,1+t\}$ both
+counts are zero. Otherwise enumerate
+\[
+ 0\le z\le\lfloor\sqrt{m/8}\rfloor,\qquad
+ 0\le x\le\lfloor\sqrt{(m-8z^2)/t}\rfloor,
+ \quad x\equiv ((m\bmod 8)-1)/t\pmod2.
+\]
+If $m-8z^2-tx^2$ is a square it is positive and odd.
+Add $2(1+\mathbf1_{x>0})(1+\mathbf1_{z>0})$ to the total, and also
+to the smaller-form count when $z$ is even. This restores all signs
+exactly once. Compare twice the latter count with the total.
+The algorithm takes $O(\sqrt n+m)$ arithmetic operations including
+integer square roots, and $O(\log(2n))$ bits of working storage with
+standard digit algorithms. With school arithmetic and digit-by-digit
+square root the bit bound is $O((\sqrt n+m)\log^2(2n))$. This is
+pseudopolynomial in the input.
+
+\begin{center}
+\begin{tabular}{rrrrrrl}
+\toprule
+$n$ & $d$ & $s$ & $A$ or $C$ & $B$ or $D$ & $h_t(m)$ & $\mathcal C(n)$\\
+\midrule
+1   &1&1&2&2&1&no\\
+11  &11&1&4&12&$-2$&no\\
+12  &3&2&4&4&2&no\\
+24  &6&2&0&0&0&yes\\
+34  &34&1&4&8&0&yes\\
+41  &41&1&16&32&0&yes\\
+45  &5&3&0&0&0&yes\\
+218 &218&1&4&20&$-6$&no\\
+\bottomrule
+\end{tabular}
+\end{center}
+For instance at $41$ the even and odd $z$ contributions are both
+$16$. As an independent check one can multiply the truncated product
+$q\prod_{j\ge1}(1-q^{8j})(1-q^{16j})$ from \cite{tunnell} by
+$\sum_x q^{tx^2}$. This and direct signed enumeration agree with
+the implementation for $1\le n<1000$. Among the $608$ squarefree
+inputs, $165$ odd and $82$ even inputs have nonzero coefficient.
+
+\section{From rank to a decision for torsors}
+\begin{theorem}\label{torsors}
+Given $r$ and a projective torsor $Y/K$ under $A$ with its action,
+one can decide whether $Y(K)$ is nonempty and produce a point in
+the affirmative case. Under \textup{(F)} this gives a uniform
+algorithm, in particular for smooth projective geometrically integral
+curves of genus one over number fields.
+\end{theorem}
+\begin{proof}
+Find a point $y_0$ over a finite extension $L/K$ by enumerating
+extensions and points with bounded codes. This succeeds since
+$Y(\overline K)$ is nonempty. Put $m=[L:K]$. For points of $Y$
+write $y-z$ for the unique element of $A$ carrying $z$ to $y$.
+Its graph is specified by the action. Define
+\[
+ f(y)=\sum_{\sigma:L\hookrightarrow\overline K\ \mathrm{over}\ K}
+                     (y-\sigma y_0).
+\]
+The sum is Galois invariant as a morphism and hence defined over $K$.
+Over a normal closure it is multiplication by $m$ followed by
+translation in torsor coordinates. In particular it is finite
+\'etale, and $f(y+a)=f(y)+ma$. Its fibers are effective by writing
+the sum over the normal closure and imposing the equations for a
+given target. One can eliminate the auxiliary coordinates for the
+action and the sums. Alternatively list the finitely many geometric
+points and retain the $K$-points by normalized coordinates.
+
+Enumerate $G$ until $m^r T_m$ distinct classes modulo $mG$ have
+appeared. By Lemma~\ref{fiber} and \eqref{sizes} this terminates and
+gives representatives $R$. Test $f^{-1}(R)(K)$ for each of them.
+If $y\in Y(K)$, some $R=f(y)-ma$ with $a\in G$, and $y-a$ is in the
+tested fiber. The converse is immediate.
+
+For a genus-one curve the Jacobian acts simply transitively.
+Even if no Jacobian presentation is given, enumerate nonsingular
+Weierstrass equations over $K$ and finite charts over $K$ for an
+action. Check coverage, chart compatibility, identity and associativity
+by polynomial elimination over $\overline K$. Include charts for an
+inverse to $(a,y)\mapsto(y,y+a)$ and check both composites.
+Such finite data exist by the torsor theorem, so a search by total
+code length succeeds. This is also an application of the effectivity
+principle of \cite[proof of Theorem 5.2]{heuristic}.
+\end{proof}
+This includes smooth plane cubics and smooth complete intersections
+of two quadrics in $\mathbf P^3$ of genus one. It gives no such
+assertion for unrestricted systems of quadrics.
+
+\section{Reproducible finite computations}
+\subsection{Point search}
+The program first scales the short model to integral $a,b$.
+A reduced abscissa has the form $n/d^2$ with $d>0$, since at a
+negative valuation of $x$ the term $x^3$ strictly dominates and
+$2v(y)=3v(x)$. For a bound $H$, try $|n|\le H$, $d^2\le H$,
+$\gcd(n,d)=1$ and test whether $n^3+a n d^4+b d^6$ is a square.
+The resulting lists, including the origin, exhaust the group.
+Modulo doubling we can ignore the sign of $y$ and test sums in
+place of differences because $2Q\in2G$.
+
+For a nonidentity target of order two the abscissa $u$ is integral and
+\eqref{quartic} is $(z^2-2uz-a-2u^2)^2$. The quadratic has distinct
+roots by nonsingularity. For all other finite targets the quartic has
+four distinct roots since the four geometric halves cannot include
+opposite points. The code therefore uses squarefree polynomials, also
+for the cubic at infinity. Given leading coefficient $L>0$ in degree
+$k$, replace the integral polynomial $f$ by the monic integral polynomial
+$L^{k-1} f(Z/L)$. Its rational roots are integers, bounded in absolute
+value by one plus the maximum absolute nonleading coefficient.
+Find a prime at which every residue root is simple, possible since
+only finitely many primes divide the discriminant. For a root $z$
+modulo $p^i$ the next digit $t$ solves
+$f_0(z)/p^i+t f_0'(z)\equiv0\pmod p$ for the monic polynomial $f_0$.
+Once the modulus exceeds twice the bound each class contains at most
+one candidate. Check these exactly and divide the retained roots by
+$L$. This is a finite rational-root test even for large coefficients.
+
+\begin{example}
+For $y^2=x^3-36x$, the search at $H=20$ returns eight representatives
+distinct modulo doubling,
+\[
+ O,\ (-6,0),\ (-3,9),\ (-2,8),\ (0,0),\ (6,0),\ (12,36),\ (18,72).
+\]
+They can be checked by \eqref{quartic} on the $28$ pairwise sums.
+Here $T_2=4$, so $8\le4\cdot2^r$ proves $r\ge1$.
+This calculation alone gives no upper bound.
+\end{example}
+
+\subsection*{Scope of the software}
+The accompanying Python code implements the integer criterion and
+the finite doubling tests. The general descent and analytic algorithms
+above are mathematical algorithms. Their termination theorems make no
+claim about the behavior of a particular computer algebra system.
+This version gives proofs on paper. It makes no claim of a completed
+Lean verification of these algorithms or of an independent replay of
+Family~386.
+
+\begin{thebibliography}{99}
+\bibitem{bcdt} C. Breuil, B. Conrad, F. Diamond and R. Taylor,
+\emph{On the modularity of elliptic curves over $\Q$: wild $3$-adic
+exercises}, J. Amer. Math. Soc. \textbf{14} (2001), 843--939.
+
+\bibitem{cabrera} J. Cruz Cabrera,
+\href{https://github.com/joelcanary/congruent-numbers-certified/blob/80a7cec0fbef66c1b50d9b70898d8be32a940eef/lean-mathlib/Torsion.lean}
+{\emph{The torsion of the congruent-number curves}}, Lean source,
+project \emph{Congruent numbers up to a million}, revision \texttt{80a7cec0}, 2026.
+
+\bibitem{root} L. Cowland Kellock and V. Dokchitser,
+\href{https://doi.org/10.1112/blms.12931}{\emph{Root numbers and parity phenomena}},
+Bull. Lond. Math. Soc. \textbf{55} (2023), 2557--2597.
+
+\bibitem{milne} J. S. Milne, \href{https://www.jmilne.org/math/xnotes/AVs.pdf}
+{\emph{Abelian varieties}}, revised online version of the article in
+\emph{Arithmetic Geometry}, G. Cornell and J. H. Silverman, eds.,
+Springer, 1986.
+
+\bibitem{rank} OpenAI,
+\paperlink{On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q}
+{\emph{On the Birch and Swinnerton-Dyer Conjecture for elliptic curves
+over $\Q$}}, preprint, 19 December 2026, Family 386, pp.~1--2 and
+891--893.
+
+\bibitem{finite} OpenAI,
+\paperlink{Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields}
+{\emph{Finiteness of Tate--Shafarevich groups of abelian varieties over
+number fields}}, preprint, 19 December 2026, Family 386, pp.~1--2,
+14 and 600. Both OpenAI references use
+\href{https://github.com/openai/math/tree/\pin}{\texttt{openai/math}}
+at \texttt{\pin}.
+
+\bibitem{poonen} B. Poonen,
+\href{https://math.mit.edu/~poonen/f01/weakmw.pdf}{\emph{The Selmer group,
+the Shafarevich--Tate group, and the weak Mordell--Weil theorem}},
+lecture notes, 2002.
+
+\bibitem{heuristic} B. Poonen,
+\href{https://math.mit.edu/~poonen/papers/heuristic.pdf}{\emph{Heuristics
+for the Brauer--Manin obstruction for curves}}, Experiment. Math.
+\textbf{15} (2006), 415--420.
+
+\bibitem{silverman} J. H. Silverman, \emph{The Arithmetic of Elliptic
+Curves}, 2nd ed., Graduate Texts in Mathematics 106, Springer, 2009,
+Chapters VIII and X.
+
+\bibitem{stein} W. A. Stein,
+\href{https://www.wstein.org/books/bsd/bsd/node5.html}{\emph{The Birch
+and Swinnerton-Dyer Conjecture, a Computational Approach}}, online
+notes, \S1.2.
+
+\bibitem{tate} J. Tate, \emph{Algorithm for determining the type of a
+singular fiber in an elliptic pencil}, in \emph{Modular Functions of
+One Variable IV}, Lecture Notes in Mathematics 476, Springer, 1975,
+33--52.
+
+\bibitem{tunnell} J. B. Tunnell,
+\href{https://doi.org/10.1007/BF01389327}{\emph{A classical Diophantine
+problem and modular forms of weight $3/2$}}, Invent. Math.
+\textbf{72} (1983), 323--334.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "Cite the version used, together with the upstream mathematical results in the paper."
+title: "Finite certificates for Mordell–Weil rank and the congruent number problem"
+type: software
+authors:
+  - family-names: GAO
+    given-names: MINGZE
+version: "0.1.0"
+date-released: 2026-12-20
+license: Apache-2.0
+repository-code: "https://github.com/JonahGao786/effective-bsd"
+url: "https://github.com/JonahGao786/effective-bsd/releases/tag/v0.1.0"
+keywords:
+  - elliptic curves
+  - Mordell-Weil rank
+  - Selmer groups
+  - congruent numbers
+  - descent
+  - genus one
+abstract: >-
+  An exact integer implementation of the congruent number criterion and
+  rational doubling-fiber tests accompany an eight-page manuscript.
+  Counting distinct rational classes and comparing consecutive Selmer
+  orders certifies the rank and recovers the abstract primary part of
+  the Tate-Shafarevich group at a specified prime. The paper supplies
+  termination proofs using the announced OpenAI Family 386 results,
+  which already state the two headline consequences over the rationals.
+  The software accepts external Selmer data. No full Lean verification
+  of the algorithms is claimed. Mathematical derivations, writing and
+  software assisted by OpenAI Codex. This preprint has not been peer reviewed.

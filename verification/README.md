@@ -1,0 +1,46 @@
+# Reproducing the first release
+
+Use Python 3.10 or later. No package installation is needed for the algorithms or tests.
+
+```sh
+python -B -m unittest discover -s tests -v
+python -B -m algorithms.congruent 5 6 7 12 34 41 218
+python -B -m algorithms.fibers 0 0 0 -36 0 --height 20
+python -B -m algorithms.fibers 0 1 1 -2 0 --height 25
+```
+
+There are 21 tests. The signed-box histograms count ordered triples in the original four forms. The series check multiplies a truncated product and a theta series using integers. The elliptic tests use independent point enumeration, a long-model tangent formula, models with rational 4-torsion and large coordinate changes. The descent tests generate finite group models with known ranks and prescribed primary factors. These tests exercise the stopping rule without making claims about Selmer orders of arithmetic examples.
+
+Rebuild the manuscript from its single source with TeX Live and pdfLaTeX. The script uses three passes without shell escape, a clean temporary directory and a fixed build timestamp. The compiler, font and package versions may affect binary output. The supplied PDF was built with TeX Live 2025.
+
+```sh
+python scripts/build_paper.py
+```
+
+## Algorithm for one specified prime
+
+The following pseudocode uses the finite routines of §§2.1–2.2 of the paper. It describes the theoretical algorithm completely, including its scheduling. In the Python comparison module the routines that supply arithmetic data are caller arguments.
+
+```text
+T = cardinality of the rational fiber of [p] over the origin
+S[0] = 1
+for j = 1, 2, ...:
+    R = [origin]
+    for each point P with code length at most j:
+        if no Q in R has [p]^{-1}(P-Q)(K) nonempty:
+            append P to R
+    S[j] = order of Sel_{p^j} by finite descent
+    if p * length(R) * S[j-1] > T * S[j]:
+        r = exact base-p logarithm of S[j]/S[j-1]
+        for i = 0, ..., j:
+            t = cardinality of [p^i]^{-1}(origin)(K)
+            b[i] = exact base-p logarithm of S[i]/(t * p^(i*r))
+        e[i] = b[i] - b[i-1] for i = 1, ..., j
+        return r and e[i]-e[i+1] copies of Z/(p^i) for i = 1, ..., j-1
+```
+
+No leading coefficient, exceptional-prime bound or effective bound on the height of a generating set is used. For the analytic alternative the schedule is Theorem 3.2. For a direct decision without Tunnell, run the two finite tests immediately after Lemma 4.1.
+
+## Evidence limits
+
+The [status](../STATUS.md) distinguishes paper proofs, finite examples, code and verification. The release does not contain compiled Lean objects. A source inspection or a test pass cannot certify an upstream mathematical proof.
