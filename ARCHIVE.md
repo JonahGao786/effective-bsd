@@ -2,6 +2,21 @@
 
 [All versions on Zenodo](https://doi.org/10.5281/zenodo.25436585) share a concept DOI. Cite the version used for a computation.
 
+## 0.5.1
+
+* GitHub published [release v0.5.1](https://github.com/JonahGao786/effective-bsd/releases/tag/v0.5.1) at 2026-12-20 11:58:37 UTC for [commit `74b3dad08d5af1b46380f6fcd8aa1ed47bf7cb9f`](https://github.com/JonahGao786/effective-bsd/commit/74b3dad08d5af1b46380f6fcd8aa1ed47bf7cb9f).
+* Zenodo created [record 25450063](https://zenodo.org/records/25450063) at 2026-12-20 11:58:42 UTC with [version DOI 10.5281/zenodo.25450063](https://doi.org/10.5281/zenodo.25450063). The version and concept DOIs both resolved publicly and both DataCite records were findable. Both ZIP comments identify the release revision. All 310 regular files in the two source ZIPs matched byte for byte. The Windows proof bundle and optional recursors are separate GitHub assets. Both source archives contain their digests.
+* Software Heritage [Save Code Now request 2783867](https://archive.softwareheritage.org/api/1/origin/save/2783867/) was accepted at 2026-12-20 11:58:43 UTC. Its full visit at 2026-12-20 11:58:47 UTC captured the [revision](https://archive.softwareheritage.org/swh:1:rev:74b3dad08d5af1b46380f6fcd8aa1ed47bf7cb9f/), [annotated release](https://archive.softwareheritage.org/swh:1:rel:6c68f3215708c0970be26e2a9db3c994a4afbb1f/), [root directory](https://archive.softwareheritage.org/swh:1:dir:5ddfc6bad620fe115d2816175f92b3af313168b4/) and [snapshot](https://archive.softwareheritage.org/swh:1:snp:ff1c5773116084f2cce1c07937eda8d056d56fbd/). The archived tag target and branch tip both matched the release commit.
+
+| GitHub asset | SHA-256 |
+| --- | --- |
+| [A1-batch-records.zip](https://github.com/JonahGao786/effective-bsd/releases/download/v0.5.1/A1-batch-records.zip) | `f787affc7180f48ad460a4ed27a847c1a585aeb5bcb96f964b1191458d25fd95` |
+| [A1Extra-lean4.34.1-windows-x86_64.zip](https://github.com/JonahGao786/effective-bsd/releases/download/v0.5.1/A1Extra-lean4.34.1-windows-x86_64.zip) | `18a7ca44933f34d8bb21a73e019c61fdc9aacb08d7ca4aede2cde56b3c6f394a` |
+| [A1Proof-lean4.34.1-windows-x86_64.tar.zst](https://github.com/JonahGao786/effective-bsd/releases/download/v0.5.1/A1Proof-lean4.34.1-windows-x86_64.tar.zst) | `3c14ea810d5fc4e99f8e4ac038fb66aae4e8f4cfaea5401e318554897f38143a` |
+| [effective-bsd-0.5.1.zip](https://github.com/JonahGao786/effective-bsd/releases/download/v0.5.1/effective-bsd-0.5.1.zip) | `25b7e4615a2b7f21d7453189035ed95dcbaa23994c001f59b6766fcd9f9b5999` |
+| [ResidueA1-note-v0.5.0.pdf](https://github.com/JonahGao786/effective-bsd/releases/download/v0.5.1/ResidueA1-note-v0.5.0.pdf) | `fd437fa4f0cd95c4133ff46800d77edbec7d50146255c82d4d41df0e7456aa1b` |
+| [SHA256SUMS](https://github.com/JonahGao786/effective-bsd/releases/download/v0.5.1/SHA256SUMS) | `7d98bcf75ee346f7b4eff8c382d7609cdbf4e5599d97380fe5a30e83272357a0` |
+
 ## 0.5.0
 
 * GitHub published [release v0.5.0](https://github.com/JonahGao786/effective-bsd/releases/tag/v0.5.0) at 2026-12-20 10:28:49 UTC for [commit `46a284a75374cdfada7b9e8b0bf827ac27f28db6`](https://github.com/JonahGao786/effective-bsd/commit/46a284a75374cdfada7b9e8b0bf827ac27f28db6).
