@@ -2,6 +2,19 @@
 
 [All versions on Zenodo](https://doi.org/10.5281/zenodo.25436585) share a concept DOI. Cite the version used for a computation.
 
+## 0.5.0
+
+* GitHub published [release v0.5.0](https://github.com/JonahGao786/effective-bsd/releases/tag/v0.5.0) at 2026-12-20 10:28:49 UTC for [commit `46a284a75374cdfada7b9e8b0bf827ac27f28db6`](https://github.com/JonahGao786/effective-bsd/commit/46a284a75374cdfada7b9e8b0bf827ac27f28db6).
+* Zenodo created [record 25447487](https://zenodo.org/records/25447487) at 2026-12-20 10:28:56 UTC with [version DOI 10.5281/zenodo.25447487](https://doi.org/10.5281/zenodo.25447487). The version and concept DOIs both resolved publicly and both DataCite records were findable. Both ZIP comments identify the release revision. All 276 regular files in the two ZIPs matched byte for byte.
+* Software Heritage [Save Code Now request 2783582](https://archive.softwareheritage.org/api/1/origin/save/2783582/) was accepted at 2026-12-20 10:30:05 UTC. Its full visit at 2026-12-20 10:30:14 UTC captured the [revision](https://archive.softwareheritage.org/swh:1:rev:46a284a75374cdfada7b9e8b0bf827ac27f28db6/), [annotated release](https://archive.softwareheritage.org/swh:1:rel:cac4dca24be1dc617c48af3a5475bd16626fa1a6/), [root directory](https://archive.softwareheritage.org/swh:1:dir:0786fa7f652e89f1a58a44875ae18665acee1ff3/) and [snapshot](https://archive.softwareheritage.org/swh:1:snp:c4d9ab99d2ef174e6f60d2c1400dd0031c74771d/). The archived tag target and branch tip both matched the release commit.
+
+| GitHub asset | SHA-256 |
+| --- | --- |
+| [A1-batch-records.zip](https://github.com/JonahGao786/effective-bsd/releases/download/v0.5.0/A1-batch-records.zip) | `f787affc7180f48ad460a4ed27a847c1a585aeb5bcb96f964b1191458d25fd95` |
+| [effective-bsd-0.5.0.zip](https://github.com/JonahGao786/effective-bsd/releases/download/v0.5.0/effective-bsd-0.5.0.zip) | `7bf2e5ae9ad7256b9b6436acb839e400444366040c8677771e373daa73235d2b` |
+| [ResidueA1-v0.5.0.pdf](https://github.com/JonahGao786/effective-bsd/releases/download/v0.5.0/ResidueA1-v0.5.0.pdf) | `fd437fa4f0cd95c4133ff46800d77edbec7d50146255c82d4d41df0e7456aa1b` |
+| [SHA256SUMS](https://github.com/JonahGao786/effective-bsd/releases/download/v0.5.0/SHA256SUMS) | `aed16ce44716ffac7b3b38098465589b3b2f53e11f0c3f2b8623b0ae94683846` |
+
 ## 0.4.0
 
 * GitHub published [release v0.4.0](https://github.com/JonahGao786/effective-bsd/releases/tag/v0.4.0) at 2026-12-20 06:49:00 UTC for [commit `8d286b46f31851a2587ac394d3aac567e2854a20`](https://github.com/JonahGao786/effective-bsd/commit/8d286b46f31851a2587ac394d3aac567e2854a20).
