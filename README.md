@@ -1,6 +1,6 @@
 # Finite certificates for Mordell–Weil rank and the congruent number problem
 
-**MINGZE GAO** · [Research paper](paper/EffectiveBSD.pdf) · [LaTeX source](paper/EffectiveBSD.tex) · [Verification status](STATUS.md) · [Sources](references/README.md)
+**MINGZE GAO** · [Research paper](paper/EffectiveBSD.pdf) · [LaTeX source](paper/EffectiveBSD.tex) · [Verification status](STATUS.md) · [Sources](references/README.md) · [DOIs and archived revisions](ARCHIVE.md)
 
 This repository gives exact congruent-number tests and a way to certify Mordell–Weil rank by counting distinct rational classes. The eight-page manuscript states the algorithms, proofs and upstream inputs. Mathematical derivations, writing and software were assisted by OpenAI Codex.
 
