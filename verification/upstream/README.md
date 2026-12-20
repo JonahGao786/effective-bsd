@@ -1,6 +1,6 @@
 # Family 386 source audit
 
-Version 0.5.0 adds [ResidueA1.lean](ResidueA1.lean) and [AuditA1.lean](AuditA1.lean). Their [proof record](../a1/RESULTS.md) is separate from the earlier source audit described below.
+Version 0.5.0 adds [ResidueA1.lean](ResidueA1.lean) and [AuditA1.lean](AuditA1.lean). Their [proof record](../a1/RESULTS.md) and the [replay of this proof in version 0.5.1](../a1/REPLAY.md) are separate from the earlier source audit described below.
 
 The [pinned merge](https://github.com/openai/math/commit/25d68c071b4859f800ddbe07a3d51f37830104d2) has Git committer time 2026-12-20 01:19:35 UTC. The [release history](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/history.md) calls this the December 19 release. Its [scope statement](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/docs/386.md) separates the rank identity over ℚ from the stronger function-field results. The symmetric-power extension of elliptic RH lies outside the stated Lean scope.
 

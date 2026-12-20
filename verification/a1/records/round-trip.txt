@@ -1,0 +1,2 @@
+Decoded 460736 declarations.
+Round trip matched 460736 declarations including 347388 theorems. Axioms [propext, Quot.sound, Classical.choice].

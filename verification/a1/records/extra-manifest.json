@@ -1,0 +1,11 @@
+{
+  "archive": "A1Extra-lean4.34.1-windows-x86_64.zip",
+  "bytes": 27572506,
+  "sha256": "18a7ca44933f34d8bb21a73e019c61fdc9aacb08d7ca4aede2cde56b3c6f394a",
+  "module": "c5e8b635cce02a06c5286809b25bbce005b3e1be116ac668af391036ea2f696f",
+  "moduleBytes": 78912096,
+  "recursors": 9342,
+  "imports": [
+    "A1Proof"
+  ]
+}

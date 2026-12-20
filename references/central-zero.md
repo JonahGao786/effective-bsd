@@ -4,7 +4,7 @@
 
 Let $E_d$ be $y^2=x^3-d^2x$, with $d$ a positive squarefree integer. In the Lean development the theorem **EffectiveBSD.CM.exists_central_zero_OAI** constructs an entire function $F$ agreeing with the prime-indexed Hasse–Weil Euler product on $\Re s>3/2$, with $F(1)=0$ whenever $d\equiv5,6,7\bmod 8$. The theorem **EffectiveBSD.CM.central_vanishing_OAI** gives the same zero for every entire function with this property.
 
-The analytic argument uses complex multiplication and the Gaussian lattice. It requires no rank conjecture. The [arithmetic step](../lean/Family386/Residue.lean) uses only the lower rank inequality at order one. The Lean hypothesis is the exact [BSD.Lower statement](../lean/OAI/NumberTheory/BSD/Statement.lean) at the pinned revision. The [point and triangle equivalence](../lean/EffectiveBSD/Curve.lean), the square reduction and the valuation argument for torsion are proved in the local development. Our proof object excludes the upstream proof of this inequality.
+The analytic argument uses complex multiplication and the Gaussian lattice. It requires no rank conjecture. The [arithmetic step](../lean/Family386/Residue.lean) uses only the lower rank inequality at order one. The Lean hypothesis is the exact [BSD.Lower statement](../lean/OAI/NumberTheory/BSD/Statement.lean) at the pinned revision. The [point and triangle equivalence](../lean/EffectiveBSD/Curve.lean), the square reduction and the valuation argument for torsion are proved in the local development. The standalone object in version 0.4.0 leaves this inequality as a hypothesis. The [combined A1 proof](../verification/a1/REPLAY.md) includes the upstream proof and applies it to this implication.
 
 ## Which ingredients came from earlier work
 

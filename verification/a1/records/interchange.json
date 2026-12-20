@@ -1,0 +1,111 @@
+{
+  "export": {
+    "exit": 0,
+    "seconds": 357.37,
+    "peakMiB": 13024,
+    "minFreeMiB": 6481,
+    "export": "85fae4fed0e4dbc4bf37b2e1809214c3129b1b9d2f79837d2c1f3c6effedaf52",
+    "exportBytes": 8969241942,
+    "binary": "36177ae79874340a6844a973e66517333e0976a19c93a419fabace3e7406a8e1",
+    "added": "c5e8b635cce02a06c5286809b25bbce005b3e1be116ac668af391036ea2f696f",
+    "count": 438803,
+    "total": 460736,
+    "theorems": 347388,
+    "finishedUTC": "2026-12-20T11:38:37.917338+00:00"
+  },
+  "lean": "5045d0056413266e57c625dcd7c365b10e377c52",
+  "index": "819fbf6468815dde3c6579d92271c533f8f7585ebaf34324c82b42ce52955b77",
+  "extraRecursors": 9342,
+  "driver": "d42a93ca7b7bfb3263a096288079e255cacfb6bf058176ce225ac4f2fe6b411a",
+  "leanExport": {
+    "Basic.lean": "2e839d4ac1ef1992cfe09c489a97928ad8f8eaea3925bc76b511c6bf85e1b8aa",
+    "Parse.lean": "93eb2df13abd809e8ec040acc544d0030a01024cd47e7d2c27455f8debb97972"
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "runs": {
+    "graph": {
+      "exit": 0,
+      "seconds": 0.6,
+      "peakMiB": 1,
+      "minFreeMiB": 15293,
+      "logSHA256": "5b9f2c7a62a029dd3375d3b80b3e24ab45037ae2ff24e680c7c1a3c4a7614011",
+      "binary": "ab8bd2a6cdf62831fd210cd54a61051e04bc983ddafebee764c92636d40600b2",
+      "index": "819fbf6468815dde3c6579d92271c533f8f7585ebaf34324c82b42ce52955b77",
+      "finishedUTC": "2026-12-20T11:39:02.059835+00:00",
+      "publicationFile": "import-graph.txt",
+      "publishedSHA256": "5b9f2c7a62a029dd3375d3b80b3e24ab45037ae2ff24e680c7c1a3c4a7614011",
+      "command": "con-leche --verified --jobs=3 --search-path=. --search-path=../checker --check-graph A1Extra"
+    },
+    "read": {
+      "exit": 0,
+      "seconds": 270.54,
+      "peakMiB": 17942,
+      "minFreeMiB": 4361,
+      "logSHA256": "6b5a972ac8b3a97315856c109358a1af0785170f48c6d04075968286b7dac5e6",
+      "binary": "36177ae79874340a6844a973e66517333e0976a19c93a419fabace3e7406a8e1",
+      "index": "819fbf6468815dde3c6579d92271c533f8f7585ebaf34324c82b42ce52955b77",
+      "finishedUTC": "2026-12-20T11:43:11.597622+00:00",
+      "publicationFile": "round-trip.txt",
+      "publishedSHA256": "6b5a972ac8b3a97315856c109358a1af0785170f48c6d04075968286b7dac5e6",
+      "command": "ExchangeA1 check A1Extra A1Extra.ndjson"
+    },
+    "con-json": {
+      "exit": 0,
+      "seconds": 52.5,
+      "peakMiB": 7122,
+      "minFreeMiB": 9307,
+      "logSHA256": "3d8549131d5a420c6cae3fe38ea3193939e04478c96cf16ee6234ae138b19444",
+      "binary": "ab8bd2a6cdf62831fd210cd54a61051e04bc983ddafebee764c92636d40600b2",
+      "index": "819fbf6468815dde3c6579d92271c533f8f7585ebaf34324c82b42ce52955b77",
+      "finishedUTC": "2026-12-20T11:44:07.198132+00:00",
+      "publicationFile": "con-leche-json.txt",
+      "publishedSHA256": "7314083c66161d01344dad5836bd70fe66ebf287d373e34c6c2c222d35dcac25",
+      "command": "con-leche --verified --jobs=12 --progress=2% A1Extra.ndjson"
+    },
+    "nanoda": {
+      "exit": 0,
+      "seconds": 163.28,
+      "peakMiB": 15987,
+      "minFreeMiB": 3467,
+      "logSHA256": "ba9f36903ca47b979584fecf45d8e231e076448e8b5265692a9e81b4db8d6fb6",
+      "binary": "ac14def6f26ff4d8a3e3ddae79f638bb8e92037658b73d68c1a6239db6c0c6e8",
+      "index": "819fbf6468815dde3c6579d92271c533f8f7585ebaf34324c82b42ce52955b77",
+      "finishedUTC": "2026-12-20T11:46:53.808532+00:00",
+      "publicationFile": "nanoda.txt",
+      "publishedSHA256": "ba9f36903ca47b979584fecf45d8e231e076448e8b5265692a9e81b4db8d6fb6",
+      "command": "nanoda_bin nanoda.json"
+    },
+    "con-olean": {
+      "exit": 0,
+      "seconds": 556.27,
+      "peakMiB": 5105,
+      "minFreeMiB": 9764,
+      "logSHA256": "b8bee61ee415fc80687f1881bbb0bba5a9aad91024f2785044b16a81b2483fc1",
+      "binary": "ab8bd2a6cdf62831fd210cd54a61051e04bc983ddafebee764c92636d40600b2",
+      "index": "819fbf6468815dde3c6579d92271c533f8f7585ebaf34324c82b42ce52955b77",
+      "finishedUTC": "2026-12-20T11:56:35.897909+00:00",
+      "publicationFile": "con-leche-olean.txt",
+      "publishedSHA256": "b8bee61ee415fc80687f1881bbb0bba5a9aad91024f2785044b16a81b2483fc1",
+      "command": "con-leche --verified --jobs=1 --progress=2% --search-path=. --search-path=../checker --olean A1Extra"
+    }
+  },
+  "nanodaOptions": {
+    "num_threads": 12,
+    "stack_size_bytes": 67108864,
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "unpermitted_axiom_hard_error": true,
+    "nat_extension": true,
+    "string_extension": true,
+    "pp_declars": [],
+    "pp_to_stdout": true,
+    "print_success_message": true
+  }
+}

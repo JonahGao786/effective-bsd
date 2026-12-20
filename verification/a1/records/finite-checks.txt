@@ -1,0 +1,2 @@
+Matched 1823 good-prime traces.
+Matched 274928 frequencies for all 31 squarefree d from 1 through 50.

@@ -1,0 +1,59 @@
+con-leche: reading A1Extra.ndjson
+con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-leche: parse done: 438803 fold records — the file's 438803, 0 built-in prelude records synthesised t=10.3s (parse 10.3s)
+con-leche: checking: 438803 declarations on 12 workers t=10.3s
+con-leche: check 8777 (2%) t=10.5s busy=11/12
+con-leche: check 17553 (4%) t=10.6s busy=11/12
+con-leche: check 26329 (6%) t=10.9s busy=11/12
+con-leche: check 35105 (8%) t=11.2s busy=11/12
+con-leche: check 43881 (10%) t=11.5s busy=11/12
+con-leche: check 52657 (12%) t=11.9s busy=11/12
+con-leche: check 61433 (14%) t=12.3s busy=11/12
+con-leche: check 70209 (16%) t=12.7s busy=11/12
+con-leche: check 78985 (18%) t=13.2s busy=11/12
+con-leche: check 87761 (20%) t=13.7s busy=11/12
+con-leche: check 96537 (22%) t=14.7s busy=11/12
+con-leche: check 105313 (24%) t=15.4s busy=11/12
+con-leche: check 114089 (26%) t=16.2s busy=11/12
+con-leche: check 122865 (28%) t=16.8s busy=11/12
+con-leche: check 131641 (30%) t=17.3s busy=11/12
+con-leche: check 140417 (32%) t=18.0s busy=11/12
+con-leche: check 149194 (34%) t=18.5s busy=11/12
+con-leche: check 157970 (36%) t=19.2s busy=11/12
+con-leche: check 166746 (38%) t=19.8s busy=11/12
+con-leche: check 175522 (40%) t=20.4s busy=11/12
+con-leche: check 184298 (42%) t=21.2s busy=11/12
+con-leche: check 193074 (44%) t=22.2s busy=11/12
+con-leche: check 201850 (46%) t=22.8s busy=11/12
+con-leche: check 210626 (48%) t=23.5s busy=11/12
+con-leche: check 219402 (50%) t=24.4s busy=10/12
+con-leche: check 228178 (52%) t=25.1s busy=11/12
+con-leche: check 236954 (54%) t=25.8s busy=11/12
+con-leche: check 245730 (56%) t=26.5s busy=11/12
+con-leche: check 254506 (58%) t=27.5s busy=11/12
+con-leche: check 263282 (60%) t=28.8s busy=11/12
+con-leche: check 272058 (62%) t=29.5s busy=11/12
+con-leche: check 280834 (64%) t=30.6s busy=11/12
+con-leche: check 289610 (66%) t=31.4s busy=11/12
+con-leche: check 298387 (68%) t=32.4s busy=11/12
+con-leche: check 307163 (70%) t=33.4s busy=11/12
+con-leche: check 315939 (72%) t=34.7s busy=11/12
+con-leche: check 324715 (74%) t=36.2s busy=11/12
+con-leche: check 333491 (76%) t=37.0s busy=11/12
+con-leche: check 342267 (78%) t=37.8s busy=11/12
+con-leche: check 351043 (80%) t=39.0s busy=11/12
+con-leche: check 359819 (82%) t=39.9s busy=11/12
+con-leche: check 368595 (84%) t=41.0s busy=11/12
+con-leche: check 377371 (86%) t=41.8s busy=11/12
+con-leche: check 386147 (88%) t=42.8s busy=11/12
+con-leche: check 394923 (90%) t=44.2s busy=11/12
+con-leche: check 403699 (92%) t=45.2s busy=11/12
+con-leche: check 412475 (94%) t=48.0s busy=11/12
+con-leche: check 421251 (96%) t=49.7s busy=11/12
+con-leche: check 430027 (98%) t=50.5s busy=11/12
+con-leche: check 438803 (100%) t=51.6s busy=0/12
+con-leche: check done: 438803 declarations t=51.6s (check 41.2s)
+con-leche: done: parse 10.3s, check 41.2s, 12 workers t=51.6s
+con-leche: stats: phases: parse 10.3s (index 0.5s), check 41.2s
+con-leche: stats: check pool: 41.274s wall, 12 workers, 438803 records, busy 494.292s (99.7%); tail 0.035s after the last start, 12 busy then, 0.033s worker-time in it (7.9%)
+con-leche: accepted 438803 declarations (--verified)

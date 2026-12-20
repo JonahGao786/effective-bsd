@@ -5,13 +5,17 @@ Mathematical proof and Lean formalization by GPT-6.3 Astra in Codex
 
 [A1 research note](paper/ResidueA1.pdf) · [Lean theorem](verification/upstream/ResidueA1.lean) · [A1 checks](verification/a1/RESULTS.md) · [Main paper](paper/EffectiveBSD.pdf) · [Project status](STATUS.md) · [Sources](references/README.md) · [Archives](ARCHIVE.md)
 
-## Congruent numbers modulo eight · version 0.5.0
+## Congruent numbers modulo eight · version 0.5.1
 
 **Every natural number congruent to 5, 6 or 7 modulo 8 is the area of a right triangle with positive rational sides.** For example, the sides 9/2, 20 and 41/2 give area 45.
 
 The [Lean theorem](verification/upstream/ResidueA1.lean) has only the residue hypothesis. It supplies the [Family 386 rank lower bound](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD.lean) to the [local implication](lean/Family386/Residue.lean). The [audit](verification/a1/records/audit.txt) expands the conclusion and lists the three standard axioms. The [verification guide](verification/a1/README.md) describes the aggregate build and its scope adjustments, declaration checks and a separate ordinary source-build route.
 
-The [four-page note](paper/ResidueA1.pdf) explains central vanishing, the rank inequality and the triangle construction. [LaTeX source](paper/ResidueA1.tex) · [All versions on Zenodo](https://doi.org/10.5281/zenodo.25436585)
+**[Replay the compiled proof](verification/a1/REPLAY.md).** Lean4Lean checked the original files from an empty environment. The Lean kernel rechecked a copy with two unfolding hints adjusted and the same types and proof terms. The checks cover 451,394 declarations, including the proof of the rank lower bound. The [manifest](verification/a1/records/proof-manifest.json) identifies the 14 proof parts and the theorem index. The compiled files are [a separate release asset](https://github.com/JonahGao786/effective-bsd/releases/tag/v0.5.1).
+
+The kernel also checked the proof against a [statement written using core Lean alone](verification/a1/Target.lean). [Nanoda](verification/a1/records/nanoda.txt) and [con-leche](verification/a1/records/con-leche-json.txt) checked the export with all kernel-generated recursors. A [direct con-leche run](verification/a1/records/con-leche-olean.txt) checked the compiled modules. The [replay guide](verification/a1/REPLAY.md) describes both input formats.
+
+The [four-page note from version 0.5.0](paper/ResidueA1.pdf) explains central vanishing, the rank inequality and the triangle construction. [LaTeX source](paper/ResidueA1.tex) · [All versions on Zenodo](https://doi.org/10.5281/zenodo.25436585)
 
 ## Broader project
 

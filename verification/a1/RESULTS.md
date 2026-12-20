@@ -1,8 +1,8 @@
-# A1 verification results · version 0.5.0
+# A1 source record · version 0.5.0
 
 **Theorem.** If a natural number has residue 5, 6 or 7 modulo 8, it is the area of a right triangle with positive rational sides. The [Lean entry](../upstream/ResidueA1.lean) has no rank assumption. Lean also checked [an explicit formulation](../upstream/AuditA1.lean) with the three rational witnesses, positivity, the Pythagorean equation and the area equation.
 
-This record reports the checks at the source release. The [guide](README.md) gives the method and reproduction commands. The [mathematical note](../../paper/ResidueA1.pdf) gives the proof and attribution.
+This record reports the checks at the [version 0.5.0 source release](https://github.com/JonahGao786/effective-bsd/releases/tag/v0.5.0). See the [subsequent proof replays](REPLAY.md) for checks performed after that release. The [guide](README.md) gives the method and reproduction commands. The [mathematical note](../../paper/ResidueA1.pdf) gives the proof and attribution.
 
 | Check | Recorded result |
 | --- | --- |
@@ -18,7 +18,7 @@ The [range ledger](records/ranges.tsv) identifies the 14 pieces of the selected 
 
 ## Verification boundary
 
-This release records source elaboration, the axiom reports and dependency checks. It makes **no claim of a completed fresh kernel replay** of the combined proof. The attempt to pack all the selected declarations into a single file reached the host memory limit after the declaration checks. The separate check of the final application uses the original 14 parts. The single-file artifact is excluded. No successful run of `leanchecker --fresh`, Lean4Lean or any additional independent checker on this final theorem is claimed here.
+Version 0.5.0 recorded source elaboration, the axiom reports and dependency checks. At that date the combined proof had yet to complete a fresh kernel replay. The attempt to pack all the selected declarations into a single file reached the host memory limit after the declaration checks. The separate check of the final application uses the original 14 parts. The single-file artifact is excluded. The [later replay record](REPLAY.md) uses those same 14 parts and a small index.
 
 The local and upstream proofs were joined by retaining the selected compiled declarations and reading them through import-only modules. This differs from a normal build with the full upstream search path. An ordinary full Lake build of all upstream modules is outside this record. Axiom inspection does not replace kernel replay. The [previous replay results](../lean/README.md) apply to the version 0.4 standalone package.
 

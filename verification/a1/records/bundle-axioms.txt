@@ -1,0 +1,24 @@
+def OAI.NumberTheory.BSD.Lower : Prop :=
+∀ (E : WeierstrassCurve Rat),
+  E.IsElliptic →
+    ∀ (L : Complex → Complex),
+      OAI.NumberTheory.EllipticRank.IsLFunction E L →
+        ∀ (m : Nat), LE.le m.cast (analyticOrderAt L 1) → LE.le m.cast (OAI.NumberTheory.EllipticRank.pointRank E)
+theorem OAI.NumberTheory.BSD.rankLowerBound : OAI.NumberTheory.BSD.Lower :=
+fun E hE L hL m hm => OAI.NumberTheory.BSD.HasPoints.le_rank (OAI.NumberTheory.BSD.independentPoints E hE L hL m hm)
+def EffectiveBSD.CongruentNumber : Nat → Prop :=
+fun n =>
+  Exists fun a =>
+    Exists fun b =>
+      Exists fun c =>
+        And (LT.lt 0 a)
+          (And (LT.lt 0 b)
+            (And (LT.lt 0 c)
+              (And (Eq (HAdd.hAdd (HPow.hPow a 2) (HPow.hPow b 2)) (HPow.hPow c 2))
+                (Eq (HMul.hMul a b) (HMul.hMul 2 n.cast)))))
+theorem EffectiveBSD.congruent_of_mod8 : ∀ {n : Nat},
+  Or (Eq (HMod.hMod n 8) 5) (Or (Eq (HMod.hMod n 8) 6) (Eq (HMod.hMod n 8) 7)) → EffectiveBSD.CongruentNumber n :=
+fun {n} h => EffectiveBSD.congruent_of_mod8_of_lower OAI.NumberTheory.BSD.rankLowerBound h
+'OAI.NumberTheory.BSD.rankLowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.congruent_of_mod8_of_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.congruent_of_mod8' depends on axioms: [propext, Classical.choice, Quot.sound]

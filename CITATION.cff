@@ -5,11 +5,11 @@ type: software
 authors:
   - family-names: GAO
     given-names: MINGZE
-version: "0.5.0"
+version: "0.5.1"
 date-released: 2026-12-20
 license: Apache-2.0
 repository-code: "https://github.com/JonahGao786/effective-bsd"
-url: "https://github.com/JonahGao786/effective-bsd/releases/tag/v0.5.0"
+url: "https://github.com/JonahGao786/effective-bsd/releases/tag/v0.5.1"
 keywords:
   - elliptic curves
   - Mordell-Weil rank
@@ -25,7 +25,9 @@ abstract: >-
   The Lean entry point applies the rank lower bound from the pinned
   OpenAI Family 386 sources. The accompanying note explains central
   vanishing and the resulting triangle construction. The release records
-  the aggregate build, proof dependencies and axiom reports. The broader
+  the aggregate build, proof dependencies and axiom reports. Lean4Lean
+  rechecked the original declarations. The native Lean kernel rechecked
+  the same types and bodies with two unfolding hints adjusted. The broader
   project studies decision procedures and finite certificates for ranks
   over the rationals. Its standalone Lean results retain their stated
   premises. This work has not been peer reviewed.

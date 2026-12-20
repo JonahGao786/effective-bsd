@@ -1,0 +1,4 @@
+A1Proof: 451394 constants, 347388 theorems, 10616 inductives, 4 quotient constants
+Axioms [propext, Quot.sound, Classical.choice]
+Constructors 11314, recursors 1276, extra members of mutual blocks 1
+Expected lean4lean addDecl calls 438803

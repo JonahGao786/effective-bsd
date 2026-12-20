@@ -1,0 +1,3 @@
+NormedField.toMetricSpace    abbrev -> regular 1
+MetricSpace.toPseudoMetricSpace    abbrev -> regular 1
+Compared 32688 declarations. Only the two listed hints differ.

@@ -1,5 +1,14 @@
 # Release history
 
+## 0.5.1 · 2026-12-20
+
+* Provide the [compiled residue proof and replay instructions](verification/a1/REPLAY.md). The original 14 parts match the hashes in the version 0.5.0 ledger. A small index contains the final theorem.
+* Record the Lean4Lean replay of the original declarations and the native kernel replay of a copy with two unfolding hints adjusted. Include a [direct dependency table](verification/a1/records/proof-edges.tsv) and a [consistency check](verification/a1/check_replay.py).
+* Check the theorem constant and proof body against a [statement written using only Lean's Init](verification/a1/Target.lean). Compare the 1,932 underlying declarations with the installed library.
+* Compare all 460,736 declarations of the complete interchange file with the original proof and kernel-generated recursors. Record the [Nanoda](verification/a1/records/nanoda.txt) and [con-leche](verification/a1/records/con-leche-json.txt) results.
+* Test the finite Fourier transform at 274,928 frequencies and compare 1,823 good-prime traces. The [program](verification/a1/check_signs.py) uses exact arithmetic.
+* Preserve the original note and the verification scope of the broader project.
+
 ## 0.5.0 · 2026-12-20
 
 * Prove the residue theorem for all natural numbers in classes 5, 6 and 7 modulo 8 using the upstream lower bound, with no rank premise in the final statement.

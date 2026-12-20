@@ -1,0 +1,135 @@
+{
+  "archive": {
+    "sha256": "3c14ea810d5fc4e99f8e4ac038fb66aae4e8f4cfaea5401e318554897f38143a",
+    "size": 1939074175
+  },
+  "index": "819fbf6468815dde3c6579d92271c533f8f7585ebaf34324c82b42ce52955b77",
+  "upstream": "25d68c071b4859f800ddbe07a3d51f37830104d2",
+  "sourceTag": "v0.5.0",
+  "sourceCommit": "46a284a75374cdfada7b9e8b0bf827ac27f28db6",
+  "lean": "5045d0056413266e57c625dcd7c365b10e377c52",
+  "lean4lean": "0048ed71e784ecb5344de3c056cc415e8564f016",
+  "declarations": 451394,
+  "theorems": 347388,
+  "constructors": 11314,
+  "recursors": 1276,
+  "extraMutual": 1,
+  "expectedAdditions": 438803,
+  "originalPart0009": "d023205deb1bc2f4dc54d6a86a11282bb92272e9471960f126b87eb6b3214d16",
+  "nativePart0009": "8cd619715035a9b52ecd0b38b5a04161fadf3927ed2af9d6c7f383a7fb0e7a3f",
+  "changedHints": {
+    "NormedField.toMetricSpace": [
+      "abbrev",
+      "regular 1"
+    ],
+    "MetricSpace.toPseudoMetricSpace": [
+      "abbrev",
+      "regular 1"
+    ]
+  },
+  "runs": {
+    "proof-edges": {
+      "exit": 0,
+      "seconds": 0.51,
+      "peakMiB": 5554,
+      "minFreeMiB": 5869,
+      "binary": "e73a3c0f788a5a36603ea5792ed0ae34f55f77c365a7edfc80970a573f652815",
+      "index": "819fbf6468815dde3c6579d92271c533f8f7585ebaf34324c82b42ce52955b77",
+      "finishedUTC": "2026-12-20T11:19:02.081503+00:00",
+      "transcriptFile": "proof-edges.tsv",
+      "originalLogSHA256": "ed131f3c6bf0794a7cf5fa5100b31ae5d057501c158b4527ca4ab9a0b548ca9d",
+      "transcriptSHA256": "ed131f3c6bf0794a7cf5fa5100b31ae5d057501c158b4527ca4ab9a0b548ca9d",
+      "command": "ProofEdges",
+      "input": "original"
+    },
+    "hint-A1Part0009": {
+      "exit": 0,
+      "seconds": 8.02,
+      "peakMiB": 3022,
+      "minFreeMiB": 14640,
+      "binary": "fcc4a10077d5fdd575592cea5f2981c91cbd77c490c80bc74407908e57e8b87b",
+      "index": "819fbf6468815dde3c6579d92271c533f8f7585ebaf34324c82b42ce52955b77",
+      "finishedUTC": "2026-12-20T11:00:32.510724+00:00",
+      "transcriptFile": "prepare-replay.txt",
+      "originalLogSHA256": "9db276b64657607ff82d468772860adeaa78d16c56a56b7505206feba7b1ba16",
+      "transcriptSHA256": "9db276b64657607ff82d468772860adeaa78d16c56a56b7505206feba7b1ba16",
+      "command": "lean -j2 -M2450 -s65536 --run PrepareReplay.lean original/A1Part0009.olean native/A1Part0009.olean",
+      "input": "original part 0009"
+    },
+    "lean4lean-fresh": {
+      "exit": 0,
+      "seconds": 1689.78,
+      "peakMiB": 6647,
+      "minFreeMiB": 4985,
+      "binary": "de008c0799baf0f11852bed9851e1e5b298cea440d133e4b3a8e0867c01bd232",
+      "index": "819fbf6468815dde3c6579d92271c533f8f7585ebaf34324c82b42ce52955b77",
+      "finishedUTC": "2026-12-20T11:18:06.902123+00:00",
+      "transcriptFile": "lean4lean.txt",
+      "originalLogSHA256": "7ebc1d9749f14451198d05d02adc361065d761e5cde0fbd656767dcd3919d78e",
+      "transcriptSHA256": "7ebc1d9749f14451198d05d02adc361065d761e5cde0fbd656767dcd3919d78e",
+      "command": "lean4lean --fresh A1Proof",
+      "input": "original"
+    },
+    "bundle-axioms": {
+      "exit": 0,
+      "seconds": 83.14,
+      "peakMiB": 5614,
+      "minFreeMiB": 9764,
+      "binary": "fcc4a10077d5fdd575592cea5f2981c91cbd77c490c80bc74407908e57e8b87b",
+      "index": "819fbf6468815dde3c6579d92271c533f8f7585ebaf34324c82b42ce52955b77",
+      "finishedUTC": "2026-12-20T11:52:07.835667+00:00",
+      "transcriptFile": "bundle-axioms.txt",
+      "originalLogSHA256": "9297ef6dbc8549e6df3a49e3fd16f7c5362e4b0008c5fd6d6147aebb128279bf",
+      "transcriptSHA256": "9297ef6dbc8549e6df3a49e3fd16f7c5362e4b0008c5fd6d6147aebb128279bf",
+      "command": "lean -j3 -s65536 BundleAudit.lean",
+      "input": "original"
+    },
+    "target-check": {
+      "exit": 0,
+      "seconds": 9.77,
+      "peakMiB": 8050,
+      "minFreeMiB": 9253,
+      "binary": "fcc4a10077d5fdd575592cea5f2981c91cbd77c490c80bc74407908e57e8b87b",
+      "index": "819fbf6468815dde3c6579d92271c533f8f7585ebaf34324c82b42ce52955b77",
+      "finishedUTC": "2026-12-20T11:43:33.772451+00:00",
+      "transcriptFile": "check-target.txt",
+      "originalLogSHA256": "0874edc4ba8d1574c7540430d63c39f0f6814ea8e077163aec567c18f62f10ab",
+      "transcriptSHA256": "0874edc4ba8d1574c7540430d63c39f0f6814ea8e077163aec567c18f62f10ab",
+      "command": "lean -j1 -s65536 --run CheckTarget.lean Target.olean",
+      "input": "original"
+    },
+    "stock-two": {
+      "exit": 0,
+      "seconds": 1277.73,
+      "peakMiB": 6596,
+      "minFreeMiB": 4985,
+      "binary": "1f18d5f13e24519bc7e21217500b45be36bc6bfde70229556c857e6ad066811f",
+      "index": "819fbf6468815dde3c6579d92271c533f8f7585ebaf34324c82b42ce52955b77",
+      "finishedUTC": "2026-12-20T11:32:11.604142+00:00",
+      "transcriptFile": "leanchecker.txt",
+      "originalLogSHA256": "337596e4d62384cc02988008491877c1f0cf2f8a45f76abb6d62aefbe72e0562",
+      "transcriptSHA256": "337596e4d62384cc02988008491877c1f0cf2f8a45f76abb6d62aefbe72e0562",
+      "command": "leanchecker --fresh -v A1Proof",
+      "input": "two adjusted unfolding hints"
+    }
+  },
+  "bundleAudit": "da8c52e929fb1e6ff10c3511c993df106117167cdad44e3f8bce30451989d306",
+  "target": {
+    "source": "36045f057639bd3e99f7e53a029fa1d6af9b16ce670b05cfb419a211867828cf",
+    "checker": "b4decb896cf95d29227d951ff7ab3dfa7335a65a31432aebf899b880d00ed2ee",
+    "initDeclarations": 1932
+  },
+  "tracedReplay": {
+    "exit": 0,
+    "result": "Replayed 451394 declarations with 9342 generated recursors",
+    "seconds": 1347.43,
+    "finishedUTC": "2026-12-20T11:23:32.060065+00:00",
+    "input": "two adjusted unfolding hints",
+    "extraModule": "c5e8b635cce02a06c5286809b25bbce005b3e1be116ac668af391036ea2f696f",
+    "driverSHA256WithoutNotice": "97949e38d90dc4d89fed2de15e9897017a4a2a6123797748e27a973396147ba8",
+    "binary": "e8dd62495194557138605de743e4b5eee05e1d258d40d5249253b06ce539ef6c",
+    "transcriptSHA256": "4c7c2a2f5196e2aeaadc4372c39574e383f848b4f4524b52cb9b12d98f24269d",
+    "compressedSHA256": "32ee35fc369553d5ca261d41497a8e38bbf1f42e76f41e63b755c9225b119315",
+    "peakMiB": 6596
+  }
+}
