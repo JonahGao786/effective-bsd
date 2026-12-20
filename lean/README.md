@@ -9,11 +9,21 @@ The standalone project uses Lean 4.34.1 and [Mathlib d13f23b7](https://github.co
 * [Residues](EffectiveBSD/Residues.lean) proves the mod-eight test, exact coefficient normalization and the sign convention for the finite theta sums. In particular `computable_tunnellDecision` and `tunnellDecision_eq_true_of_mod8` have **no geometric hypothesis**. They concern the Boolean coefficient test.
 * [Triangles](EffectiveBSD/Triangles.lean) defines the positive-side rational triangle predicate, rules out zero and proves square scaling. The theorems `computable_congruent_of_criterion` and `congruent_of_mod8_of_criterion` take the **explicit hypothesis** `SquarefreeCriterion`. This is the as yet unproved-in-this-package equivalence of the finite test and the triangle predicate for positive squarefree inputs. Thus the proofs of the finite test and its computability do not constitute a full formal proof of congruent-number decidability.
 
+## From triangles to central zeros
+
+* [Torsion](EffectiveBSD/Torsion.lean) ports J. Cruz Cabrera's valuation proof for the family. [Curve](EffectiveBSD/Curve.lean) proves nonsingularity on positive inputs, checks positivity and exceptional points and proves `congruent_iff_rank` for Mathlib's actual rational point group and cardinal rank over the integers. [Witness](EffectiveBSD/Witness.lean) gives an independent primitive recursive witness check, `REPred CongruentNumber`, and a uniform decision theorem given a computable complete negative test.
+* [The CM proof](A1/OAI.lean) constructs an entire function with the specified Euler product and a zero at 1 for each squarefree input in classes 5, 6 and 7. This central-zero theorem needs no rank premise. See [the mathematical derivation](../references/central-zero.md) and [the port and extension notes](A1/NOTICE.md).
+* [Residue](Family386/Residue.lean) proves `congruent_of_mod8_of_lower` for all natural numbers with one of the three remainders. It uses only `OAI.NumberTheory.BSD.Lower` beyond the remainder hypothesis. It needs this inequality at order one. This is a theorem about the positive rational triangle predicate, independent of the signed-count criterion.
+* [Rank](Family386/Rank.lean) uses the pinned `BSD.MainStatement` to identify the geometric predicate with a central zero. It also gives a path through the additional, explicit `TunnellVanishing` premise. [Semidecision](Family386/Semidecision.lean) reduces a different path to a computable test that eventually witnesses central nonvanishing on positive squarefree inputs in classes 1, 2 and 3. The Python interval method does not discharge that Lean hypothesis.
+* The [two statement files](../verification/upstream/README.md) are pinned definitions. The [separate integration target](../verification/upstream/WithFamily.lean) requires an actual upstream build. The local package contains no proof of the rank inequality.
+
 ## Successive Selmer orders
 
 [Stopping](EffectiveBSD/Stopping.lean) proves the arithmetic stopping implication for any base greater than one. Its function `Descent.hit` tests base two by natural multiplication, comparison, division and the integer logarithm. [Search](EffectiveBSD/Search.lean) proves this step primitive recursive, implements the unbounded search with `Nat.find`, and proves its result correct under `Descent.Models`. The separate uniform computability proof uses `Partrec.rfindOpt`. The input code does not contain a rank field.
 
 The hypotheses of `Descent.computable_rank` are the cardinal bounds, power-of-two growth, eventual exhaustion and stabilization in `Models`, and uniform computability of rational 2-torsion counts, class counts and successive Selmer orders. The implementation here does not supply those hypotheses for arithmetic curves. The exact theorem statements are printed in [the audit](../verification/lean/audit.txt).
+
+[Generation](EffectiveBSD/Generation.lean) proves the sumset argument for a set larger than half the quotient and the abstract descent using two height inequalities. The explicit quartic estimates and the Python basis and regulator routines are outside the Lean proof.
 
 ## Reproduction
 

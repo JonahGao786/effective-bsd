@@ -13,7 +13,7 @@ python scripts/inspect_upstream.py --interfaces --fetch
 python scripts/inspect_upstream.py --fetch
 ```
 
-The first command fetches the small interface subset and the second checks the full selected import closure. Omit `--fetch` for offline checks after the sources have been fetched. The default work directory is `.work/upstream/`. The script writes downloaded blobs below `source/` and stores the full header graphs alongside that directory. It compares the JSON summaries with the reference records here. No upstream code or prebuilt Lean object is bundled in this audit.
+The first command fetches the small interface subset and the second checks the full selected import closure. Omit `--fetch` for offline checks after the sources have been fetched. The default work directory is `.work/upstream/`. The script writes downloaded blobs below `source/` and stores the full header graphs alongside that directory. It compares the JSON summaries with the reference records here. There are no prebuilt Lean objects in the release. Under `lean/OAI` the local project includes the two original statement modules listed below.
 
 The `modules.txt` and `interfaces.txt` indexes enumerate modules, with a trailing `.*` denoting all descendants of a namespace. The script validates the Git tree and blob identifiers. The independent content digest is SHA-256 over the concatenation, in ascending module-name order, of each UTF-8 repository-relative path, one NUL byte and the 32-byte SHA-256 of its content. `ParseHeaders.lean` calls Lean's `parseImports'` on the source text. For every selected root, the script follows all OAI imports including private and meta imports. It rejects missing OAI dependencies and imports outside OAI, Mathlib, Init, Lean and Std. It also checks that the union equals the entire index. Counts exclude the internals of external libraries. An import closure is larger than the transitive proof dependencies of an individual declaration in general.
 
@@ -63,3 +63,19 @@ lake env comparator ComparatorChallenges/ShaAV.json
 ```
 
 Preserve the pinned manifest and check for dependency drift before recording any verification. The [Lake configuration](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/lakefile.lean#L167-L182) sets special elaboration options for RADCOM and precompilation for its Chase sublibrary. The [upstream README](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/README.md) discusses Linux memory mapping limits. All three comparator configurations disable Nanoda and list `propext`, `Classical.choice` and `Quot.sound` as permitted axioms.
+
+## Connecting the residue theorem to the implementation
+
+The local modules [EllipticRank.Statement](../../lean/OAI/NumberTheory/EllipticRank/Statement.lean) and [BSD.Statement](../../lean/OAI/NumberTheory/BSD/Statement.lean) are verbatim at the pin. Their Git blob IDs are respectively `7b904a5149a56ca3db1f3e84f9241452acd09f68` and `65f1e89407d3d3c9dd3264d5abd02aafbad492ca`. They define the product, point rank, inequalities and equality. They supply no proof of the lower bound.
+
+[WithFamily.lean](WithFamily.lean) is a separate integration target for a complete upstream build. It applies the local theorem to the published `OAI.NumberTheory.BSD.rankLowerBound`. It imports the implementing module directly. This optional file was **not built in the standalone verification**. No result of running its axiom check is claimed.
+
+For example, on Linux, after building the local library and the matching pinned upstream workspace, use absolute paths in the following commands. Place the complete upstream search path before the local path so that all `OAI` modules come from that checkout.
+
+```sh
+cd "$OPENAI_MATH/lean"
+lake build OAI.NumberTheory.BSD
+lake env sh -c 'LEAN_PATH="$LEAN_PATH:$1/lean/.lake/build/lib/lean" lean -j1 -s65536 "$1/verification/upstream/WithFamily.lean"' sh "$EFFECTIVE_BSD"
+```
+
+This is a check of the integration. A separate upstream proof audit still needs the full comparator workflow above.

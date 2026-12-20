@@ -5,11 +5,11 @@ type: software
 authors:
   - family-names: GAO
     given-names: MINGZE
-version: "0.2.0"
+version: "0.3.0"
 date-released: 2026-12-20
 license: Apache-2.0
 repository-code: "https://github.com/JonahGao786/effective-bsd"
-url: "https://github.com/JonahGao786/effective-bsd/releases/tag/v0.2.0"
+url: "https://github.com/JonahGao786/effective-bsd/releases/tag/v0.3.0"
 keywords:
   - elliptic curves
   - Mordell-Weil rank
@@ -27,8 +27,10 @@ abstract: >-
   the Tate-Shafarevich group at a specified prime. The paper supplies
   termination proofs using the announced OpenAI Family 386 results,
   which already state the two headline consequences over the rationals.
-  Lean proofs cover the finite counts, square reduction, residue classes
-  and search on supplied arithmetic data. The full geometric inputs have
-  not been formalized here. Mathematical derivations, writing, software
-  and partial Lean proofs assisted by OpenAI Codex. This preprint has
-  not been peer reviewed.
+  Further results cover generators, saturation, regulators, torsors and
+  triangles with a prescribed rational cosine. Local Lean proofs verify
+  central zeros for the classes 5, 6 and 7 modulo 8 and derive the
+  triangle statement from the upstream rank lower bound. The Lean
+  formalization is partial and excludes the proofs of the Family 386
+  inputs. This preprint has not been peer reviewed.
+  Mathematical proof and Lean formalization by GPT-6.3 Astra in Codex

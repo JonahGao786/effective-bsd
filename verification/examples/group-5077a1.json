@@ -1,0 +1,147 @@
+{
+  "format": "effective-bsd-group-1",
+  "free_basis": [
+    [
+      "0",
+      "2"
+    ],
+    [
+      "1/4",
+      "13/8"
+    ],
+    [
+      "1",
+      "0"
+    ]
+  ],
+  "height_limit": 3,
+  "method": "height",
+  "rank_proof": {
+    "accuracy": 28,
+    "completed_derivative": {
+      "bits": 34,
+      "high": 2024440724624,
+      "low": 2024440724611
+    },
+    "conductor": 5077,
+    "fe_trials": [
+      [
+        1,
+        72,
+        16
+      ]
+    ],
+    "format": "effective-bsd-rank-1",
+    "independent_mod_two": [
+      [
+        "0",
+        "2"
+      ],
+      [
+        "1/4",
+        "13/8"
+      ],
+      [
+        "1",
+        "0"
+      ]
+    ],
+    "model": [
+      "0",
+      "0",
+      "1",
+      "-7",
+      "6"
+    ],
+    "rank": 3,
+    "sign": -1,
+    "two_torsion_order": 1
+  },
+  "regulator": {
+    "accuracy": 48,
+    "bits": 54,
+    "high": 7514590303137045,
+    "low": 7514590303137041
+  },
+  "representative_coordinates": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      1
+    ],
+    [
+      1,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      -1
+    ],
+    [
+      1,
+      1,
+      -1
+    ]
+  ],
+  "small_point_coordinates": [
+    [
+      -1,
+      -1,
+      -1
+    ],
+    [
+      1,
+      1,
+      -1
+    ],
+    [
+      -2,
+      -1,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1
+    ],
+    [
+      1,
+      1,
+      0
+    ],
+    [
+      1,
+      0,
+      1
+    ]
+  ],
+  "torsion_generators": [],
+  "torsion_orders": []
+}

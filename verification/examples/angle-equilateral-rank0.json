@@ -1,0 +1,28 @@
+{
+  "accuracy": 16,
+  "completed_derivative": {
+    "bits": 22,
+    "high": 1763110,
+    "low": 1763101
+  },
+  "conductor": 24,
+  "fe_trials": [
+    [
+      1,
+      28,
+      16
+    ]
+  ],
+  "format": "effective-bsd-rank-1",
+  "independent_mod_two": [],
+  "model": [
+    "0",
+    "2",
+    "0",
+    "-3",
+    "0"
+  ],
+  "rank": 0,
+  "sign": 1,
+  "two_torsion_order": 4
+}

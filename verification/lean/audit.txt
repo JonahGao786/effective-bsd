@@ -17,6 +17,60 @@ constructor:
     (growth : ∀ (i : ℕ), ∃ u, r ≤ u ∧ d.selmer (i + 1) = d.selmer i * 2 ^ u)
     (exhaustion : ∃ i, ∀ (j : ℕ), i ≤ j → d.classes j = d.torsion * 2 ^ r)
     (stable : ∃ i, ∀ (j : ℕ), i ≤ j → d.selmer (j + 1) = d.selmer j * 2 ^ r) : EffectiveBSD.Descent.Models d r
+def OAI.NumberTheory.EllipticRank.pointRank : WeierstrassCurve ℚ → Cardinal.{0} :=
+fun E => Module.rank ℤ E.toAffine.Point
+def OAI.NumberTheory.EllipticRank.localFactor : WeierstrassCurve ℚ → ℂ → Nat.Primes → ℂ :=
+fun E s p =>
+  have poly := WeierstrassCurve.localPolynomial ℤ_[↑p] (E.baseChange ℚ_[↑p]);
+  (Polynomial.eval₂ (Int.castRingHom ℂ) (↑↑p ^ (-s)) poly)⁻¹
+def OAI.NumberTheory.EllipticRank.IsLFunction : WeierstrassCurve ℚ → (ℂ → ℂ) → Prop :=
+fun E L => Differentiable ℂ L ∧ ∀ (s : ℂ), 3 / 2 < s.re → HasProd (OAI.NumberTheory.EllipticRank.localFactor E s) (L s)
+def OAI.NumberTheory.BSD.Lower : Prop :=
+∀ (E : WeierstrassCurve ℚ),
+  E.IsElliptic →
+    ∀ (L : ℂ → ℂ),
+      OAI.NumberTheory.EllipticRank.IsLFunction E L →
+        ∀ (m : ℕ), ↑m ≤ analyticOrderAt L 1 → ↑m ≤ OAI.NumberTheory.EllipticRank.pointRank E
+def OAI.NumberTheory.BSD.MainStatement : Prop :=
+∀ (E : WeierstrassCurve ℚ),
+  E.IsElliptic →
+    (∃! L, OAI.NumberTheory.EllipticRank.IsLFunction E L) ∧
+      ∀ (L : ℂ → ℂ),
+        OAI.NumberTheory.EllipticRank.IsLFunction E L →
+          ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+def EffectiveBSD.TunnellVanishing : Prop :=
+∀ (d : ℕ),
+  0 < d →
+    Squarefree d →
+      ∀ (L : ℂ → ℂ),
+        OAI.NumberTheory.EllipticRank.IsLFunction (EffectiveBSD.congruentCurve d) L →
+          (L 1 = 0 ↔ EffectiveBSD.tunnellCoefficient d = 0)
+def EffectiveBSD.CentralExclusion : (ℕ → ℕ → Bool) → Prop :=
+fun test =>
+  ∀ (d : ℕ),
+    0 < d →
+      Squarefree d →
+        d % 8 = 1 ∨ d % 8 = 2 ∨ d % 8 = 3 →
+          ∀ (L : ℂ → ℂ),
+            OAI.NumberTheory.EllipticRank.IsLFunction (EffectiveBSD.congruentCurve d) L →
+              ((∃ i, test d i = true) ↔ L 1 ≠ 0)
+EffectiveBSD.congruent_iff_rank {n : ℕ} (hn : 0 < n) :
+  EffectiveBSD.CongruentNumber n ↔ Module.rank ℤ (EffectiveBSD.congruentCurve n).toAffine.Point ≠ 0
+EffectiveBSD.CM.euler_product {d : ℕ} (hsq : Squarefree d) {s : ℂ} (hs : 3 / 2 < s.re) :
+  HasProd (OAI.NumberTheory.EllipticRank.localFactor (ZInQ.shortCurve (-↑d ^ 2)) s)
+    ((ZInQ.shortCurve (-↑d ^ 2)).LSeries s)
+EffectiveBSD.congruent_curve_central_zero {d : ℕ} (hd : d % 8 = 5 ∨ d % 8 = 6 ∨ d % 8 = 7) (hsq : Squarefree d) :
+  ∃ L, OAI.NumberTheory.EllipticRank.IsLFunction (EffectiveBSD.congruentCurve d) L ∧ L 1 = 0
+EffectiveBSD.congruent_of_mod8_of_lower (lower : OAI.NumberTheory.BSD.Lower) {n : ℕ}
+  (h : n % 8 = 5 ∨ n % 8 = 6 ∨ n % 8 = 7) : EffectiveBSD.CongruentNumber n
+EffectiveBSD.congruent_iff_central (bsd : OAI.NumberTheory.BSD.MainStatement) {n : ℕ} (hn : 0 < n) {L : ℂ → ℂ}
+  (hL : OAI.NumberTheory.EllipticRank.IsLFunction (EffectiveBSD.congruentCurve n) L) :
+  EffectiveBSD.CongruentNumber n ↔ L 1 = 0
+EffectiveBSD.computable_congruent_of_vanishing (bsd : OAI.NumberTheory.BSD.MainStatement)
+  (ht : EffectiveBSD.TunnellVanishing) : ComputablePred EffectiveBSD.CongruentNumber
+EffectiveBSD.re_congruent : REPred EffectiveBSD.CongruentNumber
+EffectiveBSD.computable_congruent_of_centralExclusion (bsd : OAI.NumberTheory.BSD.MainStatement) {test : ℕ → ℕ → Bool}
+  (hc : Computable₂ test) (ht : EffectiveBSD.CentralExclusion test) : ComputablePred EffectiveBSD.CongruentNumber
 EffectiveBSD.tunnellA_eq_ncard (n : ℕ) :
   EffectiveBSD.tunnellA n = {p | 2 * p.1 ^ 2 + p.2.1 ^ 2 + 32 * p.2.2 ^ 2 = ↑n}.ncard
 EffectiveBSD.tunnellB_eq_ncard (n : ℕ) :
@@ -33,6 +87,14 @@ EffectiveBSD.computable_congruent_of_criterion (criterion : EffectiveBSD.Squaref
 EffectiveBSD.Descent.computable_rank {α : Type} [Primcodable α] {D : α → EffectiveBSD.Descent.Data} {r : α → ℕ}
   (hm : ∀ (x : α), EffectiveBSD.Descent.Models (D x) (r x)) (ht : Computable fun x => (D x).torsion)
   (hc : Computable₂ fun x i => (D x).classes i) (hs : Computable₂ fun x i => (D x).selmer i) : Computable r
+EffectiveBSD.Descent.sums_of_accepts.{u_1, u_2} {G : Type u_1} {Q : Type u_2} [AddCommGroup G] [AddCommGroup Q]
+  [Fintype Q] {t a b : ℕ} (π : G →+ Q) (points : Finset G) [DecidableEq Q] (bound : Fintype.card Q * a ≤ t * b)
+  (hit : EffectiveBSD.Descent.accepts 2 t (Finset.image (⇑π) points).card a b = true) (P : G) :
+  ∃ R ∈ points, ∃ S ∈ points, π P = π (R + S)
+EffectiveBSD.Descent.generation_bound.{u_1} {G : Type u_1} [AddCommGroup G] (S : AddSubgroup G) (H : G → ℕ) (J K : ℚ)
+  (hj : 0 ≤ J) (dup : ∀ (P : G), ↑(H P) ^ 4 ≤ J * ↑(H (P + P)))
+  (represent : ∀ (P : G), ∃ R ∈ S, (∃ Q, P - R = Q + Q) ∧ ↑(H (P + R)) * ↑(H (P - R)) ≤ K * ↑(H P) ^ 2)
+  (small : ∀ (P : G), ↑(H P) ^ 6 ≤ J ^ 2 * K → P ∈ S) (positive : ∀ (P : G), 0 < H P) : S = ⊤
 'EffectiveBSD.squareScale_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EffectiveBSD.squarefreePart_mul_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EffectiveBSD.squarefree_squarefreePart' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -76,6 +138,49 @@ EffectiveBSD.Descent.computable_rank {α : Type} [Primcodable α] {D : α → Ef
 'EffectiveBSD.Descent.Models.search_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EffectiveBSD.Descent.primrec_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EffectiveBSD.Descent.computable_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Descent.two_summands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Descent.sums_of_accepts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Descent.generation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CongruentTorsion.isOfFinAddOrder_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CongruentTorsion.isOfFinAddOrder_some_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZInQ.Contrib.functionalEquation5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZInQ.Contrib.HeckeFE.cdFourier_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZInQ.Contrib.HeckeFE.cdFourier_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.congruentCurve_discriminant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.congruentCurve_isElliptic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.congruent_iff_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.congruent_iff_infinite_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.congruent_iff_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.computable_congruent_of_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.congruent_iff_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.checkTriangle_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.primrec_checkTriangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.re_congruent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.race_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.race_terminates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.race_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.computable_race' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.computable_congruent_of_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.congruent_iff_central' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.congruent_of_negative_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.congruent_of_residue_from_vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.squarefreeCriterion_of_vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.computable_congruent_of_vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.CM.central_vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.CM.exists_central_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.CM.PadicModel.localPolynomial_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.CM.localFactor_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.CM.euler_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.CM.isLFunction_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.CM.central_vanishing_OAI' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.CM.exists_central_zero_OAI' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.congruent_curve_central_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.congruent_of_mod8_of_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.congruent_of_mod8_of_bsd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.computable_analyticNegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.analyticNegative_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.analyticNegative_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.computable_congruent_of_centralExclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
 [false, true, true, true, false, true, true, true, true, false]
 (4, 8, 4, 20)
 1

@@ -1,34 +1,37 @@
 Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
-Original SHA256 7d63bc3cf1f2ef7b23d2426a982da0fbfac654ec9d20f4bf639c406b665871c3
+Original SHA256 865d0251d2ba702ac82396aea7ed71d3c689167a062af828bf1a8c83ba12c8ff
 replaying EffectiveBSDProof with --fresh
-.lake\build\proofs\EffectiveBSDProof.olean: 9722 constants, 5848 theorems, 369 inductives, 4 quotient constants
-Constructors 440, recursors 82, extra members of mutual blocks 0
-Expected lean4lean addDecl calls 9200
+.lake\build\proofs\EffectiveBSDProof.olean: 73827 constants, 57497 theorems, 1111 inductives, 4 quotient constants
+Constructors 1229, recursors 321, extra members of mutual blocks 0
+Expected lean4lean addDecl calls 72277
 lean4lean SHA256 de008c0799baf0f11852bed9851e1e5b298cea440d133e4b3a8e0867c01bd232
-checked 9200 declarations
-Replaying 9722 declarations to regenerate all recursors.
-Original types and bodies matched. Supplied 289 missing recursors.
-Saved 10011 declarations, with no imports.
-Completed SHA256 b7d8c5f06cccd3c16a784b0234f36d2ea84c3cc9ef04da9af074396c6f7806d0
-Exchange SHA256 bdd6691f6ddfb543591a7b4ca862115cef88f3fc816298512e985962d696a519
-NDJSON SHA256 b3701c90d49cf8886537cfde79368420a6a705aa1d6b05e9a34ae98e90ed978c
-NDJSON declaration records {'def': 2974, 'thm': 5848, 'axiom': 3, 'quot': 4, 'opaque': 2, 'inductive': 369} grouped 9200 expanded 10011
-Decoded 10011 declarations.
-Round trip matched 10011 declarations including 5848 theorems. Axioms [Quot.sound, propext, Classical.choice].
+EffectiveBSDProof:defnDecl IsDedekindDomain.HeightOneSpectrum.adicCompletion.valueGroupEquiv: lean4lean took 1418
+EffectiveBSDProof:thmDecl IsDedekindDomain.HeightOneSpectrum.adicCompletion.valueGroupOrderIso._proof_11: lean4lean took 1435
+EffectiveBSDProof:thmDecl IsDedekindDomain.HeightOneSpectrum.adicCompletion.embedding_valueGroupOrderIso: lean4lean took 1328
+checked 72277 declarations
+Replaying 73827 declarations to regenerate all recursors.
+Original types and bodies matched. Supplied 792 missing recursors.
+Saved 74619 declarations, with no imports.
+Completed SHA256 52a084d68e7b3cf6dd998141ddf81ab3aa0560f80ff7eca6b2bc217f12faaaab
+Exchange SHA256 879a1d92f6a37ddc367bccd8120d6a02510d3ccefa9e2b9c514b0c4bee2022a6
+NDJSON SHA256 c4ea22d58374bded1fc38db7478e64307aca0c7d4d0cf6855072fbe59aaaf8c1
+NDJSON declaration records {'def': 13610, 'thm': 57497, 'axiom': 3, 'quot': 4, 'opaque': 52, 'inductive': 1111} grouped 72277 expanded 74619
+Decoded 74619 declarations.
+Round trip matched 74619 declarations including 57497 theorems. Axioms [Quot.sound, propext, Classical.choice].
 Nanoda SHA256 ac14def6f26ff4d8a3e3ddae79f638bb8e92037658b73d68c1a6239db6c0c6e8
 axiom propext {a b : Prop} : Iff a b → Eq a b
 
-axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
-
 axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
 
-Checked 10011 declarations with no errors
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 74619 declarations with no errors
 con-leche SHA256 ab8bd2a6cdf62831fd210cd54a61051e04bc983ddafebee764c92636d40600b2
-con-leche: stats: phases: parse 0.1s (index 0.0s), check 1.7s
-con-leche: stats: check (one worker): 1.792s wall, 1 worker, 9200 records, busy 1.789s (99.8%)
-con-leche: accepted 9200 declarations (--verified)
+con-leche: stats: phases: parse 1.5s (index 0.2s), check 30.7s
+con-leche: stats: check (one worker): 30.753s wall, 1 worker, 72277 records, busy 30.727s (99.9%)
+con-leche: accepted 72277 declarations (--verified)
 con-leche: graph: acyclic: 1 modules, 0 import edges
-con-leche: stats: phases: parse 0.2s (index 0.0s), check 1.8s
-con-leche: stats: check (one worker): 1.836s wall, 1 worker, 9200 records, busy 1.833s (99.8%)
-con-leche: accepted 9200 declarations (--verified)
+con-leche: stats: phases: parse 3.6s (index 0.0s), check 32.2s
+con-leche: stats: check (one worker): 32.218s wall, 1 worker, 72277 records, busy 32.187s (99.9%)
+con-leche: accepted 72277 declarations (--verified)
 All proof-object and interchange checks passed.

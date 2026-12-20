@@ -1,5 +1,5 @@
 Reading types and proof bodies from EffectiveBSD.
-Proof closure: 9722 declarations, 5848 theorems, 43 targets.
+Proof closure: 73827 declarations, 57497 theorems, 86 targets.
 Reachable axioms: [Quot.sound, propext, Classical.choice]
 All declarations in the closure passed the axiom, safety and totality checks.
 Export complete, with no imports.

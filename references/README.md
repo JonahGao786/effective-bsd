@@ -26,3 +26,12 @@ The Lean toolchain is 4.34.1 and the Mathlib revision is `d13f23b723b8a846827a24
 * [Local data](local.md), [analytic enclosures](analytic.md) and [batch Tunnell tests](batch.md) give the arithmetic conventions, error analysis and independent comparisons.
 * [Family 386 source inspection](../verification/upstream/README.md) gives both the selected proof roots and the statement-only interfaces. An independent [specification audit by T. Wildberger](https://github.com/TWildberger/frontier-fc-bridges/blob/dea33a324fe2184979a057bcd82c38742985762e/OpenAIBSDBridge.lean) also examines the distinction between the announced rank result and the remaining strong formula.
 * [Hecke CM](https://github.com/patunz/hecke-cm/tree/b0c5a551aa6965204cda9421ba3b6bb407fc8b35) and [verified-lcalc](https://github.com/khwilson/verified-lcalc/tree/38ab3f34f4b680d801b9f9ce926fafcecc5c38bd) are relevant to a Lean route via central values. The latter's [modularity assumption](https://github.com/khwilson/verified-lcalc/blob/38ab3f34f4b680d801b9f9ce926fafcecc5c38bd/VerifiedLmfdb/Assumptions/Modularity.lean#L25) cannot be used as an axiom in the present project. Neither project is imported by this version.
+
+* [Cinna Davis, bsd-further](https://github.com/1337isnot1337/bsd-further/tree/1c3433de9c4d3111ee0213f27f34af21375363e1) reports a reduction of the weak BSD import closure from 14,694 to 14,153 modules. It uses a different source revision. The author marks verification incomplete. No reduction from that project is used here.
+
+## Additional derivations and checks
+
+* [The Gaussian character and central zeros](central-zero.md) describes the relation to Jack McCarthy's fork, prior Lean treatments of the signs, the extensions for 6 and 7, and the identification with the pinned Euler product.
+* [Gaussian lattice sums](lattice.md) proves the truncation error of the two-search algorithm and gives an explicit witness search independent of Tunnell.
+* [Mordell–Weil bases](generators.md) gives the finite height bound, point decomposition, subgroup algorithms, index certificates and regulator estimates, with links to prior work.
+* [Prescribed rational cosines](angles.md) distinguishes the logical dependence of the Im–Shin theorems, the evaluation of their tables and the independent point and derivative checks.

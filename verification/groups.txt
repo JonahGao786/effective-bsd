@@ -1,0 +1,8 @@
+11a1 rank 0 torsion (5,) method torsion regulator accuracy 48
+37a1 rank 1 torsion () method height regulator accuracy 48
+154a2 rank 1 torsion (2,) method index regulator accuracy 48
+389a1 rank 2 torsion () method height regulator accuracy 48
+5077a1 rank 3 torsion () method height regulator accuracy 48
+234446a1 rank 4 torsion () method height regulator accuracy 48
+19047851 rank 5 torsion () method height regulator accuracy 96
+Verified all groups and the rank-zero equilateral example.

@@ -1,0 +1,29 @@
+Matched expansion coefficients {'forms': 48, 'summands': 167, 'coefficients': 7200, 'nonzero': 265}
+checked cosine numerator ±3 through odd part 1
+checked cosine numerator ±3 through odd part 11
+checked cosine numerator ±3 through odd part 21
+checked cosine numerator ±3 through odd part 31
+checked cosine numerator ±3 through odd part 41
+checked cosine numerator ±3 through odd part 51
+checked cosine numerator ±3 through odd part 61
+checked cosine numerator ±3 through odd part 71
+checked cosine numerator ±3 through odd part 91
+checked cosine numerator ±3 through odd part 101
+checked cosine numerator ±3 through odd part 111
+checked cosine numerator ±3 through odd part 131
+checked cosine numerator ±3 through odd part 141
+checked cosine numerator ±4 through odd part 1
+checked cosine numerator ±4 through odd part 11
+checked cosine numerator ±4 through odd part 21
+checked cosine numerator ±4 through odd part 31
+checked cosine numerator ±4 through odd part 41
+checked cosine numerator ±4 through odd part 51
+checked cosine numerator ±4 through odd part 61
+checked cosine numerator ±4 through odd part 71
+checked cosine numerator ±4 through odd part 91
+checked cosine numerator ±4 through odd part 101
+checked cosine numerator ±4 through odd part 111
+checked cosine numerator ±4 through odd part 131
+checked cosine numerator ±4 through odd part 141
+Common nonzero sample ratios in 48 rows
+Checks passed {'signs': 488, 'positive_central': 217, 'negative_sign': 240, 'zero_contained': 31}

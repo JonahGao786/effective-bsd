@@ -23,7 +23,10 @@ def readTargets : IO (List Name) := do
       ts := n :: ts
   let required := [`EffectiveBSD.computable_congruent_of_criterion,
     `EffectiveBSD.computable_tunnellDecision, `EffectiveBSD.tunnellDecision_eq_true_of_mod8,
-    `EffectiveBSD.Descent.computable_rank, `EffectiveBSD.Descent.Models.search_eq]
+    `EffectiveBSD.Descent.computable_rank, `EffectiveBSD.Descent.Models.search_eq,
+    `EffectiveBSD.Descent.sums_of_accepts, `EffectiveBSD.Descent.generation_bound,
+    `EffectiveBSD.congruent_curve_central_zero, `EffectiveBSD.congruent_of_mod8_of_lower,
+    `EffectiveBSD.computable_congruent_of_centralExclusion, `EffectiveBSD.congruent_iff_rank]
   for n in required do
     unless ts.contains n do throw <| IO.userError s!"Missing audit target {n}"
   return ts.reverse

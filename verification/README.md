@@ -9,7 +9,7 @@ python -B -m algorithms.fibers 0 0 0 -36 0 --height 20
 python -B -m algorithms.fibers 0 1 1 -2 0 --height 25
 ```
 
-There are 40 tests. The signed-box histograms count ordered triples in the original four forms. The series check multiplies a truncated product and a theta series using integers. The elliptic tests use independent point enumeration, a long-model tangent formula, models with rational 4-torsion and large coordinate changes. The descent tests generate finite group models with known ranks and prescribed primary factors. These tests exercise the stopping rule without making claims about Selmer orders of arithmetic examples.
+There are 78 tests. The signed-box histograms count ordered triples in the original four forms. The series check multiplies a truncated product and a theta series using integers. The elliptic tests use independent point enumeration, a long-model tangent formula, models with rational 4-torsion and large coordinate changes. The descent tests generate finite group models with known ranks and prescribed primary factors. These tests exercise the stopping rule without making claims about Selmer orders of arithmetic examples.
 
 ## Analytic rank
 
@@ -29,6 +29,29 @@ For the [local data comparison](../references/local.md), download Cremona's tabl
 ## Congruent numbers in batches
 
 Run `python -B -m scripts.check_batch 10000000` to compare two complete arrays of signed coefficients. The [ten-million result](batch-10m.txt) includes the digest of the Boolean decisions. The [one-million comparison](batch-1m.txt) also checks a local copy of CN.rank. See [the implementation and data references](../references/batch.md).
+
+## Full groups and regulators
+
+```sh
+python -B -m algorithms.group 0 1 1 -2 0 --regulator-bits 80
+python -B -m algorithms.group --verify verification/examples/group-19047851.json
+python -B scripts/check_generators.py path/to/tables
+python -B scripts/check_regulators.py path/to/tables
+```
+
+The [group check](groups.txt) covers all seven group records. Run `python -B scripts/check_groups.py` to repeat it. The files named `group-*.json` include rank certificates and use the original Weierstrass coordinates. The verifier checks these records without a search for generators. [The group guide](../references/generators.md) explains the fields, the two proof methods and the data needed for the last two commands. See the [Cremona comparison](generators.txt) and [tangent-law check](regulators.txt). The latter repeats selected regulators numerically. The guaranteed error bound is supplied by the interval algorithm.
+
+## Triangles and angles
+
+```sh
+python -B -m algorithms.triangle_search 6
+python -B -m algorithms.triangle_search 2
+python -B -m algorithms.angles 1 1 2
+python -B scripts/angle_witnesses.py
+python -B scripts/check_angle_ranks.py
+```
+
+The first two commands illustrate the [Gaussian method](../references/lattice.md). The third demonstrates a rational-angle torsion case. The [angle guide](../references/angles.md) gives the commands requiring the original Im–Shin HTML, the ellipsoid enumeration, and the formulas checked by [the comparison](angles.txt). The [rank-two results](angle-ranks.txt) use columns `n s N sign low high bits` for cosine `s/5`. Each interval has endpoints given by the two integers divided by 2 to the last column. The verification uses the two point witnesses and a nonvanishing second derivative.
 
 ## Lean and paper
 

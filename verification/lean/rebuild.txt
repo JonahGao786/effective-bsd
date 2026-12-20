@@ -14,8 +14,40 @@ Compiling EffectiveBSD/Squarefree.lean source SHA256 542d6fccb4d0ed7eaa1d790535a
 Compiling EffectiveBSD/Counts.lean source SHA256 fb731b78c9a56caeaff67ff693170185c3428b26f3bf620a4300f9245dd14ebf
 Compiling EffectiveBSD/Residues.lean source SHA256 3de5c98cc9d0c30a6ca10e9721d5ac1d384280e5818c60b8011f4d1e5a8fddee
 Compiling EffectiveBSD/Triangles.lean source SHA256 daa7b782881257e9ba749b4af9f57df76025cbe614457bdd1bc8d6c967e5d2e9
-Compiling EffectiveBSD.lean source SHA256 925015f226a3d913db9b799575cf12cd7cb04f238802c947587ff2dbe1098b33
-Compiling Audit.lean source SHA256 3b8a93741ebf54f1504755903507459357e5a6855349a4403702199a28ef4cb9
+Compiling EffectiveBSD/Witness.lean source SHA256 aa7d04a5312e15cb28bf768e55093f85de002ed61b3a47387119b02cb4e41512
+Compiling EffectiveBSD/Generation.lean source SHA256 9b4b212547689c74475f0e9a4e97c2f6d3e38793cdbbfa5e626593c01dfe2282
+Compiling EffectiveBSD/Torsion.lean source SHA256 0910f19a613ec337e8082671d9977c13c59b0fbf054b1887ef9c5833acbd3426
+Compiling EffectiveBSD/Curve.lean source SHA256 18b1b54617ce9e837ab000d3e4d38e6e847cff67e25d7a806c42d58fc27cb236
+Compiling OAI/NumberTheory/EllipticRank/Statement.lean source SHA256 83dd246201b517431cc5ccf7befb0819096b7b8d3c2b6086232919d7beaf93c5
+Compiling OAI/NumberTheory/BSD/Statement.lean source SHA256 4fc28a16f2d9831f468c664fa910cb2d8cbd6858ac5f10efe04d1f3a88bf3427
+Compiling Family386/Rank.lean source SHA256 bb84151cd9ace11505ec153b6b41b006a99d47bed5b267f06e9a165ae1e89967
+Compiling A1/Local.lean source SHA256 94230e62e264b7c8b3d025cbb94a69cfefc17b0c1c739695968b5b156de00bd1
+Compiling A1/Continuation.lean source SHA256 78c598ef12e4e806d825ab4431d8d879d635a563b10e2e604835b4e0de2f088a
+Compiling A1/Gauss.lean source SHA256 54221d8a082fb71d7a6c2a40ef875e48a13b722464aa611a6faea737ae4a08e1
+Compiling A1/Theta.lean source SHA256 44ad96b9f4aca671bcc5bbd5e897cab00484fb51b8c60ca9b1ba07d6d13bc22f
+Compiling A1/Dual.lean source SHA256 b72c2dcc58e8aee1a44858365a40127ade1981c8dd567f9a4ae7c981f7287ff2
+Compiling A1/Euler.lean source SHA256 2940ffaee4a932de42db7a55ef01c38e3a6df577ad60b25fa88b2e42c9d58cb3
+Compiling A1/Fourier.lean source SHA256 6d630b3c28fe36daa4a15042c6bb3fdaacccfd5f41504cfc6dfe8e9a634c5592
+Compiling A1/GaussQuadratic.lean source SHA256 7a76ea91320c8bdaa557d22ab918d2aeb896d347a7bdb0b1244b37f330733763
+Compiling A1/GaussPrime.lean source SHA256 39c70a07fd9b78fec475d2521d4478924bd60c7c1388e544643c119d036f2a9c
+Compiling A1/FourierThree.lean source SHA256 5608cf20f89060543fecdd31f82d280dd540046241ad44752d5ecb908b233796
+Compiling A1/Weights.lean source SHA256 dffea95038698b81180be9cfde1bc21d70fe31568edf98b079ec097f00e79bfc
+Compiling A1/Recurrence.lean source SHA256 3072223985b240794e3fd07dade6b89f7a3c2767f4e70cbb97ff1e671f860cef
+Compiling A1/Multiplicative.lean source SHA256 d3eec828db07e551c94eabd24e624e28c397b5405064888d07737502ec2fe5ab
+Compiling A1/Hecke.lean source SHA256 c397de2c7a802671c9f2967e30b9c1a83c417a8ecc1d71c30fa9161402de8182
+Compiling A1/GaussLink.lean source SHA256 f829903fe237fe33d2a6819c09311823d5763f0af383259573a94c33461043f4
+Compiling A1/EvenLocal.lean source SHA256 918bc7f5e4edbfd4d3b71b9d84373b7f09363ec444baeb027201f3b298124328
+Compiling A1/Twist.lean source SHA256 8e5603fa4c857722e562e179e2365a62f5021df9c4d2ccc0a20ffea6ea3f74aa
+Compiling A1/Eigen.lean source SHA256 bc92d7de6d5449bc44e5c2bb70d2f5ba0d487d04438d6613aae052b7d85fb851
+Compiling A1/Central.lean source SHA256 89801175778bf961afce9994c3569248f424369408b3b7ba0d2111ba28b16702
+Compiling A1/Summable.lean source SHA256 25f7b3d4487f824f519f325d9e6f173861a37055f833a7ff36b1ce769e1ebc06
+Compiling A1/Evaluation.lean source SHA256 22baae5f81d3ddf93c892669dd48d6354685f959136990bf4b0dd4564a0212b6
+Compiling A1/Padic.lean source SHA256 f439ac28a52a33caf39f275332ce7a1ab2046a32bb3e81156290029a444d8c8a
+Compiling A1/OAI.lean source SHA256 b9f34e4a35f42a1fbb8e2d77fab162e5321f9c31e48b1ea61de26496559bcd1c
+Compiling Family386/Residue.lean source SHA256 b3a5114e8dc0f51c9b53c1a117f5cac111ec98f0a544d981f5f3e970d3c1b6f8
+Compiling Family386/Semidecision.lean source SHA256 54d6bc62ed865264ad6e56a8a5a3906f02d6185a8d9fcea2bfb4ca62ad9d7a70
+Compiling EffectiveBSD.lean source SHA256 07c8438c3b17fbf8f3b269aa1099e47205af1c3d35ec8ee854d70f5c377e5d73
+Compiling Audit.lean source SHA256 20020d21aef8c421bc737074a60122bd280b005a8dbf1d9f6c5db1b107540087
 def EffectiveBSD.CongruentNumber : ℕ → Prop :=
 fun n => ∃ a b c, 0 < a ∧ 0 < b ∧ 0 < c ∧ a ^ 2 + b ^ 2 = c ^ 2 ∧ a * b = 2 * ↑n
 def EffectiveBSD.SquarefreeCriterion : Prop :=
@@ -35,6 +67,60 @@ constructor:
     (growth : ∀ (i : ℕ), ∃ u, r ≤ u ∧ d.selmer (i + 1) = d.selmer i * 2 ^ u)
     (exhaustion : ∃ i, ∀ (j : ℕ), i ≤ j → d.classes j = d.torsion * 2 ^ r)
     (stable : ∃ i, ∀ (j : ℕ), i ≤ j → d.selmer (j + 1) = d.selmer j * 2 ^ r) : EffectiveBSD.Descent.Models d r
+def OAI.NumberTheory.EllipticRank.pointRank : WeierstrassCurve ℚ → Cardinal.{0} :=
+fun E => Module.rank ℤ E.toAffine.Point
+def OAI.NumberTheory.EllipticRank.localFactor : WeierstrassCurve ℚ → ℂ → Nat.Primes → ℂ :=
+fun E s p =>
+  have poly := WeierstrassCurve.localPolynomial ℤ_[↑p] (E.baseChange ℚ_[↑p]);
+  (Polynomial.eval₂ (Int.castRingHom ℂ) (↑↑p ^ (-s)) poly)⁻¹
+def OAI.NumberTheory.EllipticRank.IsLFunction : WeierstrassCurve ℚ → (ℂ → ℂ) → Prop :=
+fun E L => Differentiable ℂ L ∧ ∀ (s : ℂ), 3 / 2 < s.re → HasProd (OAI.NumberTheory.EllipticRank.localFactor E s) (L s)
+def OAI.NumberTheory.BSD.Lower : Prop :=
+∀ (E : WeierstrassCurve ℚ),
+  E.IsElliptic →
+    ∀ (L : ℂ → ℂ),
+      OAI.NumberTheory.EllipticRank.IsLFunction E L →
+        ∀ (m : ℕ), ↑m ≤ analyticOrderAt L 1 → ↑m ≤ OAI.NumberTheory.EllipticRank.pointRank E
+def OAI.NumberTheory.BSD.MainStatement : Prop :=
+∀ (E : WeierstrassCurve ℚ),
+  E.IsElliptic →
+    (∃! L, OAI.NumberTheory.EllipticRank.IsLFunction E L) ∧
+      ∀ (L : ℂ → ℂ),
+        OAI.NumberTheory.EllipticRank.IsLFunction E L →
+          ∃ a, analyticOrderAt L 1 = ↑a ∧ OAI.NumberTheory.EllipticRank.pointRank E = ↑a
+def EffectiveBSD.TunnellVanishing : Prop :=
+∀ (d : ℕ),
+  0 < d →
+    Squarefree d →
+      ∀ (L : ℂ → ℂ),
+        OAI.NumberTheory.EllipticRank.IsLFunction (EffectiveBSD.congruentCurve d) L →
+          (L 1 = 0 ↔ EffectiveBSD.tunnellCoefficient d = 0)
+def EffectiveBSD.CentralExclusion : (ℕ → ℕ → Bool) → Prop :=
+fun test =>
+  ∀ (d : ℕ),
+    0 < d →
+      Squarefree d →
+        d % 8 = 1 ∨ d % 8 = 2 ∨ d % 8 = 3 →
+          ∀ (L : ℂ → ℂ),
+            OAI.NumberTheory.EllipticRank.IsLFunction (EffectiveBSD.congruentCurve d) L →
+              ((∃ i, test d i = true) ↔ L 1 ≠ 0)
+EffectiveBSD.congruent_iff_rank {n : ℕ} (hn : 0 < n) :
+  EffectiveBSD.CongruentNumber n ↔ Module.rank ℤ (EffectiveBSD.congruentCurve n).toAffine.Point ≠ 0
+EffectiveBSD.CM.euler_product {d : ℕ} (hsq : Squarefree d) {s : ℂ} (hs : 3 / 2 < s.re) :
+  HasProd (OAI.NumberTheory.EllipticRank.localFactor (ZInQ.shortCurve (-↑d ^ 2)) s)
+    ((ZInQ.shortCurve (-↑d ^ 2)).LSeries s)
+EffectiveBSD.congruent_curve_central_zero {d : ℕ} (hd : d % 8 = 5 ∨ d % 8 = 6 ∨ d % 8 = 7) (hsq : Squarefree d) :
+  ∃ L, OAI.NumberTheory.EllipticRank.IsLFunction (EffectiveBSD.congruentCurve d) L ∧ L 1 = 0
+EffectiveBSD.congruent_of_mod8_of_lower (lower : OAI.NumberTheory.BSD.Lower) {n : ℕ}
+  (h : n % 8 = 5 ∨ n % 8 = 6 ∨ n % 8 = 7) : EffectiveBSD.CongruentNumber n
+EffectiveBSD.congruent_iff_central (bsd : OAI.NumberTheory.BSD.MainStatement) {n : ℕ} (hn : 0 < n) {L : ℂ → ℂ}
+  (hL : OAI.NumberTheory.EllipticRank.IsLFunction (EffectiveBSD.congruentCurve n) L) :
+  EffectiveBSD.CongruentNumber n ↔ L 1 = 0
+EffectiveBSD.computable_congruent_of_vanishing (bsd : OAI.NumberTheory.BSD.MainStatement)
+  (ht : EffectiveBSD.TunnellVanishing) : ComputablePred EffectiveBSD.CongruentNumber
+EffectiveBSD.re_congruent : REPred EffectiveBSD.CongruentNumber
+EffectiveBSD.computable_congruent_of_centralExclusion (bsd : OAI.NumberTheory.BSD.MainStatement) {test : ℕ → ℕ → Bool}
+  (hc : Computable₂ test) (ht : EffectiveBSD.CentralExclusion test) : ComputablePred EffectiveBSD.CongruentNumber
 EffectiveBSD.tunnellA_eq_ncard (n : ℕ) :
   EffectiveBSD.tunnellA n = {p | 2 * p.1 ^ 2 + p.2.1 ^ 2 + 32 * p.2.2 ^ 2 = ↑n}.ncard
 EffectiveBSD.tunnellB_eq_ncard (n : ℕ) :
@@ -51,6 +137,14 @@ EffectiveBSD.computable_congruent_of_criterion (criterion : EffectiveBSD.Squaref
 EffectiveBSD.Descent.computable_rank {α : Type} [Primcodable α] {D : α → EffectiveBSD.Descent.Data} {r : α → ℕ}
   (hm : ∀ (x : α), EffectiveBSD.Descent.Models (D x) (r x)) (ht : Computable fun x => (D x).torsion)
   (hc : Computable₂ fun x i => (D x).classes i) (hs : Computable₂ fun x i => (D x).selmer i) : Computable r
+EffectiveBSD.Descent.sums_of_accepts.{u_1, u_2} {G : Type u_1} {Q : Type u_2} [AddCommGroup G] [AddCommGroup Q]
+  [Fintype Q] {t a b : ℕ} (π : G →+ Q) (points : Finset G) [DecidableEq Q] (bound : Fintype.card Q * a ≤ t * b)
+  (hit : EffectiveBSD.Descent.accepts 2 t (Finset.image (⇑π) points).card a b = true) (P : G) :
+  ∃ R ∈ points, ∃ S ∈ points, π P = π (R + S)
+EffectiveBSD.Descent.generation_bound.{u_1} {G : Type u_1} [AddCommGroup G] (S : AddSubgroup G) (H : G → ℕ) (J K : ℚ)
+  (hj : 0 ≤ J) (dup : ∀ (P : G), ↑(H P) ^ 4 ≤ J * ↑(H (P + P)))
+  (represent : ∀ (P : G), ∃ R ∈ S, (∃ Q, P - R = Q + Q) ∧ ↑(H (P + R)) * ↑(H (P - R)) ≤ K * ↑(H P) ^ 2)
+  (small : ∀ (P : G), ↑(H P) ^ 6 ≤ J ^ 2 * K → P ∈ S) (positive : ∀ (P : G), 0 < H P) : S = ⊤
 'EffectiveBSD.squareScale_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EffectiveBSD.squarefreePart_mul_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EffectiveBSD.squarefree_squarefreePart' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -94,19 +188,62 @@ EffectiveBSD.Descent.computable_rank {α : Type} [Primcodable α] {D : α → Ef
 'EffectiveBSD.Descent.Models.search_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EffectiveBSD.Descent.primrec_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'EffectiveBSD.Descent.computable_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Descent.two_summands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Descent.sums_of_accepts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Descent.generation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CongruentTorsion.isOfFinAddOrder_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CongruentTorsion.isOfFinAddOrder_some_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZInQ.Contrib.functionalEquation5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZInQ.Contrib.HeckeFE.cdFourier_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZInQ.Contrib.HeckeFE.cdFourier_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.congruentCurve_discriminant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.congruentCurve_isElliptic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.congruent_iff_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.congruent_iff_infinite_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.congruent_iff_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.computable_congruent_of_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.congruent_iff_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.checkTriangle_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.primrec_checkTriangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.re_congruent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.race_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.race_terminates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.race_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.computable_race' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.computable_congruent_of_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.congruent_iff_central' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.congruent_of_negative_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.congruent_of_residue_from_vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.squarefreeCriterion_of_vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.computable_congruent_of_vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.CM.central_vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.CM.exists_central_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.CM.PadicModel.localPolynomial_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.CM.localFactor_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.CM.euler_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.CM.isLFunction_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.CM.central_vanishing_OAI' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.CM.exists_central_zero_OAI' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.congruent_curve_central_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.congruent_of_mod8_of_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.congruent_of_mod8_of_bsd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.computable_analyticNegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.analyticNegative_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.analyticNegative_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.computable_congruent_of_centralExclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
 [false, true, true, true, false, true, true, true, true, false]
 (4, 8, 4, 20)
 1
 some 2
 none
-Verified axiom responses for 43 targets.
+Verified axiom responses for 86 targets.
 Reading types and proof bodies from EffectiveBSD.
-Proof closure: 9722 declarations, 5848 theorems, 43 targets.
+Proof closure: 73827 declarations, 57497 theorems, 86 targets.
 Reachable axioms: [Quot.sound, propext, Classical.choice]
 All declarations in the closure passed the axiom, safety and totality checks.
 Export complete, with no imports.
-Proof SHA256 7d63bc3cf1f2ef7b23d2426a982da0fbfac654ec9d20f4bf639c406b665871c3
-Proof closure: 9722 declarations, 5848 theorems, 43 targets.
+Proof SHA256 865d0251d2ba702ac82396aea7ed71d3c689167a062af828bf1a8c83ba12c8ff
+Proof closure: 73827 declarations, 57497 theorems, 86 targets.
 Reachable axioms: [Quot.sound, propext, Classical.choice]
 All declarations in the closure passed the axiom, safety and totality checks.
 Starting Lean.Kernel.Environment.replay in a fresh, empty kernel environment.
@@ -153,5 +290,48 @@ Replayed EffectiveBSD.Descent.Models.eventually
 Replayed EffectiveBSD.Descent.Models.search_eq
 Replayed EffectiveBSD.Descent.primrec_hit
 Replayed EffectiveBSD.Descent.computable_rank
-Kernel replay succeeded. All 9722 types and 43 target proofs matched.
-Rebuilt 8 modules in an empty project directory and replayed all selected proofs.
+Replayed EffectiveBSD.Descent.two_summands
+Replayed EffectiveBSD.Descent.sums_of_accepts
+Replayed EffectiveBSD.Descent.generation_bound
+Replayed CongruentTorsion.isOfFinAddOrder_iff
+Replayed CongruentTorsion.isOfFinAddOrder_some_iff
+Replayed ZInQ.Contrib.functionalEquation5
+Replayed ZInQ.Contrib.HeckeFE.cdFourier_even
+Replayed ZInQ.Contrib.HeckeFE.cdFourier_seven
+Replayed EffectiveBSD.congruentCurve_discriminant
+Replayed EffectiveBSD.congruentCurve_isElliptic
+Replayed EffectiveBSD.congruent_iff_signed
+Replayed EffectiveBSD.congruent_iff_infinite_order
+Replayed EffectiveBSD.congruent_iff_rank
+Replayed EffectiveBSD.computable_congruent_of_rank
+Replayed EffectiveBSD.congruent_iff_witness
+Replayed EffectiveBSD.checkTriangle_iff
+Replayed EffectiveBSD.primrec_checkTriangle
+Replayed EffectiveBSD.re_congruent
+Replayed EffectiveBSD.race_correct
+Replayed EffectiveBSD.race_terminates
+Replayed EffectiveBSD.race_iff
+Replayed EffectiveBSD.computable_race
+Replayed EffectiveBSD.computable_congruent_of_negative
+Replayed EffectiveBSD.congruent_iff_central
+Replayed EffectiveBSD.congruent_of_negative_sign
+Replayed EffectiveBSD.congruent_of_residue_from_vanishing
+Replayed EffectiveBSD.squarefreeCriterion_of_vanishing
+Replayed EffectiveBSD.computable_congruent_of_vanishing
+Replayed EffectiveBSD.CM.central_vanishing
+Replayed EffectiveBSD.CM.exists_central_zero
+Replayed EffectiveBSD.CM.PadicModel.localPolynomial_eq
+Replayed EffectiveBSD.CM.localFactor_eq
+Replayed EffectiveBSD.CM.euler_product
+Replayed EffectiveBSD.CM.isLFunction_iff
+Replayed EffectiveBSD.CM.central_vanishing_OAI
+Replayed EffectiveBSD.CM.exists_central_zero_OAI
+Replayed EffectiveBSD.congruent_curve_central_zero
+Replayed EffectiveBSD.congruent_of_mod8_of_lower
+Replayed EffectiveBSD.congruent_of_mod8_of_bsd
+Replayed EffectiveBSD.computable_analyticNegative
+Replayed EffectiveBSD.analyticNegative_iff
+Replayed EffectiveBSD.analyticNegative_spec
+Replayed EffectiveBSD.computable_congruent_of_centralExclusion
+Kernel replay succeeded. All 73827 types and 86 target proofs matched.
+Rebuilt 40 modules in an empty project directory and replayed all selected proofs.

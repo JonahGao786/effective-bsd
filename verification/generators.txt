@@ -1,0 +1,3 @@
+Largest midpoint discrepancy in units of the final decimal 4668550117894949/9007199254740992
+Checks passed {'torsion_groups': 64687, 'duplication_bounds': 77815, 'groups_under_501': 2214, 'without_free_witnesses': 2168, 'regulators': 2217, 'finite_height_proof': 418, 'proper_subgroups_enlarged': 83, 'outside_half_last_digit': 8, 'index_proof': 271, 'with_free_witnesses': 49, 'additional_groups': 3}
+Torsion factors {(): 27319, (2,): 28379, (2, 2): 3595, (2, 4): 179, (2, 6): 22, (2, 8): 1, (3,): 2375, (4,): 1934, (5,): 142, (6,): 666, (7,): 17, (8,): 36, (9,): 6, (10,): 10, (12,): 6}

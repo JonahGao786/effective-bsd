@@ -17,7 +17,7 @@ import tempfile
 SOURCE = Path(__file__).resolve().parents[1] / "lean"
 REV = "5045d0056413266e57c625dcd7c365b10e377c52"
 WHITELIST = {"propext", "Classical.choice", "Quot.sound"}
-IMPORT = re.compile(r"^(?:(?:public|private|meta) +)*import +(?:all +)?(EffectiveBSD(?:\.\w+)*)\s*$", re.M)
+IMPORT = re.compile(r"^(?:(?:public|private|meta) +)*import +(?:all +)?((?:EffectiveBSD|Family386|A1|OAI)(?:\.\w+)*)\s*$", re.M)
 
 
 def check(ok, message):
@@ -71,8 +71,9 @@ def sources():
         result.append(rel)
 
     visit("EffectiveBSD")
-    check(set((SOURCE / "EffectiveBSD").rglob("*.lean")) <= {SOURCE / r for r in result},
-          "a local module is missing from the standalone build")
+    for namespace in ("EffectiveBSD", "A1", "Family386", "OAI"):
+        missing = set((SOURCE / namespace).rglob("*.lean")) - {SOURCE / r for r in result}
+        check(not missing, f"unreachable modules in {namespace}: {missing}")
     return result + [Path("Audit.lean")]
 
 

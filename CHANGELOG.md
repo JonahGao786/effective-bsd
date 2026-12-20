@@ -1,5 +1,13 @@
 # Release history
 
+## 0.3.0 · 2026-12-20
+
+* Lean proof of central vanishing for squarefree inputs in classes 5, 6 and 7 modulo 8 with the exact upstream Euler factors. A positive triangle for every input in those classes follows from the rank lower inequality as an explicit premise.
+* Lean proofs of the triangle–rank equivalence, semidecidability by a primitive recursive witness test, a two-search decision theorem and two abstract lemmas on generation. The rank theorem itself is a cited input.
+* An independent Python triangle search with Gaussian central-value intervals. General rational cosines, exact evaluation of the Im–Shin criteria from the source article and 31 rank-two checks.
+* Basis, torsion, membership, saturation and regulator algorithms, with seven group certificates and external comparisons. Effective generation over number fields in the manuscript.
+* Source-only rebuild of 40 local Lean modules with an 86-target proof audit. Pinned sources and modification notices for the incorporated Lean material. The byline identifies the model recorded by Codex for this work.
+
 ## 0.2.0 · 2026-12-20
 
 * Explicit conductor and sign isolation, arbitrary-order completed derivative enclosures and a one-derivative rank algorithm in the paper and standard Python.

@@ -4,6 +4,21 @@ import EffectiveBSD
 #print EffectiveBSD.CongruentNumber
 #print EffectiveBSD.SquarefreeCriterion
 #print EffectiveBSD.Descent.Models
+#print OAI.NumberTheory.EllipticRank.pointRank
+#print OAI.NumberTheory.EllipticRank.localFactor
+#print OAI.NumberTheory.EllipticRank.IsLFunction
+#print OAI.NumberTheory.BSD.Lower
+#print OAI.NumberTheory.BSD.MainStatement
+#print EffectiveBSD.TunnellVanishing
+#print EffectiveBSD.CentralExclusion
+#check EffectiveBSD.congruent_iff_rank
+#check EffectiveBSD.CM.euler_product
+#check EffectiveBSD.congruent_curve_central_zero
+#check EffectiveBSD.congruent_of_mod8_of_lower
+#check EffectiveBSD.congruent_iff_central
+#check EffectiveBSD.computable_congruent_of_vanishing
+#check EffectiveBSD.re_congruent
+#check EffectiveBSD.computable_congruent_of_centralExclusion
 #check EffectiveBSD.tunnellA_eq_ncard
 #check EffectiveBSD.tunnellB_eq_ncard
 #check EffectiveBSD.tunnellC_eq_ncard
@@ -12,6 +27,8 @@ import EffectiveBSD
 #check EffectiveBSD.tunnellDecision_eq_true_of_mod8
 #check EffectiveBSD.computable_congruent_of_criterion
 #check EffectiveBSD.Descent.computable_rank
+#check EffectiveBSD.Descent.sums_of_accepts
+#check EffectiveBSD.Descent.generation_bound
 
 #print axioms EffectiveBSD.squareScale_pos
 #print axioms EffectiveBSD.squarefreePart_mul_sq
@@ -56,6 +73,50 @@ import EffectiveBSD
 #print axioms EffectiveBSD.Descent.Models.search_eq
 #print axioms EffectiveBSD.Descent.primrec_hit
 #print axioms EffectiveBSD.Descent.computable_rank
+#print axioms EffectiveBSD.Descent.two_summands
+#print axioms EffectiveBSD.Descent.sums_of_accepts
+#print axioms EffectiveBSD.Descent.generation_bound
+
+#print axioms CongruentTorsion.isOfFinAddOrder_iff
+#print axioms CongruentTorsion.isOfFinAddOrder_some_iff
+#print axioms ZInQ.Contrib.functionalEquation5
+#print axioms ZInQ.Contrib.HeckeFE.cdFourier_even
+#print axioms ZInQ.Contrib.HeckeFE.cdFourier_seven
+#print axioms EffectiveBSD.congruentCurve_discriminant
+#print axioms EffectiveBSD.congruentCurve_isElliptic
+#print axioms EffectiveBSD.congruent_iff_signed
+#print axioms EffectiveBSD.congruent_iff_infinite_order
+#print axioms EffectiveBSD.congruent_iff_rank
+#print axioms EffectiveBSD.computable_congruent_of_rank
+#print axioms EffectiveBSD.congruent_iff_witness
+#print axioms EffectiveBSD.checkTriangle_iff
+#print axioms EffectiveBSD.primrec_checkTriangle
+#print axioms EffectiveBSD.re_congruent
+#print axioms EffectiveBSD.race_correct
+#print axioms EffectiveBSD.race_terminates
+#print axioms EffectiveBSD.race_iff
+#print axioms EffectiveBSD.computable_race
+#print axioms EffectiveBSD.computable_congruent_of_negative
+#print axioms EffectiveBSD.congruent_iff_central
+#print axioms EffectiveBSD.congruent_of_negative_sign
+#print axioms EffectiveBSD.congruent_of_residue_from_vanishing
+#print axioms EffectiveBSD.squarefreeCriterion_of_vanishing
+#print axioms EffectiveBSD.computable_congruent_of_vanishing
+#print axioms EffectiveBSD.CM.central_vanishing
+#print axioms EffectiveBSD.CM.exists_central_zero
+#print axioms EffectiveBSD.CM.PadicModel.localPolynomial_eq
+#print axioms EffectiveBSD.CM.localFactor_eq
+#print axioms EffectiveBSD.CM.euler_product
+#print axioms EffectiveBSD.CM.isLFunction_iff
+#print axioms EffectiveBSD.CM.central_vanishing_OAI
+#print axioms EffectiveBSD.CM.exists_central_zero_OAI
+#print axioms EffectiveBSD.congruent_curve_central_zero
+#print axioms EffectiveBSD.congruent_of_mod8_of_lower
+#print axioms EffectiveBSD.congruent_of_mod8_of_bsd
+#print axioms EffectiveBSD.computable_analyticNegative
+#print axioms EffectiveBSD.analyticNegative_iff
+#print axioms EffectiveBSD.analyticNegative_spec
+#print axioms EffectiveBSD.computable_congruent_of_centralExclusion
 
 open EffectiveBSD
 #eval [1, 5, 6, 7, 12, 24, 34, 41, 45, 218].map tunnellDecision

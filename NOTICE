@@ -1,10 +1,12 @@
 Finite certificates for Mordell–Weil rank and the congruent number problem
 Copyright 2026 MINGZE GAO. Apache License, Version 2.0.
 
-Mathematical derivations, writing, software and partial Lean proofs
-assisted by OpenAI Codex. See the manuscript and references/README.md
-for mathematical attribution. This project is independent of the
-cited upstream projects.
+MINGZE GAO
+Mathematical proof and Lean formalization by GPT-6.3 Astra in Codex
+
+The Lean formalization is partial. See STATUS.md for its scope and
+references/README.md for mathematical attribution. This project is
+independent of the cited upstream projects.
 
 Verification tools
 The proof export, replay, completion and interchange checks in lean/
@@ -16,3 +18,26 @@ the original tools. Apache-2.0.
 https://github.com/JonahGao786/erdos-137-ramanujan-primes
 https://doi.org/10.5281/zenodo.25406526
 https://doi.org/10.5281/zenodo.25419016
+
+Integrated Lean sources
+
+lean/EffectiveBSD/Torsion.lean adapts Joel Cruz Cabrera's Torsion.lean
+from joelcanary/congruent-numbers-certified at
+80a7cec0fbef66c1b50d9b70898d8be32a940eef. Copyright 2026 Joel Cruz
+Cabrera. The MIT license in licenses/Cabrera-MIT.txt applies.
+This port narrows imports, adapts the proof to Lean 4.34.1, and omits
+integer certificate examples. The signed triangle definition comes
+from FormalConjectures/Wikipedia/CongruentNumber.lean.
+Copyright 2025 The Formal Conjectures Authors, Apache-2.0.
+https://github.com/google-deepmind/formal-conjectures/blob/70ff9daba9339d32f1b828ba453acad1ed4defbb/FormalConjectures/Wikipedia/CongruentNumber.lean
+
+lean/A1 includes source from Jack McCarthy's fork of Elliot Glazer's
+diophantine-z-q project, licensed under Apache-2.0. For a mapping
+of sources, contributors and changes see lean/A1/NOTICE.md.
+https://github.com/Deicyde/diophantine-z-q/tree/498e451f0c602c018d511593813d702197048412
+
+lean/OAI contains verbatim Lean sources from OpenAI's math repository,
+from lean/OAI at 25d68c071b4859f800ddbe07a3d51f37830104d2.
+The upstream lean/LICENSE is Apache-2.0. See verification/upstream
+for source hashes, provenance and the scope of checking.
+https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean

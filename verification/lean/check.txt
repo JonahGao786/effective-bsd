@@ -1,4 +1,4 @@
-Proof closure: 9722 declarations, 5848 theorems, 43 targets.
+Proof closure: 73827 declarations, 57497 theorems, 86 targets.
 Reachable axioms: [Quot.sound, propext, Classical.choice]
 All declarations in the closure passed the axiom, safety and totality checks.
 Starting Lean.Kernel.Environment.replay in a fresh, empty kernel environment.
@@ -45,4 +45,47 @@ Replayed EffectiveBSD.Descent.Models.eventually
 Replayed EffectiveBSD.Descent.Models.search_eq
 Replayed EffectiveBSD.Descent.primrec_hit
 Replayed EffectiveBSD.Descent.computable_rank
-Kernel replay succeeded. All 9722 types and 43 target proofs matched.
+Replayed EffectiveBSD.Descent.two_summands
+Replayed EffectiveBSD.Descent.sums_of_accepts
+Replayed EffectiveBSD.Descent.generation_bound
+Replayed CongruentTorsion.isOfFinAddOrder_iff
+Replayed CongruentTorsion.isOfFinAddOrder_some_iff
+Replayed ZInQ.Contrib.functionalEquation5
+Replayed ZInQ.Contrib.HeckeFE.cdFourier_even
+Replayed ZInQ.Contrib.HeckeFE.cdFourier_seven
+Replayed EffectiveBSD.congruentCurve_discriminant
+Replayed EffectiveBSD.congruentCurve_isElliptic
+Replayed EffectiveBSD.congruent_iff_signed
+Replayed EffectiveBSD.congruent_iff_infinite_order
+Replayed EffectiveBSD.congruent_iff_rank
+Replayed EffectiveBSD.computable_congruent_of_rank
+Replayed EffectiveBSD.congruent_iff_witness
+Replayed EffectiveBSD.checkTriangle_iff
+Replayed EffectiveBSD.primrec_checkTriangle
+Replayed EffectiveBSD.re_congruent
+Replayed EffectiveBSD.race_correct
+Replayed EffectiveBSD.race_terminates
+Replayed EffectiveBSD.race_iff
+Replayed EffectiveBSD.computable_race
+Replayed EffectiveBSD.computable_congruent_of_negative
+Replayed EffectiveBSD.congruent_iff_central
+Replayed EffectiveBSD.congruent_of_negative_sign
+Replayed EffectiveBSD.congruent_of_residue_from_vanishing
+Replayed EffectiveBSD.squarefreeCriterion_of_vanishing
+Replayed EffectiveBSD.computable_congruent_of_vanishing
+Replayed EffectiveBSD.CM.central_vanishing
+Replayed EffectiveBSD.CM.exists_central_zero
+Replayed EffectiveBSD.CM.PadicModel.localPolynomial_eq
+Replayed EffectiveBSD.CM.localFactor_eq
+Replayed EffectiveBSD.CM.euler_product
+Replayed EffectiveBSD.CM.isLFunction_iff
+Replayed EffectiveBSD.CM.central_vanishing_OAI
+Replayed EffectiveBSD.CM.exists_central_zero_OAI
+Replayed EffectiveBSD.congruent_curve_central_zero
+Replayed EffectiveBSD.congruent_of_mod8_of_lower
+Replayed EffectiveBSD.congruent_of_mod8_of_bsd
+Replayed EffectiveBSD.computable_analyticNegative
+Replayed EffectiveBSD.analyticNegative_iff
+Replayed EffectiveBSD.analyticNegative_spec
+Replayed EffectiveBSD.computable_congruent_of_centralExclusion
+Kernel replay succeeded. All 73827 types and 86 target proofs matched.
