@@ -1,4 +1,10 @@
-# Status of version 0.4.0
+# Status of version 0.5.0
+
+## Residue theorem A1
+
+The [final Lean theorem](verification/upstream/ResidueA1.lean) concludes the existence of a positive rational right triangle of area `n` from `n % 8 = 5 ∨ n % 8 = 6 ∨ n % 8 = 7`. It uses the proved lower bound from the pinned upstream release. The [audit](verification/a1/records/audit.txt) lists exactly `propext`, `Classical.choice` and `Quot.sound`. See the [verification results](verification/a1/RESULTS.md) for the scope of the build and replay checks.
+
+The rest of this page describes the standalone package and main paper through version 0.4.0. Their verification records have not been extended to all upstream proofs.
 
 ## Paper
 

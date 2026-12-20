@@ -1,0 +1,35 @@
+{
+  "axioms": {
+    "EffectiveBSD.congruent_of_mod8": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EffectiveBSD.congruent_of_mod8_of_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OAI.NumberTheory.BSD.rankLowerBound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "compiled": {
+    "A1Slices.exe": "fc98addcc9505044d7017c4e448fd67273f8d4d9da00e3d0a4c216bf201aed21",
+    "ResidueA1.olean": "ef9c0d11fa07e7ac6609bab4629502436d3a98341a5fa4109c4c1c15041d32f9"
+  },
+  "declarations": 451394,
+  "lean": "4.34.1",
+  "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "source": {
+    "A1Slices.lean": "300a79b6e10afa8eb100c317267d74ded47b45f28d04a23a4f99efd135ea2344",
+    "AuditA1.lean": "c8ab090157d2e9dc1334f80459638244737d1f0d1c933bd599e1cd4fa7887297",
+    "ResidueA1.lean": "4b927d0db07231985cc27d79c79b2f448911c4fc2b025fa8a927426063d0e24f",
+    "ResidueA1.pdf": "fd437fa4f0cd95c4133ff46800d77edbec7d50146255c82d4d41df0e7456aa1b",
+    "ResidueA1.tex": "ae9bbc1f344c2c2d99bfcb3eb8b41e379752306f7d870337bd7b64317c12bd9c"
+  },
+  "theorems": 347388,
+  "upstream": "25d68c071b4859f800ddbe07a3d51f37830104d2"
+}

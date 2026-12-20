@@ -1,5 +1,7 @@
 # Reproducing the calculations
 
+For the residue theorem in version 0.5.0, start with the [A1 verification guide](a1/README.md) and [results](a1/RESULTS.md). The checks below concern the main paper and the standalone package.
+
 Use Python 3.10 or later. No package installation is needed for the algorithms or tests.
 
 ```sh

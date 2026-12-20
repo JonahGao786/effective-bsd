@@ -4,7 +4,8 @@ Copyright 2026 MINGZE GAO. Apache License, Version 2.0.
 MINGZE GAO
 Mathematical proof and Lean formalization by GPT-6.3 Astra in Codex
 
-The Lean formalization is partial. See STATUS.md for its scope and
+The A1 proof uses the upstream rank lower bound. The broader formalization
+is partial. See STATUS.md for its scope and
 references/README.md for mathematical attribution. This project is
 independent of the cited upstream projects.
 
@@ -42,3 +43,9 @@ from lean/OAI at 25d68c071b4859f800ddbe07a3d51f37830104d2.
 The upstream lean/LICENSE is Apache-2.0. See verification/upstream
 for source hashes, provenance and the scope of checking.
 https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean
+
+The A1 declaration reader adapts the replay and interchange checks
+credited above. The original upstream Lean sources, the installed
+toolchain, Mathlib and their contributors supply the declarations
+selected for the A1 proof closure. See verification/a1 for the source
+revision, module digests and scope of the checks.

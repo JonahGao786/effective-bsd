@@ -3,7 +3,17 @@
 **MINGZE GAO**<br>
 Mathematical proof and Lean formalization by GPT-6.3 Astra in Codex
 
-[Research paper](paper/EffectiveBSD.pdf) · [LaTeX source](paper/EffectiveBSD.tex) · [Verification status](STATUS.md) · [Sources](references/README.md) · [DOIs and archived revisions](ARCHIVE.md)
+[A1 research note](paper/ResidueA1.pdf) · [Lean theorem](verification/upstream/ResidueA1.lean) · [A1 checks](verification/a1/RESULTS.md) · [Main paper](paper/EffectiveBSD.pdf) · [Project status](STATUS.md) · [Sources](references/README.md) · [Archives](ARCHIVE.md)
+
+## Congruent numbers modulo eight · version 0.5.0
+
+**Every natural number congruent to 5, 6 or 7 modulo 8 is the area of a right triangle with positive rational sides.** For example, the sides 9/2, 20 and 41/2 give area 45.
+
+The [Lean theorem](verification/upstream/ResidueA1.lean) has only the residue hypothesis. It supplies the [Family 386 rank lower bound](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/BSD.lean) to the [local implication](lean/Family386/Residue.lean). The [audit](verification/a1/records/audit.txt) expands the conclusion and lists the three standard axioms. The [verification guide](verification/a1/README.md) describes the aggregate build and its scope adjustments, declaration checks and a separate ordinary source-build route.
+
+The [four-page note](paper/ResidueA1.pdf) explains central vanishing, the rank inequality and the triangle construction. [LaTeX source](paper/ResidueA1.tex) · [All versions on Zenodo](https://doi.org/10.5281/zenodo.25436585)
+
+## Broader project
 
 This repository gives exact congruent-number tests and a way to certify Mordell–Weil rank by counting distinct rational classes. Two rank programs produce finite certificates for a rational Weierstrass equation. One determines the signed conductor. The other works with good traces alone. The manuscript gives the proofs and specifies the upstream inputs. The Lean formalization is partial.
 
@@ -11,7 +21,7 @@ This repository gives exact congruent-number tests and a way to certify Mordell�
 
 OpenAI's [Family 386 rank preprint](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf) already gives Tunnell's criterion in Corollary 16.7 and a terminating rank and basis algorithm over the rationals in Corollary 16.9. We use these announced results as cited inputs. We have not independently verified the preprints or replayed their full Lean proofs. The manuscript has not been peer reviewed.
 
-## New in version 0.4
+## The separate version 0.4 results
 
 The [Lean decision theorem](lean/A3/Decide.lean) proves
 

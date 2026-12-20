@@ -1,0 +1,63 @@
+Read 55440 declarations from A1Part0000.olean.
+Read 60384 declarations from A1Part0001.olean.
+Identical repeated theorem OAI.NumberTheory.BSD.RADCOM.Cones.Price.frac.eq_1
+Identical repeated theorem OAI.NumberTheory.BSD.RADCOM.Cones.cap.eq_1
+Identical repeated theorem OAI.NumberTheory.BSD.RADCOM.HMat.aug.eq_1
+Identical repeated theorem OAI.NumberTheory.BSD.RADCOM.FChain.mass.eq_1
+Identical repeated theorem OAI.NumberTheory.BSD.RADCOM.Mold.Mat.rate.eq_1
+Identical repeated theorem OAI.NumberTheory.BSD.RADCOM.Deg.PHi.congr_simp
+Identical repeated theorem OAI.NumberTheory.BSD.RADCOM.Print.simpleQ.eq_1
+Identical repeated theorem OAI.NumberTheory.BSD.RADCOM.HMat.select.eq_1
+Identical repeated theorem OAI.NumberTheory.BSD.RADCOM.Cones.Single.Frame.rect.eq_1
+Identical repeated theorem OAI.NumberTheory.BSD.RADCOM.PhaseRF.prEval.eq_1
+Read 63064 declarations from A1Part0002.olean.
+Identical repeated theorem OAI.NumberTheory.HeckeWeil.T.Gen.mk.congr_simp
+Identical repeated theorem OAI.NumberTheory.ShaFiniteness.indic.eq_1
+Read 20084 declarations from A1Part0003.olean.
+Identical repeated theorem OAI.NumberTheory.RankCircuits.Growth.AlmostLE.eq_1
+Read 28576 declarations from A1Part0004.olean.
+Identical repeated theorem OAI.NumberTheory.RankCircuits.SQ.Setup.Bank.returnFee.eq_1
+Identical repeated theorem OAI.NumberTheory.RankCircuits.Square.Params.Seat.eq_1
+Identical repeated theorem OAI.NumberTheory.RankCircuits.Square.Chassis.red₂.eq_1
+Identical repeated theorem OAI.NumberTheory.RankCircuits.Square.Plates.onMiddle.eq_1
+Read 24598 declarations from A1Part0005.olean.
+Identical repeated theorem OAI.NumberTheory.EllipticRank.Gate.Stage.W.eq_1
+Identical repeated theorem OAI.NumberTheory.RankCircuits.NSA.Scale.res'.eq_1
+Identical repeated theorem OAI.NumberTheory.RankCircuits.Square.Mode.flag.eq_1
+Identical repeated theorem OAI.NumberTheory.RankCircuits.SQ.Fixture.tax.eq_1
+Identical repeated theorem OAI.NumberTheory.RankCircuits.Growth.AlmostLE.eq_1
+Identical repeated theorem OAI.NumberTheory.RankCircuits.HX.Obj.volumeUnit.eq_1
+Identical repeated theorem OAI.NumberTheory.EllipticRank.Gate.Dial.width.eq_1
+Read 27964 declarations from A1Part0006.olean.
+Identical repeated theorem OAI.NumberTheory.RankCircuits.Square.Params.load.eq_1
+Identical repeated theorem OAI.NumberTheory.RankCircuits.Square.Plates.costCart.eq_1
+Identical repeated theorem OAI.NumberTheory.RankCircuits.Square.Slot.self.eq_1
+Read 43693 declarations from A1Part0007.olean.
+Identical repeated theorem OAI.NumberTheory.RankCircuits.NSA.ravg.congr_simp
+Identical repeated theorem OAI.NumberTheory.RankCircuits.Growth.AlmostEq.eq_1
+Identical repeated theorem OAI.NumberTheory.RankCircuits.NSA.hsum.congr_simp
+Identical repeated theorem OAI.NumberTheory.EllipticRank.LEX.Env.tapsAt.eq_2
+Identical repeated theorem OAI.NumberTheory.RankCircuits.Band.rate.eq_1
+Read 30434 declarations from A1Part0008.olean.
+Read 32688 declarations from A1Part0009.olean.
+Identical repeated theorem ZeroHom.mk.congr_simp
+Identical repeated theorem HasDerivAt.congr_simp
+Identical repeated theorem MonoidWithZeroHom.mk.congr_simp
+Read 17901 declarations from A1Part0010.olean.
+Identical repeated theorem Function.onFun.eq_1
+Identical repeated theorem Polynomial.aroots.congr_simp
+Identical repeated theorem Filter.Tendsto.eq_1
+Read 32966 declarations from A1Part0011.olean.
+Identical repeated theorem OrderMonoidIso.mk.congr_simp
+Identical repeated theorem Filter.Tendsto.eq_1
+Identical repeated theorem Fin.mk.hcongr_3
+Identical repeated theorem Function.onFun.eq_1
+Identical repeated theorem AlgHom.mk.congr_simp
+Read 4574 declarations from A1Part0012.olean.
+Read 9071 declarations from A1Part0013.olean.
+Identical repeated theorem Ne.eq_1
+Matched the three axioms and four quotient primitives against Init.
+Checked 451394 declarations including 347388 theorems.
+The lower bound is proved, with independentPoints and RADCOM.independent present.
+The statement and the application of the proved lower bound match.
+Exact dependency closure of [EffectiveBSD.congruent_of_mod8] verified.

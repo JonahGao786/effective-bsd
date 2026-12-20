@@ -1,0 +1,290 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,textwidth=154mm,textheight=238mm,centering,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=teal,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{19304B}
+\definecolor{teal}{HTML}{10665E}
+\hypersetup{pdftitle={Congruent numbers in the classes 5, 6 and 7 modulo 8},
+ pdfauthor={MINGZE GAO},pdfsubject={The rank lower bound and rational right triangles},
+ pdfkeywords={congruent number, elliptic curve, central vanishing, Lean, Birch and Swinnerton-Dyer}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathcal E}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\pin}{25d68c071b4859f800ddbe07a3d51f37830104d2}
+\newcommand{\upstream}{https://github.com/openai/math/blob/\pin}
+\newcommand{\head}[1]{\par\medskip\noindent{\color{ink}\large\bfseries #1}\par\smallskip}
+\newcommand{\term}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newtheorem*{theorem}{Theorem}
+\renewcommand{\refname}{References}
+\setlength{\emergencystretch}{1em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{.16em}
+\pagestyle{myheadings}
+\markright{\footnotesize MINGZE GAO\qquad\textit{Congruent numbers modulo 8}}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{teal}\small\scshape Effective consequences of the rank theorem \quad / \quad A1}\\[10pt]
+{\color{ink}\LARGE\bfseries Congruent numbers in the classes\\[3pt]
+5, 6 and 7 modulo 8}\\[13pt]
+{\large MINGZE GAO}\\[3pt]
+{\small Mathematical proof and Lean formalization by GPT-6.3 Astra in Codex}\\[7pt]
+{\small 20 December 2026 \quad$\cdot$\quad Research note, version 0.5.0}
+\end{center}
+
+\begin{theorem}
+Let $n$ be a positive integer with $n\bmod 8\in\{5,6,7\}$. Then there are
+$a,b,c\in\Q_{>0}$ such that $a^2+b^2=c^2$ and $ab=2n$.
+\end{theorem}
+\noindent
+The proof uses the rank theorem of OpenAI's Family 386 \cite{rank}.
+The classical sign calculation already singles out the three classes
+\cite[Theorem 3.40]{root}. Our application asks for a rank lower bound
+only at order one. We give a direct calculation of central vanishing
+on pages 2--3 to explain the analytic input used in Lean.
+
+\head{From a central zero to a triangle}
+Write $n=ds^2$ with $d$ squarefree and $s>0$. Since $4\nmid n$,
+$s$ is odd. Thus $s^2\equiv1\pmod8$ and $d\equiv n\pmod8$. The curve
+\[
+  E_d\colon y^2=x^3-d^2x
+\]
+has discriminant $64d^6\ne0$. Write $L_d$ for its Hasse--Weil
+$L$-function in the normalization with center $1$. The root number
+is $-1$ \cite{root}. The functional equation therefore gives
+$L_d(1)=0$, since the completion factor at $1$ is nonzero. The
+calculation below also proves this equality directly from the Euler product.
+
+The precise consequence of \cite[Theorem 1.1]{rank} that we use is
+\[
+   m\leq \ord_{s=1}L(E,s) \quad\Longrightarrow\quad
+   m\leq \rk E(\Q) \qquad (m\in\mathbb N).
+\]
+Apply it to $E_d$ with $m=1$. Choose a rational point $P$ of infinite
+order. The point at infinity is the identity, and every affine point
+with $y=0$ is its own inverse. Thus $P=(x,y)$ with $y\ne0$, whence
+$x(x^2-d^2)=y^2>0$. Take
+\[
+  (a,b,c)=\frac{s}{|y|}\bigl(|x^2-d^2|,\;2d|x|,\;x^2+d^2\bigr).
+\]
+All three entries are positive. The identity
+$(x^2-d^2)^2+4d^2x^2=(x^2+d^2)^2$ gives the right angle,
+and $ab=2ds^2|x(x^2-d^2)|/y^2=2n$. This proves the theorem.
+\hfill$\square$
+
+\smallskip
+\noindent\textit{Example.} For $45=5\cdot3^2$, the point
+$(25/4,75/8)$ on $E_5$ gives $(9/2,20,41/2)$ after scaling.
+The argument requires neither a generator nor a height bound.
+
+\newpage
+\head{The local factors and a Gaussian series}
+Here and on page 3, let $d$ be squarefree in one of the three indicated
+classes. Write $d=2^\delta e$ with $e$ odd and $\delta\in\{0,1\}$.
+Put $M=4e$, identify $\Z^2$ with $\Z[i]$, and write $N(z)=z\bar z$.
+For odd norm let $U(z)$ be the unit such that
+$U(z)z\equiv1\pmod{2+2i}$. The four units represent the four
+invertible residue classes, so the choice is unique. At even norm set
+$U(z)=0$. Put
+\[
+  U_\delta(z)=
+  \begin{cases}
+   -U(z)&\delta=1,\ N(z)\equiv5\pmod 8,\\
+   U(z)&\text{otherwise},
+  \end{cases}
+  \qquad
+  C(z)=U_\delta(z)\chi_e(N(z)),
+\]
+where $\chi_e(a)=(a/e)$ is the Jacobi symbol. Squares modulo $8$
+depend only on their arguments modulo $4$, so $C$ is periodic modulo $M$
+in each coordinate. We claim that
+\begin{equation}\label{series}
+  L_d(w)=\frac14\sum_{0\ne z\in\Z[i]} C(z)\,z\,N(z)^{-w},
+  \qquad \Re w>3/2 .
+\end{equation}
+The series converges absolutely by comparison with the lattice sum
+of $|z|^{1-2\Re w}$. For odd $N(z)$ the coordinates have opposite parity,
+so $N(z)\equiv1\pmod4$. Reciprocity and the law for $2$ then give
+$C(z)=U(z)(d/N(z))$. The four associates contribute a single primary
+generator, weighted by this symbol. Primary generators multiply, so unique
+factorization in $\Z[i]$ reduces the identity to the following checks.
+
+\smallskip
+\noindent\textit{Good primes.}
+At $p\nmid 2d$, substitution $x=dX$ in the quadratic character
+sum multiplies the trace for $E_1$ by $(d/p)$. If $p\equiv1\pmod4$,
+let $\pi$ be a primary Gaussian prime of norm $p$.
+Gauss's point count gives $a_p(E_1)=\pi+\bar\pi$
+\cite[Gauss.lean]{deicyde}. The two geometric series therefore give
+$(1-a_p(E_d)p^{-w}+p^{1-2w})^{-1}$. If $p\equiv3\pmod4$,
+the terms at $x$ and $-x$ cancel in the trace sum. The primary
+generator $-p$ of norm $p^2$ gives $(1+p^{1-2w})^{-1}$, as required.
+
+\smallskip
+\noindent\textit{Bad primes.}
+At $p\mid 2d$ the model is minimal. Indeed,
+$v_p(64d^6)<12$ except at $2$ with $d$ even. In that case a decrease
+by $12$ would give an integral model with $c_4$ equal to
+$48d^2/16$ up to a $2$-adic unit fourth power, hence $4$ modulo $8$.
+But $c_4=b_2^2-24b_4$ and $b_2=a_1^2+4a_2$ is either odd or
+divisible by $4$. The reduction has a double tangent at its singular
+point, as is seen at the origin for $p\mid d$ and after translating
+$x$ by $1$ at $2$ for odd $d$. The reduction is additive. Its Euler
+factor is $1$, in agreement with the vanishing weights at norms
+divisible by $p$. This proves \eqref{series}.
+
+\head{The odd Fourier factor}
+Write $\mathrm e_m(t)=\exp(2\pi i t/m)$. For $\nu\in\Z^2$,
+\begin{equation}\label{odd}
+  \sum_{b\bmod e}\chi_e(N(b))\,\mathrm e_e(b\cdot\nu)
+   =e\,\chi_e(N(\nu)),
+\end{equation}
+where both coordinates range modulo $e$. To see this, first take an
+odd prime $p$ and put $\tau=\sum_{a\bmod p}\chi_p(a)\mathrm e_p(a)$.
+
+\newpage
+\noindent
+Insert $\chi_p(N(b))=\tau^{-1}\sum_{u\ne0}\chi_p(u)\mathrm e_p(uN(b))$
+and complete the square in both coordinates. Their two Gauss sums have
+product $\tau^2$. The remaining sum, including the prefactor, is
+\[
+  \tau\sum_{u\ne0}\chi_p(u)\,\mathrm e_p(-N(\nu)/(4u))
+  =\tau^2\chi_p(-N(\nu))=p\,\chi_p(N(\nu)).
+\]
+Here $\tau^2=\chi_p(-1)p$, and the equality also holds when $p\mid N(\nu)$.
+The Chinese remainder theorem gives \eqref{odd} for squarefree $e$.
+The units rescaling the frequencies in each prime factor multiply
+the norms by squares.
+
+\head{The two transforms at the prime 2}
+For a weight $f$ of period $m$, set
+$\widehat f(\nu)=\sum_{a\bmod m} f(a)\mathrm e_m(a\cdot\nu)$.
+Let $J(x,y)=(x-y,x+y)$, multiplication by $1+i$. Direct evaluation on
+the sixteen classes modulo $4$ gives
+\begin{align*}
+ \widehat U(J\mu)&=4(1+i)U(\mu),
+ &\widehat U(\nu)&=0\quad(\nu_1+\nu_2\text{ odd}),\\
+ \widehat{U_1}(\nu)&=4iU_1(\nu).
+\end{align*}
+For example, the nonzero entries of $U$ are $1$ on $(1,0),(3,2)$,
+$i$ on $(0,3),(2,1)$, and the opposite values on their negatives.
+For $U_1$ reverse the entries of norm $5$ modulo $8$.
+
+Write $z=ea+4b$ modulo $M$. Since $U_\delta(-a)=-U_\delta(a)$,
+the two factors of the transform give
+\[
+  \widehat C(\nu)=(-1)^{(e-1)/2}\widehat{U_\delta}(\nu)
+                      \,e\,\chi_e(N(\nu)).
+\]
+If $d$ is odd, $N(J\mu)=2N(\mu)$ and
+$(-1)^{(e-1)/2}\chi_e(2)=-1$ for both $e\equiv5,7\pmod8$.
+Then $\widehat C(J\mu)=-M(1+i)C(\mu)$, with support in $J\Z^2$.
+If $d=2e$, then $e\equiv3\pmod4$ and $\widehat C(\nu)=-MiC(\nu)$.
+
+\head{Cancellation at the center}
+Set $\Theta(t)=\tfrac14\sum_z C(z)z\exp(-\pi t N(z))$ for $t>0$.
+With the negative exponential in the continuous Fourier transform,
+$z\exp(-\pi tN(z))$ transforms to
+$-it^{-2}\xi\exp(-\pi N(\xi)/t)$. Poisson summation on the residue
+classes modulo $M$ gives
+\[
+ \Theta(t)=\frac{-i}{4M^3t^2}
+     \sum_{\nu\in\Z[i]}\widehat C(\nu)\,\nu
+                   \exp\bigl(-\pi N(\nu)/(M^2t)\bigr).
+\]
+Substitution of the two formulas gives
+$\Theta(t)=-A t^{-2}\Theta(A/t)$, where $A=2/M^2$ for odd $d$
+and $A=1/M^2$ for even $d$. In the odd case the extra factor is
+$(1+i)^2=2i$. Exponential decay at infinity and this transformation
+justify the entire Mellin integral. By \eqref{series} it continues
+$\pi^{-w}\Gamma(w)L_d(w)$. At $w=1$ the substitution $t\mapsto A/t$
+negates the integral. Thus $L_d(1)=0$.
+
+\newpage
+\head{What the Lean proof checks}
+\term{ResidueA1.lean} imports
+\term{Family386.Residue} and \term{OAI.NumberTheory.BSD}.
+For $n\in\mathbb N$,
+let $H(n)$ mean $n\bmod 8\in\{5,6,7\}$ and let $T(n)$ denote the
+positive rational triangle statement on page 1. Then
+\[
+ \underbrace{\bigl(\mathsf{Lower}\to\forall n,\ H(n)\to T(n)\bigr)}_
+             {\text{application}}
+ \qquad
+ \underbrace{\mathsf{Lower}}_{\text{Family 386}}
+ \qquad\Longrightarrow\qquad
+ \forall n,\ H(n)\to T(n).
+\]
+The residue assumption excludes zero. The existential witnesses in
+$T(n)$ are three rational numbers, with positivity for each side.
+The theorem is a sufficient condition for congruence. Its conclusion
+does not supply a program for all residue classes.
+
+\medskip
+\noindent\textit{Local proof.}
+The analytic bridge \term{A1/OAI.lean} uses the local polynomials on
+minimal models over the $p$-adic integers, in the very same definition
+of the Euler product as the imported rank theorem. It proves that the
+Dirichlet series and prime product agree for $\Re w>3/2$. The Gaussian
+argument constructs an entire continuation with value zero at $1$.
+Analyticity now gives $1\leq\ord_{w=1}L_d(w)$, even without first
+proving finiteness of the order. The rank in the conclusion of the lower
+bound is the cardinal rank of the abelian group of rational points.
+The local proof invokes an equivalence between nonzero rank and
+triangles. This uses the torsion calculation adapted from \cite{cabrera}.
+Only its forward implication is needed on page 1.
+
+\medskip
+\noindent\textit{Upstream proof.}
+The supplied term \term{OAI.NumberTheory.BSD.rankLowerBound}
+obtains the rank inequality from independent points. Its upstream
+construction uses the upper bound internally. The application itself
+passes only the lower bound, at $m=1$. It does not require the
+leading coefficient formula or a separate finiteness assumption.
+The proof uses the implementation at \href{\upstream/lean/OAI/NumberTheory/BSD.lean}
+{revision \texttt{25d68c07}}. The accompanying verification record
+distinguishes the source build, the inspection of the resulting terms
+and each independent replay.
+
+\medskip
+\noindent\textit{Provenance.}
+The residue implication is classical under the rank conjecture.
+Family 386 already discusses Tunnell's criterion in Corollary 16.7.
+We make no priority claim. The formalization adapts the class-$5$
+argument of \cite{deicyde}, extends the character calculation to
+classes $6,7$ and identifies the resulting functions with the rank
+theorem's Euler product. See also \cite{earlier} for related Lean work.
+This note has not been peer reviewed.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{.15em}
+\bibitem{root} L. Cowland Kellock and V. Dokchitser,
+\href{https://doi.org/10.1112/blms.12931}{Root numbers and parity phenomena},
+\emph{Bull. Lond. Math. Soc.} \textbf{55} (2023), 2557--2597.
+\bibitem{cabrera} J. Cruz Cabrera,
+\href{https://github.com/joelcanary/congruent-numbers-certified/blob/80a7cec0fbef66c1b50d9b70898d8be32a940eef/lean-mathlib/Torsion.lean}
+{The torsion of the congruent-number curves}, Lean source, revision \texttt{80a7cec0}.
+\bibitem{deicyde} J. McCarthy and contributors,
+\href{https://github.com/Deicyde/diophantine-z-q/tree/498e451f0c602c018d511593813d702197048412}
+{\texttt{Deicyde/diophantine-z-q}}, fork of E. Glazer's project, revision
+\texttt{498e451f}. See \texttt{GaussFE}, \texttt{HeckeFE} and \texttt{HeckeAll}.
+\bibitem{rank} OpenAI,
+\href{\upstream/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf}
+{On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over $\Q$},
+Family 386, preprint dated 19 December 2026, pp.~1--2, 891--893.
+\bibitem{earlier} Related Lean sources include
+\href{https://github.com/patunz/hecke-cm/blob/b0c5a551aa6965204cda9421ba3b6bb407fc8b35/HeckeCM/RootAll.lean}
+{\texttt{patunz/hecke-cm}} and
+\href{https://github.com/rmorleysmith/morley-smith-formal/blob/71ccaa7aa308fc83feff80771e4016456f814f77/tau-track/TauTrack/BirchStephensCongruent/Solution.lean}
+{\texttt{rmorleysmith/morley-smith-formal}}.
+\end{thebibliography}
+\endgroup
+\end{document}

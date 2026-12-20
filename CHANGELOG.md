@@ -1,5 +1,11 @@
 # Release history
 
+## 0.5.0 · 2026-12-20
+
+* Prove the residue theorem for all natural numbers in classes 5, 6 and 7 modulo 8 using the upstream lower bound, with no rank premise in the final statement.
+* Add the [A1 note](paper/ResidueA1.pdf), the [two-import theorem](verification/upstream/ResidueA1.lean), an expanded Lean statement check and [verification records](verification/a1/RESULTS.md).
+* Keep the general decision procedure and rank results at their previous verification scope.
+
 ## 0.4.0 · 2026-12-20
 
 * A Lean theorem proving Turing decidability of the rational right triangle predicate from the pinned BSD rank statement. Analytic nonvanishing is semidecided uniformly using complex Gaussian sums. The proof requires no Tunnell identity.

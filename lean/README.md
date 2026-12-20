@@ -1,5 +1,7 @@
 # What Lean proves
 
+The [A1 entry point](../verification/upstream/ResidueA1.lean) uses the upstream rank lower bound in a separate build. See the [guide](../verification/a1/README.md) and [results](../verification/a1/RESULTS.md). This page describes the standalone project.
+
 The standalone project uses Lean 4.34.1 and [Mathlib d13f23b7](https://github.com/leanprover-community/mathlib4/tree/d13f23b723b8a846827a245b89c10fc7d3f11612). It uses the [pinned Family 386 modules](../verification/upstream/bundled.tsv) for statements, local reduction and finite Kummer theory. Comparator challenges, the upstream rank and Sha finiteness proofs, and new axioms are excluded.
 
 ## Finite arithmetic
