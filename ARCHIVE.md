@@ -2,6 +2,18 @@
 
 [All versions on Zenodo](https://doi.org/10.5281/zenodo.25436585) share a concept DOI. Cite the version used for a computation.
 
+## 0.2.0
+
+* GitHub published [release v0.2.0](https://github.com/JonahGao786/effective-bsd/releases/tag/v0.2.0) at 2026-12-20 03:30:03 UTC for [commit `27b3eb850d4e350c679c2d9ebb8675da7a39a657`](https://github.com/JonahGao786/effective-bsd/commit/27b3eb850d4e350c679c2d9ebb8675da7a39a657).
+* Zenodo created [record 25437418](https://zenodo.org/records/25437418) at 2026-12-20 03:30:08 UTC with [version DOI 10.5281/zenodo.25437418](https://doi.org/10.5281/zenodo.25437418). The version and concept DOIs both resolved publicly and both DataCite records were findable. Both ZIP comments identify the release revision. All 80 regular files in the two ZIPs matched byte for byte.
+* Software Heritage [Save Code Now request 2782325](https://archive.softwareheritage.org/api/1/origin/save/2782325/) was accepted at 2026-12-20 03:29:59 UTC. Its full visit at 2026-12-20 03:30:02 UTC captured the [revision](https://archive.softwareheritage.org/swh:1:rev:27b3eb850d4e350c679c2d9ebb8675da7a39a657/), [annotated release](https://archive.softwareheritage.org/swh:1:rel:3344fa9c3a6907667a3ed98c71edd60774da38fd/), [root directory](https://archive.softwareheritage.org/swh:1:dir:40158421f11ecef52276fa75cea1e9649aa5f816/) and [snapshot](https://archive.softwareheritage.org/swh:1:snp:8b5269f769d960ce7cb9983783a7c44a52568f1f/). The archived tag target and branch tip both matched the release commit.
+
+| GitHub asset | SHA-256 |
+| --- | --- |
+| [effective-bsd-0.2.0.zip](https://github.com/JonahGao786/effective-bsd/releases/download/v0.2.0/effective-bsd-0.2.0.zip) | `0cabb9047c0f219995975bf8ee6e9868e07f3e11a0a602b5726286aff8b391b1` |
+| [EffectiveBSD-v0.2.0.pdf](https://github.com/JonahGao786/effective-bsd/releases/download/v0.2.0/EffectiveBSD-v0.2.0.pdf) | `643b62251ff7d4039d3a1190598e1514f0017fcb46a67bb54b0f28ccb5ae069b` |
+| [SHA256SUMS](https://github.com/JonahGao786/effective-bsd/releases/download/v0.2.0/SHA256SUMS) | `f1e463fce72b91c70191d82ad662ee7d0ee31cb6d98896dca655572ee5dd76d8` |
+
 ## 0.1.0
 
 * GitHub created [the repository](https://github.com/JonahGao786/effective-bsd) at 2026-12-20 02:46:20 UTC. [Release v0.1.0](https://github.com/JonahGao786/effective-bsd/releases/tag/v0.1.0) was published at 02:48:02 UTC for [commit `1e241d2c3e02d86a2a33f88e326bc0af88b9243d`](https://github.com/JonahGao786/effective-bsd/commit/1e241d2c3e02d86a2a33f88e326bc0af88b9243d).
