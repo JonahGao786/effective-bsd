@@ -1,7 +1,18 @@
 Finite certificates for Mordell–Weil rank and the congruent number problem
-MINGZE GAO, 2026
-Distributed under the Apache License, Version 2.0.
+Copyright 2026 MINGZE GAO. Apache License, Version 2.0.
 
-Mathematical derivations, writing and software assisted by OpenAI Codex.
-See the manuscript and references/README.md for mathematical attribution.
-This project is independent of the cited upstream projects.
+Mathematical derivations, writing, software and partial Lean proofs
+assisted by OpenAI Codex. See the manuscript and references/README.md
+for mathematical attribution. This project is independent of the
+cited upstream projects.
+
+Verification tools
+The proof export, replay, completion and interchange checks in lean/
+and scripts/check_external.py reuse and adapt tools from the
+Erdős 137 and Ramanujan prime project, the Brocard project and
+Consecutive Higher-Powerful Integers in Lean 4. The adaptation changes
+the proof roots and the audit checks. Copyright 2026 Mingze Gao for
+the original tools. Apache-2.0.
+https://github.com/JonahGao786/erdos-137-ramanujan-primes
+https://doi.org/10.5281/zenodo.25406526
+https://doi.org/10.5281/zenodo.25419016

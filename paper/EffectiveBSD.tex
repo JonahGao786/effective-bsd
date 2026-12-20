@@ -28,10 +28,10 @@
 \title[Finite certificates for rank and congruent numbers]{Finite certificates for Mordell--Weil rank\\
 and the congruent number problem}
 \author{MINGZE GAO}
-\date{20 December 2026. Version 0.1.0}
+\date{20 December 2026. Version 0.2.0}
 \subjclass[2020]{Primary 11G05, 11G10. Secondary 11D25, 11Y16, 14G05}
 \keywords{Mordell--Weil rank, Selmer group, congruent number, genus one}
-\thanks{Mathematical derivations, writing and software assisted by OpenAI Codex.
+\thanks{Mathematical derivations, writing, software and partial Lean proofs assisted by OpenAI Codex.
 This preprint has not been peer reviewed.}
 \begin{abstract}
 For an abelian variety over a number field, count points distinct modulo
@@ -39,8 +39,10 @@ doubling and compare this count with the ratio of two successive
 $2$-power Selmer orders. More than half the predicted number of classes
 certifies the rank and the order of the entire $2$-primary
 Tate--Shafarevich group. Finiteness of this primary group guarantees
-termination. We give a second stopping test over the rationals using
-central derivatives, and a finite-fiber decision procedure for torsors.
+termination. Over the rationals we implement an independent rank
+algorithm. One evaluation point separates all candidate conductors and
+signs. At each stage a single central derivative suffices. We also give
+a finite-fiber decision procedure for torsors.
 For congruent numbers we spell out the signed counts in Tunnell's theorem
 and implement the test with integer arithmetic. The rank and finiteness
 inputs are the announced results of OpenAI, Family~386, whose rank paper
@@ -86,7 +88,8 @@ Tunnell is much better suited to numerical work on congruent numbers.
 \subsection*{Attribution}
 Tunnell \cite{tunnell} gave the conditional characterization.
 Stein \cite[Propositions 1.3 and 1.5]{stein} explained the analytic
-search and the passage from rank to generators. The two conclusions
+search and the passage from rank to generators. See also \cite[\S10]{sw} for simultaneous searches using
+descent and point enumeration. The two conclusions
 over $\Q$ already appear in \cite[Corollaries 16.7 and 16.9]{rank},
 including the analytic stopping argument. Effective descent and its
 conditional implications are classical \cite{poonen,heuristic,silverman}.
@@ -261,6 +264,27 @@ Some fixed prime outside the finite support eventually succeeds.
 The schedule avoids waiting forever at one exceptional prime.
 \end{proof}
 
+\subsection{One Selmer order at a time}
+For computing just the rank, another variant uses a single modulus in
+each certificate. It applies even when the intervening Selmer orders
+are unavailable.
+
+\begin{proposition}\label{single}
+Let $m\ge2$, $S=\#\Sel_m(A/K)$ and let $M$ be the number of exhibited
+distinct classes in $G/mG$. If $S<mM$, the largest integer $a$ satisfying
+$m^a T_m\le S$ is the rank. Under \textup{(F)} the test eventually
+succeeds along any unbounded computable sequence of moduli, with the
+point search scheduled as below.
+\end{proposition}
+\begin{proof}
+By \eqref{sizes}, $m^r T_m\le S<mM\le m^{r+1} T_m$. Conversely,
+for any $m>\#X$ we have $S<m\cdot\#(G/mG)$. At stage $h$ test the
+first $h$ moduli on the points of code length at most $h$, always
+including the identity. For any fixed sufficiently large modulus, a
+finite list exhausts the classes. In particular, one can use just the
+moduli $2^i$ and compute the fibers iteratively by taking halves.
+\end{proof}
+
 \section{A second rank algorithm over the rationals}
 We combine the search of Stein and \cite[\S16.5]{rank} with
 Lemma~\ref{fiber}. For $E/\Q$ let $N$ be its conductor, $w$ its sign,
@@ -270,32 +294,95 @@ $L$-function. Set
  F(t)=\sum_{n\ge1} a_n e^{-\lambda nt},\qquad
  \Lambda(s)=\lambda^{-s}\Gamma(s)L(E,s).
 \]
-Clear denominators by a scaling, then use Tate's algorithm \cite{tate}
-for minimal local models and $N$. At good primes count points to get
-$a_p=p+1-\#E(\mathbf F_p)$ and use
-$a_{p^{i+1}}=a_p a_{p^i}-p a_{p^{i-1}}$ for $i\ge1$.
+\subsection{Finding the conductor and sign}
+One may compute $N$ by Tate's algorithm \cite{tate}. We describe the
+alternative used in the software, in which local computations need
+give only a finite list of conductors. First complete the square,
+translate $x$ and scale to obtain an integral short model. Factor its
+nonzero discriminant by trial division. At each prime divisor $p$
+test changes
+\[
+ x=p^2 X+r,\qquad y=p^3Y+p^2sX+t
+\]
+on the current integral long equation. The test is integrality after
+division by $p^6$. It lowers the discriminant valuation by $12$
+when successful. Such a change exists at every nonminimal step
+\cite[Proposition 2.1]{cs}. Indeed a translation over $\Z_p$ makes
+each $a_i$ divisible by $p^i$. We can take $s,r,t$ modulo
+$p,p^2,p^3$ respectively. Translating $X=X'+R$, $Y=Y'+SX'+T$
+changes the parameters to
+$(s+pS,r+p^2R,t+p^2sR+p^3T)$, in the order $s,r,t$.
+Reduce $r$ before reducing $t$. The first three congruences
+\[
+ 2s\equiv-a_1\pmod p,\quad
+ 3r\equiv sa_1+s^2-a_2\pmod {p^2},\quad
+ 2t\equiv-a_3-ra_1\pmod {p^3}
+\]
+leave at most four triples for the last two tests. Each change is
+invertible at the other primes. Repetition gives a global minimal
+equation with discriminant $\Delta$.
+
+Compute $a_p$ as $p+1$ minus the point count on the entire reduced
+projective cubic, including the singular point at a bad prime.
 At split multiplicative, nonsplit multiplicative and additive primes
-$a_p$ is respectively $1,-1,0$ and $a_{p^i}=a_p^i$.
-Use $a_1=1$ and multiplicativity at coprime indices.
-Hasse's bound on the two local roots gives
+$a_p$ is respectively $1,-1,0$. These counts follow from those for
+the smooth locus, of order $p-1,p+1,p$ in these three cases.
+At good primes use $a_{p^{i+1}}=a_p a_{p^i}-p a_{p^{i-1}}$ for $i\ge1$.
+At bad primes $a_{p^i}=a_p^i$. Use $a_1=1$ and multiplicativity
+at coprime indices. Hasse's bound on the two good local roots gives
 $|a_n|\le d(n)\sqrt n\le n^2$, where $d(n)$ counts positive divisors.
 
-Modularity \cite{bcdt} gives the weight-two transformation
-$F(1/t)=wt^2F(t)$ and the Mellin integral
-$\int_0^\infty F(t)t^{s-1}\,dt=\Lambda(s)$.
-Absolute convergence at both ends follows from the transformation and
-exponential decay. For $q=e^{-\lambda t}$ the absolute tail after $M$
-terms is bounded by
+The conductor exponents are zero at good primes and one at
+multiplicative primes. At additive primes the exponent lies between
+$2$ and $\min\{v_p(\Delta),2+6v_p(2)+3v_p(3)\}$ by the conductor
+bounds and Ogg's formula \cite[Appendix C, \S16]{silverman},
+\cite[IV, \S10]{advanced}. Thus at most $7\cdot4=28$ conductors
+and $56$ signed pairs remain.
+
+\begin{lemma}\label{separate}
+For $g(z)=z\sum_{n\ge1}a_n e^{-2\pi nz}$, let $D$ be the largest
+candidate conductor. At $t=2/D$ the right sides of
+\begin{equation}\label{fe}
+                g(t)=w\,g(1/(Nt))
+\end{equation}
+are pairwise distinct as $(N,w)$ ranges over the candidates.
+The true pair is characterized by this single equality.
+\end{lemma}
+\begin{proof}
+Modularity \cite{bcdt} gives $F(1/u)=wu^2F(u)$, which implies
+\eqref{fe} at all positive $t$. For $z\ge1/2$ set $x=2\pi z>3$
+and $q=e^{-x}<1/20$. The leading term of $g'(z)$ is $-(x-1)q$.
+The sum of the absolute values of all other terms is bounded by
 \[
- q^{M+1}\left(\frac{(M+1)^2}{1-q}
-       +\frac{2(M+1)q}{(1-q)^2}
-       +\frac{q(1+q)}{(1-q)^3}\right).
+ xq\sum_{n\ge2} n^3 q^{n-1}
+ \le xq\,\frac{8q}{1-8q}<\tfrac23 xq<(x-1)q,
 \]
-This follows by writing $n=M+1+i$ and summing the three geometric
-moments. Choose an integer $t\ge1$ so that the bound for $M=1$ is
-less than $q$. For instance require $q<1/16$ by a strict rational
-upper bound. Then $F(t)>0$. Compute $F(1/t)$ with shrinking error
-until its sign is determined. It is nonzero and its sign is $w$.
+using $n\le 2^{n-1}$. Exponential convergence justifies the
+differentiation. Hence $g$ is strictly decreasing there and positive
+since it tends to zero. Every $1/(Nt)=D/(2N)$ lies in this range.
+Different levels give distinct magnitudes, and the sign is determined.
+\end{proof}
+
+For rational $x>0$ put $q_x=(1+x)^{-1}$ and
+$C(x)=(1+q_x)/(1-q_x)^3$. A useful rational majorant is
+\begin{equation}\label{tail}
+ \sum_{n>M}n^2e^{-xn}\le (M+1)^2 C(x)\,2^{-\lfloor x(M+1)\rfloor}.
+\end{equation}
+Write $n=M+1+j$, use $n\le(M+1)(j+1)$ and sum
+$\sum_{j\ge0}(j+1)^2q_x^j$. This bounds the tails for $g(z)$ after
+multiplication by $z$ with $x=6z$. Evaluate \eqref{fe} by rational
+intervals of shrinking width. Eliminate a pair only when its two
+intervals are disjoint. The lemma guarantees termination. To reduce
+the cost one can first try $t=1/\lceil\sqrt D\rceil$ and
+$2/(3\lceil\sqrt D\rceil)$, retaining the guaranteed test at
+unbounded precisions. If the set of survivors ever ceased shrinking,
+its largest member would be fixed and the lemma would apply to it.
+
+\subsection{All central derivatives}
+The Mellin integral $\int_0^\infty F(t)t^{s-1}\,dt=\Lambda(s)$
+follows first in a right half-plane by termwise integration and then
+everywhere by continuation. The transformation and exponential decay
+give absolute convergence at both ends.
 
 \begin{lemma}\label{analytic}
 For every $k,h\ge0$ a rational interval of width at most $2^{-h}$
@@ -308,45 +395,89 @@ are dominated at infinity by an exponential times a polynomial. Thus
 \begin{equation}\label{central}
  \Lambda^{(k)}(1)=(1+w(-1)^k)\int_1^\infty F(t)(\log t)^k\,dt.
 \end{equation}
-Choose rational $0<b<\lambda$ and rational $e^{-b}<q_0<1$.
-For $t\ge1$ we have $|F(t)|\le C e^{-bt}$ where
-$C=(1+q_0)/(1-q_0)^3$. With the factor in \eqref{central}, the error
-beyond an integer $B>1$ is bounded by
+If the prefactor vanishes we are done. Otherwise it equals $2$.
+Put $b=6/\lceil\sqrt N\rceil<\lambda$. For $t\ge1$ the argument of
+\eqref{tail} gives $|F(t)|\le C(b)e^{-bt}$. The absolute contribution
+beyond $B=2^J$ is at most
+\begin{equation}\label{inftail}
+ 2C(b)\int_B^\infty t^ke^{-bt}\,dt
+ =2C(b)e^{-bB}\sum_{j=0}^k\frac{k! B^{k-j}}{(k-j)!\,b^{j+1}}.
+\end{equation}
+Replace the exponential by $2^{-\lfloor bB\rfloor}$ and increase
+$J\ge1$ until the bound is at most $\delta=2^{-h-5}$.
+
+On a block $[T,2T]$, $T=2^i$, $0\le i<J$, choose a Fourier cutoff
+$M$ making \eqref{tail} at $x=bT$, multiplied by $2T(i+1)^k$,
+at most $\delta/J$. This bounds the error in the integral because
+$\log t\le i+1$ on the block. Denote the truncated sum by $F_M$.
+Put $a=3T/2$, $t=a(1+v)$ and form the first $d$ Taylor coefficients
+$c_j$ of
 \[
- 2C\int_B^\infty t^ke^{-bt}\,dt
- =2Ce^{-bB}\sum_{i=0}^k\frac{k! B^{k-i}}{(k-i)!\,b^{i+1}}.
+          F_M(a(1+v))\bigl(\log a+\log(1+v)\bigr)^k.
 \]
-Choose $B$ large enough to make this small, then $M$ large enough
-using the uniform Fourier bound at $q_0$ multiplied by
-$2(B-1)B^k$. On each remaining subinterval $[u,v]$ enclose
-$e^{-\lambda nt}$ and $(\log t)^k$ by their endpoint ranges
-(the zeroth power is one). Multiply the intervals, scale by the signed
-coefficient and the subinterval length, and add. Elementary constants
-and functions admit rational enclosures by series with remainder.
-For fixed $B,M$, refining the mesh and the endpoint precision drives
-the width to zero by uniform continuity. Allocate less than
-$2^{-h}/8$ to each absolute tail and less than $2^{-h}/2$ to the
-quadrature width. Strict bounds can be found by increasing precision,
-or by using rational majorants throughout.
+They are computable from the exponential and logarithm series by
+finite polynomial operations. On the complex circle $|v|=2/3$ the
+real part of $t$ is at least $T/2$ and
+\[
+ |\log a+\log(1+v)|\le i\log 2+\log(3/2)+\log 3<i+2.
+\]
+Indeed the absolute logarithm series at $2/3$ sums to $\log 3$.
+Hence the modulus of the product is at most
+$U=C(bT/2)(i+2)^k$. Cauchy's estimates give remainder at most
+$2U\,2^{-d}$ on $|v|\le1/3$. Choose $d$ with $4TU\,2^{-d}\le\delta/J$.
+The integral of the polynomial including the prefactor is
+\[
+             2T\sum_{\substack{0\le j<d\\j\ {\rm even}}}
+                   \frac{c_j}{(j+1)3^j}.
+\]
+Odd powers integrate to zero on the symmetric interval.
+
+All cutoff tests have rational sufficient conditions and terminate by
+exponential decay. The three truncation errors total at most $3\delta$.
+Compute the finite expression with outward dyadic rounding, widen by
+$3\delta$ on each side and round out to multiples of $2^{-h-6}$.
+Increase working precision until the width is at most $2^{-h}$.
+For these fixed finite sums the rounding error tends to zero, and the
+two widenings and final rounding use at most $14\cdot2^{-h-6}$ of
+width. For elementary functions one can use the alternating arctangent
+series in Machin's formula for $\pi$, the positive series for
+$2\operatorname{arctanh}(1/3)$ and $2\operatorname{arctanh}(1/5)$
+for $\log 2$ and $\log(3/2)$, and the alternating series for
+$e^{-x}$ after halving to $[0,1/2]$ and then repeatedly squaring.
+An integer square root encloses $1/\sqrt N$.
+
+For $k=0$ and $w=1$ a faster special case is
+$2\lambda^{-1}\sum_{n\ge1}a_n e^{-\lambda n}/n$, by termwise
+integration. Use \eqref{tail} at $b$ with weight $2/b$.
 \end{proof}
 
 \begin{theorem}\label{analyticrank}
-Using \textup{(R)}, rank over $\Q$ is computable with point
-comparisons modulo doubling and certified nonvanishing tests alone.
+Using \textup{(R)}, rank over $\Q$ is computable by comparisons modulo
+doubling and tests of a single derivative at each stage.
 \end{theorem}
 \begin{proof}
-At stage $h=1,2,\ldots$ form $c_h$ for $p=2$. For $0\le k\le h$
-compute the intervals of Lemma~\ref{analytic}. Return $k$ if its
-interval excludes zero and
+Starting with the empty list, retain points independent in $G/2G$.
+To append $P$, require that $P+Q$ have no rational half for each
+subset sum $Q$ of the retained points, including $Q=0$. This is
+equivalent to $P$ lying outside their span. It preserves independence
+and their enlarged span contains every point considered so far.
+After any finite stage, with $d$ retained points, set
 \[
-                       2c_h>T_2\,2^k.
+                k=\max\{0,d-\log_2 T_2\}.
 \]
-The former gives $r\le k$ by (R), since the completing factor is a
-unit at $1$. The latter gives $r\ge k$ by \eqref{sizes}. Eventually
-all classes occur and the interval for $k=r$ excludes zero. This
-also covers rank zero. No test of equality to zero for a computable
-real is used.
+Then $2^d\le T_2\,2^r$, so $k\le r$. Compute just the interval for
+$\Lambda^{(k)}(1)$ in Lemma~\ref{analytic}. If it excludes zero,
+return $k$. Since the completing factor is a unit at $1$, (R) gives
+$r\le k$ in that case. Exhaust the points while increasing the
+precision parameter without bound. Eventually the span is all of
+$G/2G$, hence $k=r$ permanently. The derivative of order $r$ is
+nonzero and will be certified. This also handles rank zero.
 \end{proof}
+
+The verifier needs only the rational points, the tests isolating the
+signed level and the precision for the final derivative. It redoes
+the finite computations. It never needs to repeat the point search,
+prove that the list is maximal, or check that a numerical value is zero.
 
 \section{Rational right triangles}
 Write $\mathcal C(n)$, for $n\in\Z_{>0}$, for the existence of
@@ -585,16 +716,78 @@ Here $T_2=4$, so $8\le4\cdot2^r$ proves $r\ge1$.
 This calculation alone gives no upper bound.
 \end{example}
 
-\subsection*{Scope of the software}
-The accompanying Python code implements the integer criterion and
-the finite doubling tests. The general descent and analytic algorithms
-above are mathematical algorithms. Their termination theorems make no
-claim about the behavior of a particular computer algebra system.
-This version gives proofs on paper. It makes no claim of a completed
-Lean verification of these algorithms or of an independent replay of
-Family~386.
+\subsection{Rank certificates}
+The following are familiar curves from the tables of Cremona and
+the rank records collected by Rubinstein \cite{ecdata,records}.
+The last column gives an outward enlargement of the certified interval
+for $\Lambda^{(r)}(1)$. Each row is a separate run from the five
+coefficients. No listed generator is an input.
+\[
+\begin{array}{@{}rrrrl@{}}
+\toprule
+(a_1,a_2,a_3,a_4,a_6)&N&w&r&\Lambda^{(r)}(1)\\
+\midrule
+(0,-1,1,0,0)&11&+1&0&[0.13399,0.13400]\\
+(0,0,1,-1,0)&37&-1&1&[0.29623,0.29624]\\
+(0,1,1,-2,0)&389&+1&2&[4.76702,4.76703]\\
+(0,0,1,-7,6)&5077&-1&3&[117.83795,117.83796]\\
+(1,-1,0,-79,289)&234446&+1&4&[16541.58677,16541.58678]\\
+(0,0,1,-79,342)&19047851&-1&5&[2524421.13696,2524421.13697]\\
+\bottomrule
+\end{array}
+\]
+For instance, the last curve has $T_2=1$. The five points
+\[
+      (0,18),\quad(-1,20),\quad(-3,23),\quad(3,11),\quad(-7,23)
+\]
+give $31$ nonempty subset sums. None has a rational half. The
+functional equation test at $t=1/4365$ isolates the signed conductor.
+The exact final interval is
+\[
+             2^{-46}[177640345183579333940,177640345183579333953].
+\]
+These finite checks certify the rank via Theorem~\ref{analyticrank}.
+In particular the calculation requires no precision threshold for
+declaring small lower derivatives to be zero.
+
+\subsection{Simultaneous integer tests}
+For all inputs up to $H$, one may obtain the coefficients in
+Theorem~\ref{tunnell} by integer polynomial multiplication. The
+implementation groups exponents by residue modulo $8$ and uses four
+products. For the signed factor add a constant $b$ to each coefficient
+to make the digits nonnegative. Evaluate both polynomials at an
+integer radix larger than the maximum shifted digit times the sum of
+the other polynomial's nonnegative coefficients. Then each output
+digit is a convolution coefficient, without carries. Subtract $b$
+times the corresponding prefix sum of the second factor. Replacing
+the coefficient at $n$ by that at $n/j^2$ for successive $j\ge2$
+and increasing multiples $n$ of $j^2$ extends the computation to
+nonsquarefree inputs. For prime $j$ this removes all pairs of factors
+$j$ by induction on $n$. Composite passes leave the result unchanged.
+
+The four products use integers of $O(H\log(2H))$ bits, with
+$O(H)$ further operations on $O(\log(2H))$-bit entries. A second
+implementation uses divisor sums for the binary norm forms, then sums
+over the last coordinate. The two agreed on all signed coefficients
+through $10^7$, with $5\,410\,361$ zeros after square reduction.
+This is a reproducibility check. For earlier efficient methods and
+much larger computations see \cite{br,htw}.
+
+\subsection*{Scope of verification}
+The Python implementation includes the analytic rank algorithm and
+the integer tests. It takes exact Selmer data as inputs for the
+algebraic stopping test. The accompanying Lean development verifies
+finite counting and search lemmas. Its computability theorem for
+descent takes the arithmetic identities and the computability of the
+counts as hypotheses. The full arithmetic deductions here are proofs
+on paper. No independent replay of all of Family~386 is asserted.
 
 \begin{thebibliography}{99}
+\bibitem{br} E. Bach and N. C. Ryan,
+\href{https://doi.org/10.1007/BF03167537}{\emph{Efficient verification
+of Tunnell's criterion}}, Japan J. Indust. Appl. Math. \textbf{24}
+(2007), 229--239.
+
 \bibitem{bcdt} C. Breuil, B. Conrad, F. Diamond and R. Taylor,
 \emph{On the modularity of elliptic curves over $\Q$: wild $3$-adic
 exercises}, J. Amer. Math. Soc. \textbf{14} (2001), 843--939.
@@ -607,6 +800,19 @@ project \emph{Congruent numbers up to a million}, revision \texttt{80a7cec0}, 20
 \bibitem{root} L. Cowland Kellock and V. Dokchitser,
 \href{https://doi.org/10.1112/blms.12931}{\emph{Root numbers and parity phenomena}},
 Bull. Lond. Math. Soc. \textbf{55} (2023), 2557--2597.
+
+\bibitem{ecdata} J. E. Cremona, \href{https://johncremona.github.io/ecdata/}
+{\emph{Elliptic curve data}}, Tables 2 and 3, electronic data.
+
+\bibitem{cs} J. E. Cremona and M. Sadek,
+\href{https://arxiv.org/abs/2003.08454}{\emph{Local and global
+densities for Weierstrass models of elliptic curves}},
+arXiv:2003.08454.
+
+\bibitem{htw} W. B. Hart, G. Tornar\'ia and M. Watkins,
+\href{https://doi.org/10.1007/978-3-642-14518-6_17}{\emph{Congruent
+number theta coefficients to $10^{12}$}}, ANTS IX, Lecture Notes in
+Computer Science 6197, Springer, 2010, 186--200.
 
 \bibitem{milne} J. S. Milne, \href{https://www.jmilne.org/math/xnotes/AVs.pdf}
 {\emph{Abelian varieties}}, revised online version of the article in
@@ -637,14 +843,27 @@ lecture notes, 2002.
 for the Brauer--Manin obstruction for curves}}, Experiment. Math.
 \textbf{15} (2006), 415--420.
 
+\bibitem{records} M. Rubinstein,
+\href{https://www.math.uwaterloo.ca/~mrubinst/elliptic_curves/records/rank_5.html}
+{\emph{Rank 5 record curves}}, electronic table, University of Waterloo.
+
+\bibitem{advanced} J. H. Silverman,
+\emph{Advanced Topics in the Arithmetic of Elliptic Curves}, Graduate
+Texts in Mathematics 151, Springer, 1994.
+
 \bibitem{silverman} J. H. Silverman, \emph{The Arithmetic of Elliptic
 Curves}, 2nd ed., Graduate Texts in Mathematics 106, Springer, 2009,
-Chapters VIII and X.
+Chapters III, VIII, X and Appendix C.
 
 \bibitem{stein} W. A. Stein,
 \href{https://www.wstein.org/books/bsd/bsd/node5.html}{\emph{The Birch
 and Swinnerton-Dyer Conjecture, a Computational Approach}}, online
 notes, \S1.2.
+
+\bibitem{sw} W. A. Stein and C. Wuthrich,
+\href{https://wstein.org/papers/mcom2649-iwasawa-alg.pdf}
+{\emph{Algorithms for the arithmetic of elliptic curves using Iwasawa
+theory}}, Math. Comp. \textbf{82} (2013), 1757--1792.
 
 \bibitem{tate} J. Tate, \emph{Algorithm for determining the type of a
 singular fiber in an elliptic pencil}, in \emph{Modular Functions of

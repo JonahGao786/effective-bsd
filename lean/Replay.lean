@@ -1,0 +1,111 @@
+/-
+Copyright (c) 2026 MINGZE GAO. Released under the Apache 2.0 license.
+Adapted from the Erdős 137 replay tool. See NOTICE for the prior versions.
+This variant checks the targets from our standalone audit in a fresh environment.
+-/
+import Lean
+
+open Lean
+set_option autoImplicit false
+
+def proofPath : System.FilePath := ".lake/build/proofs/EffectiveBSDProof.olean"
+def permitted : List Name := [`propext, `Classical.choice, `Quot.sound]
+
+def readTargets : IO (List Name) := do
+  let file := "Audit.lean"
+  let lines := (← IO.FS.readFile file).splitOn "\n"
+  let start := "#print axioms "
+  let mut ts : List Name := []
+  for s in lines do
+    if s.startsWith start then
+      let n := (s.drop start.length).trimAscii.toString.toName
+      if ts.contains n then throw <| IO.userError s!"Repeated audit target {n}"
+      ts := n :: ts
+  let required := [`EffectiveBSD.computable_congruent_of_criterion,
+    `EffectiveBSD.computable_tunnellDecision, `EffectiveBSD.tunnellDecision_eq_true_of_mod8,
+    `EffectiveBSD.Descent.computable_rank, `EffectiveBSD.Descent.Models.search_eq]
+  for n in required do
+    unless ts.contains n do throw <| IO.userError s!"Missing audit target {n}"
+  return ts.reverse
+
+def checkKind (ci : ConstantInfo) : IO Unit := do
+  if ci.isPartial || ci.isUnsafe then
+    throw <| IO.userError s!"Partial or unsafe declaration {ci.name}"
+  if ci.isAxiom && !permitted.contains ci.name then
+    throw <| IO.userError s!"Axiom outside the allowed set: {ci.name}"
+  if [`sorryAx, `Lean.ofReduceBool, `Lean.ofReduceNat, `Lean.trustCompiler].contains ci.name then
+    throw <| IO.userError s!"Disallowed constant {ci.name}"
+
+def closure (src : Environment) (targets : List Name) : IO (Std.HashMap Name ConstantInfo) := do
+  let mut todo := targets
+  let mut seen : Std.HashMap Name ConstantInfo := {}
+  repeat
+    let name :: rest := todo | break
+    todo := rest
+    if seen.contains name then continue
+    let some ci := src.find? name | throw <| IO.userError s!"Unresolved declaration: {name}"
+    checkKind ci
+    seen := seen.insert name ci
+    if let .inductInfo iv := ci then todo := iv.all ++ todo
+    for d in ci.getUsedConstantsAsSet do
+      if !seen.contains d then todo := d :: todo
+  return seen
+
+def inspect (entries : Std.HashMap Name ConstantInfo) (targets : List Name) : IO Unit := do
+  let mut axs : List Name := []
+  let mut thms := 0
+  for (name, ci) in entries do
+    checkKind ci
+    if ci.isAxiom then axs := name :: axs
+    if let .thmInfo _ := ci then thms := thms + 1
+  for name in targets do
+    let some (.thmInfo _) := entries[name]? | throw <| IO.userError s!"Missing theorem {name}"
+  IO.println s!"Proof closure: {entries.size} declarations, {thms} theorems, {targets.length} targets."
+  IO.println s!"Reachable axioms: {axs}"
+  IO.println "All declarations in the closure passed the axiom, safety and totality checks."
+  (← IO.getStdout).flush
+
+def exportProof (targets : List Name) : IO Unit := do
+  let root := `EffectiveBSD
+  IO.println s!"Reading types and proof bodies from {root}."
+  (← IO.getStdout).flush
+  let src ← Lean.importModules #[{module := root}] {}
+  let entries ← closure src targets
+  inspect entries targets
+  let constants := entries.toArray.map Prod.snd
+  Lean.saveModuleData proofPath `EffectiveBSDProof
+    { isModule := false, imports := #[], constNames := constants.map (·.name),
+      constants, extraConstNames := #[], entries := #[] }
+  IO.println "Export complete, with no imports."
+
+def checkProof (targets : List Name) : IO Unit := do
+  let (data, _) ← Lean.readModuleData proofPath
+  unless data.imports.isEmpty do throw <| IO.userError "Proof export contains imports"
+  let mut entries : Std.HashMap Name ConstantInfo := {}
+  for ci in data.constants do
+    if entries.contains ci.name then throw <| IO.userError s!"Duplicate declaration {ci.name}"
+    entries := entries.insert ci.name ci
+  inspect entries targets
+  IO.println "Starting Lean.Kernel.Environment.replay in a fresh, empty kernel environment."
+  (← IO.getStdout).flush
+  let fresh ← mkEmptyEnvironment
+  let verified ← fresh.toKernelEnv.replay entries
+  for (n, ci) in entries do
+    let some got := verified.find? n | throw <| IO.userError s!"Not replayed: {n}"
+    unless got.type == ci.type do throw <| IO.userError s!"Type mismatch for {n}"
+  for n in targets do
+    let some (.thmInfo th) := verified.find? n | throw <| IO.userError s!"Missing theorem {n}"
+    let some (.thmInfo original) := entries[n]? | throw <| IO.userError s!"Missing proof {n}"
+    unless th.value == original.value do throw <| IO.userError s!"Target proof mismatch {n}"
+    IO.println s!"Replayed {n}"
+  IO.println s!"Kernel replay succeeded. All {entries.size} types and {targets.length} target proofs matched."
+
+def main (args : List String) : IO Unit := do
+  Lean.initSearchPath (← Lean.findSysroot)
+  let targets ← readTargets
+  match args with
+  | ["export"] =>
+    IO.FS.createDirAll ".lake/build/proofs"
+    exportProof targets
+  | ["check"] => checkProof targets
+  | _ => throw <| IO.userError "Expected export or check"

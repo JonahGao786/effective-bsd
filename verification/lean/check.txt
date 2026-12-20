@@ -1,0 +1,48 @@
+Proof closure: 9722 declarations, 5848 theorems, 43 targets.
+Reachable axioms: [Quot.sound, propext, Classical.choice]
+All declarations in the closure passed the axiom, safety and totality checks.
+Starting Lean.Kernel.Environment.replay in a fresh, empty kernel environment.
+Replayed EffectiveBSD.squareScale_pos
+Replayed EffectiveBSD.squarefreePart_mul_sq
+Replayed EffectiveBSD.squarefree_squarefreePart
+Replayed EffectiveBSD.squarefreePart_mod8_eq
+Replayed EffectiveBSD.primrec_squareScale
+Replayed EffectiveBSD.primrec_squarefreePart
+Replayed EffectiveBSD.ternaryCount_eq_ncard
+Replayed EffectiveBSD.tunnellA_eq_ncard
+Replayed EffectiveBSD.tunnellB_eq_ncard
+Replayed EffectiveBSD.tunnellC_eq_ncard
+Replayed EffectiveBSD.tunnellD_eq_ncard
+Replayed EffectiveBSD.primrec_ternaryCount
+Replayed EffectiveBSD.primrec_tunnellDecision
+Replayed EffectiveBSD.computable_tunnellDecision
+Replayed EffectiveBSD.odd_form_residues
+Replayed EffectiveBSD.even_form_residues
+Replayed EffectiveBSD.tunnellAB_zero
+Replayed EffectiveBSD.tunnellCD_zero
+Replayed EffectiveBSD.tunnellDecision_eq_true_of_mod8
+Replayed EffectiveBSD.signedThetaSum_eq
+Replayed EffectiveBSD.twice_tunnellCoefficient_odd
+Replayed EffectiveBSD.twice_tunnellCoefficient_even
+Replayed EffectiveBSD.tunnellDecision_eq_true_iff_coefficient_zero
+Replayed EffectiveBSD.signedThetaSum_eq_twice_thetaCoefficient
+Replayed EffectiveBSD.tunnellCoefficient_odd
+Replayed EffectiveBSD.tunnellCoefficient_two_mul
+Replayed EffectiveBSD.not_congruent_zero
+Replayed EffectiveBSD.congruent_mul_sq_iff
+Replayed EffectiveBSD.congruent_iff_squarefreePart
+Replayed EffectiveBSD.decision_iff
+Replayed EffectiveBSD.computable_congruent_of_criterion
+Replayed EffectiveBSD.congruent_of_mod8_of_criterion
+Replayed EffectiveBSD.first_spec
+Replayed EffectiveBSD.computable_of_stages
+Replayed EffectiveBSD.Descent.squeeze
+Replayed EffectiveBSD.Descent.accepts_full
+Replayed EffectiveBSD.Descent.hit_sound
+Replayed EffectiveBSD.Descent.hit_full
+Replayed EffectiveBSD.Descent.Models.sound
+Replayed EffectiveBSD.Descent.Models.eventually
+Replayed EffectiveBSD.Descent.Models.search_eq
+Replayed EffectiveBSD.Descent.primrec_hit
+Replayed EffectiveBSD.Descent.computable_rank
+Kernel replay succeeded. All 9722 types and 43 target proofs matched.

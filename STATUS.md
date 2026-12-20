@@ -1,4 +1,4 @@
-# Status of version 0.1.0
+# Status of version 0.2.0
 
 ## Paper
 
@@ -10,15 +10,19 @@ The upstream release is an announcement with accompanying manuscripts and Lean s
 
 | Component | Evidence and limit |
 | --- | --- |
-| Exact signed representation counts | Executable, checked against independent boxes and a truncated series through 999 |
+| Exact signed representation counts | Executable, checked against independent boxes, a truncated series and a divisor-sum computation through ten million |
 | Rational halves and lower bounds | Executable on rational Weierstrass equations. Small examples and independent group-law tests |
 | Consecutive Selmer orders | Executable comparison and abstract reconstruction with externally supplied exact orders and class counts |
 | Selmer computation for general inputs | A cited effective algorithm. No implementation supplied |
-| Derivative enclosures | Error bounds and a finite quadrature procedure in the paper |
+| Rational rank | Standard Python generating and verifying finite certificates using the announced rank identity and modularity. Six examples of ranks 0 through 5 |
+| Derivative enclosures | Integer dyadic arithmetic, arbitrary order, explicit Fourier and Taylor tails. Checked separately by decimal quadrature |
+| Local data | Tested against 64,687 models, 1,632,716 traces and 971 signed levels |
 | Genus-one decision | Proof and algorithm on paper |
 
 ## Formalization
 
-This release makes **no claim of an end-to-end Lean theorem**. The planned order is to verify the finite counting procedure, the triangle and curve correspondence, the stopping inequality, then the mathematical inputs and effective interfaces. A formal implication with external hypotheses will be reported separately from a theorem that discharges them. The availability of an abstract Selmer group or a classical decision instance cannot establish computability.
+The [standalone Lean proofs](lean/README.md) verify the primitive recursive counts, their equality to the signed integer representations, square reduction, coefficient normalization and the affirmative Boolean test in the three specified residue classes. They verify square scaling of actual rational triangles. Geometric correctness of that Boolean test and actual congruence in the three classes still require the **squarefree criterion** in the checked implications.
 
-The selected dependency pins and the implementation paths are in [the source notes](references/README.md). Comparator challenge declarations are statements with placeholders. They are excluded as proof dependencies. Local checking of derived results will be reported separately from any full upstream replay.
+The descent step is primitive recursive. The proof of uniform rank computability takes the arithmetic cardinal identities, eventual exhaustion and stabilization, and computable data as hypotheses. No end-to-end formal verification of either headline theorem or of the Python implementation is claimed.
+
+The selected dependency pins and the implementation paths are in [the source notes](references/README.md). Comparator challenge declarations are statements with placeholders. They are excluded as proof dependencies. The [43-target checker record](verification/lean/README.md) and [upstream source audit](verification/upstream/README.md) have separate scopes.

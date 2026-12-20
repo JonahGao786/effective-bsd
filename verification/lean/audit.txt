@@ -1,0 +1,83 @@
+def EffectiveBSD.CongruentNumber : ℕ → Prop :=
+fun n => ∃ a b c, 0 < a ∧ 0 < b ∧ 0 < c ∧ a ^ 2 + b ^ 2 = c ^ 2 ∧ a * b = 2 * ↑n
+def EffectiveBSD.SquarefreeCriterion : Prop :=
+∀ (n : ℕ), 0 < n → Squarefree n → (EffectiveBSD.tunnellTest n = true ↔ EffectiveBSD.CongruentNumber n)
+structure EffectiveBSD.Descent.Models (d : EffectiveBSD.Descent.Data) (r : ℕ) : Prop
+number of parameters: 2
+fields:
+  EffectiveBSD.Descent.Models.torsion_pos : 0 < d.torsion
+  EffectiveBSD.Descent.Models.selmer_pos : ∀ (i : ℕ), 0 < d.selmer i
+  EffectiveBSD.Descent.Models.bound : ∀ (i : ℕ), d.classes i ≤ d.torsion * 2 ^ r
+  EffectiveBSD.Descent.Models.growth : ∀ (i : ℕ), ∃ u, r ≤ u ∧ d.selmer (i + 1) = d.selmer i * 2 ^ u
+  EffectiveBSD.Descent.Models.exhaustion : ∃ i, ∀ (j : ℕ), i ≤ j → d.classes j = d.torsion * 2 ^ r
+  EffectiveBSD.Descent.Models.stable : ∃ i, ∀ (j : ℕ), i ≤ j → d.selmer (j + 1) = d.selmer j * 2 ^ r
+constructor:
+  EffectiveBSD.Descent.Models.mk {d : EffectiveBSD.Descent.Data} {r : ℕ} (torsion_pos : 0 < d.torsion)
+    (selmer_pos : ∀ (i : ℕ), 0 < d.selmer i) (bound : ∀ (i : ℕ), d.classes i ≤ d.torsion * 2 ^ r)
+    (growth : ∀ (i : ℕ), ∃ u, r ≤ u ∧ d.selmer (i + 1) = d.selmer i * 2 ^ u)
+    (exhaustion : ∃ i, ∀ (j : ℕ), i ≤ j → d.classes j = d.torsion * 2 ^ r)
+    (stable : ∃ i, ∀ (j : ℕ), i ≤ j → d.selmer (j + 1) = d.selmer j * 2 ^ r) : EffectiveBSD.Descent.Models d r
+EffectiveBSD.tunnellA_eq_ncard (n : ℕ) :
+  EffectiveBSD.tunnellA n = {p | 2 * p.1 ^ 2 + p.2.1 ^ 2 + 32 * p.2.2 ^ 2 = ↑n}.ncard
+EffectiveBSD.tunnellB_eq_ncard (n : ℕ) :
+  EffectiveBSD.tunnellB n = {p | 2 * p.1 ^ 2 + p.2.1 ^ 2 + 8 * p.2.2 ^ 2 = ↑n}.ncard
+EffectiveBSD.tunnellC_eq_ncard (n : ℕ) :
+  EffectiveBSD.tunnellC n = {p | 8 * p.1 ^ 2 + 2 * p.2.1 ^ 2 + 64 * p.2.2 ^ 2 = ↑n}.ncard
+EffectiveBSD.tunnellD_eq_ncard (n : ℕ) :
+  EffectiveBSD.tunnellD n = {p | 8 * p.1 ^ 2 + 2 * p.2.1 ^ 2 + 16 * p.2.2 ^ 2 = ↑n}.ncard
+EffectiveBSD.computable_tunnellDecision : Computable EffectiveBSD.tunnellDecision
+EffectiveBSD.tunnellDecision_eq_true_of_mod8 {n : ℕ} (h : n % 8 = 5 ∨ n % 8 = 6 ∨ n % 8 = 7) :
+  EffectiveBSD.tunnellDecision n = true
+EffectiveBSD.computable_congruent_of_criterion (criterion : EffectiveBSD.SquarefreeCriterion) :
+  ComputablePred EffectiveBSD.CongruentNumber
+EffectiveBSD.Descent.computable_rank {α : Type} [Primcodable α] {D : α → EffectiveBSD.Descent.Data} {r : α → ℕ}
+  (hm : ∀ (x : α), EffectiveBSD.Descent.Models (D x) (r x)) (ht : Computable fun x => (D x).torsion)
+  (hc : Computable₂ fun x i => (D x).classes i) (hs : Computable₂ fun x i => (D x).selmer i) : Computable r
+'EffectiveBSD.squareScale_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.squarefreePart_mul_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.squarefree_squarefreePart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.squarefreePart_mod8_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.primrec_squareScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.primrec_squarefreePart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.ternaryCount_eq_ncard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.tunnellA_eq_ncard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.tunnellB_eq_ncard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.tunnellC_eq_ncard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.tunnellD_eq_ncard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.primrec_ternaryCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.primrec_tunnellDecision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.computable_tunnellDecision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.odd_form_residues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.even_form_residues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.tunnellAB_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.tunnellCD_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.tunnellDecision_eq_true_of_mod8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.signedThetaSum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.twice_tunnellCoefficient_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.twice_tunnellCoefficient_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.tunnellDecision_eq_true_iff_coefficient_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.signedThetaSum_eq_twice_thetaCoefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.tunnellCoefficient_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.tunnellCoefficient_two_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.not_congruent_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.congruent_mul_sq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.congruent_iff_squarefreePart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.decision_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.computable_congruent_of_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.congruent_of_mod8_of_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.first_spec' does not depend on any axioms
+'EffectiveBSD.computable_of_stages' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Descent.squeeze' depends on axioms: [propext, Quot.sound]
+'EffectiveBSD.Descent.accepts_full' depends on axioms: [propext, Quot.sound]
+'EffectiveBSD.Descent.hit_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Descent.hit_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Descent.Models.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Descent.Models.eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Descent.Models.search_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Descent.primrec_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Descent.computable_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+[false, true, true, true, false, true, true, true, true, false]
+(4, 8, 4, 20)
+1
+some 2
+none

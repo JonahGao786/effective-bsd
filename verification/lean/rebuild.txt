@@ -1,0 +1,157 @@
+aesop 355695d523e41d0554926416cba2a2b3544fbbc9
+batteries f2effa3d803fda822b1f97b806c47cf2adfbcbc2
+Cli e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204
+importGraph e928b72544873815af278d38681b31c0293588e3
+LeanSearchClient ddf04cf3949fa556442341e87d47f9f6e6074707
+mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+plausible 118aa17ee84656b8bd727fef7c458ee8c833385c
+proofwidgets 106ff4fafc74ef4ac99d81dbf3ab399118f497a5
+Qq 6a489d9af5d0c47e5b259e2e8bcdfc1811b5a259
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Compiling EffectiveBSD/Stopping.lean source SHA256 10e179b887b933b8916b2f0aeaf7539aa78d9458fb2159d1b652738f49fda0eb
+Compiling EffectiveBSD/Search.lean source SHA256 db7069c76ec4ab0d94da4b57905fbc2ceabde3055613570a0cc98486c02acd7f
+Compiling EffectiveBSD/Squarefree.lean source SHA256 542d6fccb4d0ed7eaa1d790535a3fe5a5e6241d004a0571bf401af26cc85e2cb
+Compiling EffectiveBSD/Counts.lean source SHA256 fb731b78c9a56caeaff67ff693170185c3428b26f3bf620a4300f9245dd14ebf
+Compiling EffectiveBSD/Residues.lean source SHA256 3de5c98cc9d0c30a6ca10e9721d5ac1d384280e5818c60b8011f4d1e5a8fddee
+Compiling EffectiveBSD/Triangles.lean source SHA256 daa7b782881257e9ba749b4af9f57df76025cbe614457bdd1bc8d6c967e5d2e9
+Compiling EffectiveBSD.lean source SHA256 925015f226a3d913db9b799575cf12cd7cb04f238802c947587ff2dbe1098b33
+Compiling Audit.lean source SHA256 3b8a93741ebf54f1504755903507459357e5a6855349a4403702199a28ef4cb9
+def EffectiveBSD.CongruentNumber : ℕ → Prop :=
+fun n => ∃ a b c, 0 < a ∧ 0 < b ∧ 0 < c ∧ a ^ 2 + b ^ 2 = c ^ 2 ∧ a * b = 2 * ↑n
+def EffectiveBSD.SquarefreeCriterion : Prop :=
+∀ (n : ℕ), 0 < n → Squarefree n → (EffectiveBSD.tunnellTest n = true ↔ EffectiveBSD.CongruentNumber n)
+structure EffectiveBSD.Descent.Models (d : EffectiveBSD.Descent.Data) (r : ℕ) : Prop
+number of parameters: 2
+fields:
+  EffectiveBSD.Descent.Models.torsion_pos : 0 < d.torsion
+  EffectiveBSD.Descent.Models.selmer_pos : ∀ (i : ℕ), 0 < d.selmer i
+  EffectiveBSD.Descent.Models.bound : ∀ (i : ℕ), d.classes i ≤ d.torsion * 2 ^ r
+  EffectiveBSD.Descent.Models.growth : ∀ (i : ℕ), ∃ u, r ≤ u ∧ d.selmer (i + 1) = d.selmer i * 2 ^ u
+  EffectiveBSD.Descent.Models.exhaustion : ∃ i, ∀ (j : ℕ), i ≤ j → d.classes j = d.torsion * 2 ^ r
+  EffectiveBSD.Descent.Models.stable : ∃ i, ∀ (j : ℕ), i ≤ j → d.selmer (j + 1) = d.selmer j * 2 ^ r
+constructor:
+  EffectiveBSD.Descent.Models.mk {d : EffectiveBSD.Descent.Data} {r : ℕ} (torsion_pos : 0 < d.torsion)
+    (selmer_pos : ∀ (i : ℕ), 0 < d.selmer i) (bound : ∀ (i : ℕ), d.classes i ≤ d.torsion * 2 ^ r)
+    (growth : ∀ (i : ℕ), ∃ u, r ≤ u ∧ d.selmer (i + 1) = d.selmer i * 2 ^ u)
+    (exhaustion : ∃ i, ∀ (j : ℕ), i ≤ j → d.classes j = d.torsion * 2 ^ r)
+    (stable : ∃ i, ∀ (j : ℕ), i ≤ j → d.selmer (j + 1) = d.selmer j * 2 ^ r) : EffectiveBSD.Descent.Models d r
+EffectiveBSD.tunnellA_eq_ncard (n : ℕ) :
+  EffectiveBSD.tunnellA n = {p | 2 * p.1 ^ 2 + p.2.1 ^ 2 + 32 * p.2.2 ^ 2 = ↑n}.ncard
+EffectiveBSD.tunnellB_eq_ncard (n : ℕ) :
+  EffectiveBSD.tunnellB n = {p | 2 * p.1 ^ 2 + p.2.1 ^ 2 + 8 * p.2.2 ^ 2 = ↑n}.ncard
+EffectiveBSD.tunnellC_eq_ncard (n : ℕ) :
+  EffectiveBSD.tunnellC n = {p | 8 * p.1 ^ 2 + 2 * p.2.1 ^ 2 + 64 * p.2.2 ^ 2 = ↑n}.ncard
+EffectiveBSD.tunnellD_eq_ncard (n : ℕ) :
+  EffectiveBSD.tunnellD n = {p | 8 * p.1 ^ 2 + 2 * p.2.1 ^ 2 + 16 * p.2.2 ^ 2 = ↑n}.ncard
+EffectiveBSD.computable_tunnellDecision : Computable EffectiveBSD.tunnellDecision
+EffectiveBSD.tunnellDecision_eq_true_of_mod8 {n : ℕ} (h : n % 8 = 5 ∨ n % 8 = 6 ∨ n % 8 = 7) :
+  EffectiveBSD.tunnellDecision n = true
+EffectiveBSD.computable_congruent_of_criterion (criterion : EffectiveBSD.SquarefreeCriterion) :
+  ComputablePred EffectiveBSD.CongruentNumber
+EffectiveBSD.Descent.computable_rank {α : Type} [Primcodable α] {D : α → EffectiveBSD.Descent.Data} {r : α → ℕ}
+  (hm : ∀ (x : α), EffectiveBSD.Descent.Models (D x) (r x)) (ht : Computable fun x => (D x).torsion)
+  (hc : Computable₂ fun x i => (D x).classes i) (hs : Computable₂ fun x i => (D x).selmer i) : Computable r
+'EffectiveBSD.squareScale_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.squarefreePart_mul_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.squarefree_squarefreePart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.squarefreePart_mod8_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.primrec_squareScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.primrec_squarefreePart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.ternaryCount_eq_ncard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.tunnellA_eq_ncard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.tunnellB_eq_ncard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.tunnellC_eq_ncard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.tunnellD_eq_ncard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.primrec_ternaryCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.primrec_tunnellDecision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.computable_tunnellDecision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.odd_form_residues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.even_form_residues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.tunnellAB_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.tunnellCD_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.tunnellDecision_eq_true_of_mod8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.signedThetaSum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.twice_tunnellCoefficient_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.twice_tunnellCoefficient_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.tunnellDecision_eq_true_iff_coefficient_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.signedThetaSum_eq_twice_thetaCoefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.tunnellCoefficient_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.tunnellCoefficient_two_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.not_congruent_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.congruent_mul_sq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.congruent_iff_squarefreePart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.decision_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.computable_congruent_of_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.congruent_of_mod8_of_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.first_spec' does not depend on any axioms
+'EffectiveBSD.computable_of_stages' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Descent.squeeze' depends on axioms: [propext, Quot.sound]
+'EffectiveBSD.Descent.accepts_full' depends on axioms: [propext, Quot.sound]
+'EffectiveBSD.Descent.hit_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Descent.hit_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Descent.Models.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Descent.Models.eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Descent.Models.search_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Descent.primrec_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EffectiveBSD.Descent.computable_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+[false, true, true, true, false, true, true, true, true, false]
+(4, 8, 4, 20)
+1
+some 2
+none
+Verified axiom responses for 43 targets.
+Reading types and proof bodies from EffectiveBSD.
+Proof closure: 9722 declarations, 5848 theorems, 43 targets.
+Reachable axioms: [Quot.sound, propext, Classical.choice]
+All declarations in the closure passed the axiom, safety and totality checks.
+Export complete, with no imports.
+Proof SHA256 7d63bc3cf1f2ef7b23d2426a982da0fbfac654ec9d20f4bf639c406b665871c3
+Proof closure: 9722 declarations, 5848 theorems, 43 targets.
+Reachable axioms: [Quot.sound, propext, Classical.choice]
+All declarations in the closure passed the axiom, safety and totality checks.
+Starting Lean.Kernel.Environment.replay in a fresh, empty kernel environment.
+Replayed EffectiveBSD.squareScale_pos
+Replayed EffectiveBSD.squarefreePart_mul_sq
+Replayed EffectiveBSD.squarefree_squarefreePart
+Replayed EffectiveBSD.squarefreePart_mod8_eq
+Replayed EffectiveBSD.primrec_squareScale
+Replayed EffectiveBSD.primrec_squarefreePart
+Replayed EffectiveBSD.ternaryCount_eq_ncard
+Replayed EffectiveBSD.tunnellA_eq_ncard
+Replayed EffectiveBSD.tunnellB_eq_ncard
+Replayed EffectiveBSD.tunnellC_eq_ncard
+Replayed EffectiveBSD.tunnellD_eq_ncard
+Replayed EffectiveBSD.primrec_ternaryCount
+Replayed EffectiveBSD.primrec_tunnellDecision
+Replayed EffectiveBSD.computable_tunnellDecision
+Replayed EffectiveBSD.odd_form_residues
+Replayed EffectiveBSD.even_form_residues
+Replayed EffectiveBSD.tunnellAB_zero
+Replayed EffectiveBSD.tunnellCD_zero
+Replayed EffectiveBSD.tunnellDecision_eq_true_of_mod8
+Replayed EffectiveBSD.signedThetaSum_eq
+Replayed EffectiveBSD.twice_tunnellCoefficient_odd
+Replayed EffectiveBSD.twice_tunnellCoefficient_even
+Replayed EffectiveBSD.tunnellDecision_eq_true_iff_coefficient_zero
+Replayed EffectiveBSD.signedThetaSum_eq_twice_thetaCoefficient
+Replayed EffectiveBSD.tunnellCoefficient_odd
+Replayed EffectiveBSD.tunnellCoefficient_two_mul
+Replayed EffectiveBSD.not_congruent_zero
+Replayed EffectiveBSD.congruent_mul_sq_iff
+Replayed EffectiveBSD.congruent_iff_squarefreePart
+Replayed EffectiveBSD.decision_iff
+Replayed EffectiveBSD.computable_congruent_of_criterion
+Replayed EffectiveBSD.congruent_of_mod8_of_criterion
+Replayed EffectiveBSD.first_spec
+Replayed EffectiveBSD.computable_of_stages
+Replayed EffectiveBSD.Descent.squeeze
+Replayed EffectiveBSD.Descent.accepts_full
+Replayed EffectiveBSD.Descent.hit_sound
+Replayed EffectiveBSD.Descent.hit_full
+Replayed EffectiveBSD.Descent.Models.sound
+Replayed EffectiveBSD.Descent.Models.eventually
+Replayed EffectiveBSD.Descent.Models.search_eq
+Replayed EffectiveBSD.Descent.primrec_hit
+Replayed EffectiveBSD.Descent.computable_rank
+Kernel replay succeeded. All 9722 types and 43 target proofs matched.
+Rebuilt 8 modules in an empty project directory and replayed all selected proofs.

@@ -1,0 +1,127 @@
+{
+  "closures": {
+    "OAI.NumberTheory.BSD.C16.EPS": {
+      "direct_external_module_names": 7,
+      "git_blob": "0b9cb763a94d77b0fd5bd9df37e7fc0c935f3325",
+      "oai_modules_including_root": 4
+    },
+    "OAI.NumberTheory.BSD.Statement": {
+      "direct_external_module_names": 5,
+      "git_blob": "65f1e89407d3d3c9dd3264d5abd02aafbad492ca",
+      "oai_modules_including_root": 2
+    },
+    "OAI.NumberTheory.EllipticRank.Statement": {
+      "direct_external_module_names": 5,
+      "git_blob": "7b904a5149a56ca3db1f3e84f9241452acd09f68",
+      "oai_modules_including_root": 1
+    },
+    "OAI.NumberTheory.RankCircuits.Arithmetic": {
+      "direct_external_module_names": 5,
+      "git_blob": "417bbe23818831ad9e52094b6589a9ac953ddcf4",
+      "oai_modules_including_root": 1
+    },
+    "OAI.NumberTheory.ShaAV.Descent.Interfaces": {
+      "direct_external_module_names": 8,
+      "git_blob": "852fe5b033839772326445a15b4dfed3a92b1e9d",
+      "oai_modules_including_root": 7
+    },
+    "OAI.NumberTheory.ShaAV.Pow.Points": {
+      "direct_external_module_names": 6,
+      "git_blob": "77a3ccf62e2076327b55cd485656f7459c68e183",
+      "oai_modules_including_root": 6
+    },
+    "OAI.NumberTheory.ShaAV.Selmer.Finite": {
+      "direct_external_module_names": 14,
+      "git_blob": "7673b9af736b095da4d176cbe90b0a1bb93532d5",
+      "oai_modules_including_root": 12
+    },
+    "OAI.NumberTheory.ShaFiniteness.Statement": {
+      "direct_external_module_names": 5,
+      "git_blob": "4b67c99b8fe1ef30ddbb2df58687c271ae8e30cd",
+      "oai_modules_including_root": 1
+    }
+  },
+  "commit": "25d68c071b4859f800ddbe07a3d51f37830104d2",
+  "external_names_by_root": {
+    "Init": 1,
+    "Mathlib": 22
+  },
+  "header_json_sha256": "3d992ddd47606d25c4be67e2156024c6bb1a4d64c2c248d868b9a1b91f14a768",
+  "lean_commit": "5045d0056413266e57c625dcd7c365b10e377c52",
+  "mathlib_commit": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "metadata_git_blobs": {
+    "history.md": "623e1a932705c7ff36aea3494a0bfc84e747652c",
+    "lean/ComparatorChallenges/BSD.json": "4cd80d86e09143bf9c226a3ecd0c3e698abeb920",
+    "lean/ComparatorChallenges/BSD.lean": "c3ea383b41d990a4c104ffecf493d81a6cd90494",
+    "lean/ComparatorChallenges/README.md": "c1ac131559880e759c28caf79905ba4fe6194eb7",
+    "lean/ComparatorChallenges/ShaAV.json": "932fb09780ca65294c05bb4940b570b427092557",
+    "lean/ComparatorChallenges/ShaAV.lean": "9369aab5b5bbc0374426fed8aff1fe38d0282397",
+    "lean/ComparatorChallenges/ShaFiniteness.json": "37b9f88fdfe9a33083eefe9a97c01eab90464c4e",
+    "lean/ComparatorChallenges/ShaFiniteness.lean": "12361027ec693664001a893b952fc208df2d2119",
+    "lean/LICENSE": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+    "lean/README.md": "f1ab618366051a4b3683b14ed2a0ac4bb7c620fb",
+    "lean/docs/386.md": "413018b513cba89e2d555365ed70c4092174e718",
+    "lean/formalization.yaml": "8281a3f28c6b11b1ca7f88e382497cbc10093c7a",
+    "lean/lake-manifest.json": "96a8aea368379c8c445bd622c6b98fde7659f45e",
+    "lean/lakefile.lean": "11e6a3677278a61cdf5b81552e26c24d8ea110f8",
+    "lean/lean-toolchain": "ba8ebf2dbaf6a668cd2a0e086186d6d569b69ff5"
+  },
+  "oai_content_digest_sha256": "b2c4bd773e4f181d419072c27ec7d2eec40cb5b2239f965094308433faf7f214",
+  "oai_modules": 23,
+  "oai_source_bytes": 97929,
+  "raw_word_counts_including_comments": {
+    "admit": 0,
+    "axiom": 0,
+    "axioms": 0,
+    "implemented_by": 0,
+    "mkSorry": 0,
+    "native_decide": 0,
+    "sorry": 0,
+    "sorryAx": 0,
+    "unsafe": 0,
+    "unsafeCast": 0
+  },
+  "root_tree": "13ae10ea3f57f27ad97d081884434f99fdc44983",
+  "scope": "Source hashes and Lean import headers only. No elaboration or kernel replay.",
+  "targets": {
+    "BSD": {
+      "configured_axiom_allowlist": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "enable_nanoda": false,
+      "solution_module": "OAI.NumberTheory.BSD.WeakBSD",
+      "target_contains_sorry": true,
+      "theorem_names": [
+        "WeierstrassCurve.Affine.Rat.weakBSD"
+      ]
+    },
+    "ShaAV": {
+      "configured_axiom_allowlist": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "enable_nanoda": false,
+      "solution_module": "OAI.NumberTheory.ShaAV.Comparator",
+      "target_contains_sorry": true,
+      "theorem_names": [
+        "SAV.AbVar.finite_tateShafarevich"
+      ]
+    },
+    "ShaFiniteness": {
+      "configured_axiom_allowlist": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "enable_nanoda": false,
+      "solution_module": "OAI.NumberTheory.ShaFiniteness.Comparator",
+      "target_contains_sorry": true,
+      "theorem_names": [
+        "WeierstrassCurve.Affine.Rat.finite_tateShafarevich"
+      ]
+    }
+  }
+}

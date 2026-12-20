@@ -1,0 +1,27 @@
+N=11 w=1 rank=0 k=0 completed=0.133992261470093890798414 discrepancy=8.78e-59
+N=11 w=1 rank=0 k=2 completed=0.0341918800653373052548508 discrepancy=2.94e-58
+N=11 w=1 rank=0 k=4 completed=0.0244728986588051607331846 discrepancy=1.80e-57
+N=11 w=1 rank=0 k=8 completed=0.0410077598185774104446622 discrepancy=4.66e-57
+N=11 w=1 rank=0 k=16 completed=1.03855639873535596497251 discrepancy=1.13e-52
+N=11 w=1 rank=0 k=32 completed=33647.4555950786065756165 discrepancy=1.74e-45
+N=37 w=-1 rank=1 k=1 completed=0.296238908699800732300615 discrepancy=4.94e-58
+N=37 w=-1 rank=1 k=3 completed=0.337017571513835959860589 discrepancy=4.26e-57
+N=37 w=-1 rank=1 k=5 completed=0.591774246761013722009571 discrepancy=9.15e-57
+N=37 w=-1 rank=1 k=9 completed=3.78104934329300917691663 discrepancy=3.92e-55
+N=37 w=-1 rank=1 k=17 completed=759.253611990750503807177 discrepancy=7.36e-51
+N=37 w=-1 rank=1 k=33 completed=702935021.608337403595585 discrepancy=1.05e-42
+N=389 w=1 rank=2 k=0 completed=5.32809813812432962845662e-71 discrepancy=1.44e-58
+N=389 w=1 rank=2 k=2 completed=4.76702868626780955739540 discrepancy=5.12e-57
+N=389 w=1 rank=2 k=4 completed=23.2848915888018506351881 discrepancy=3.07e-56
+N=389 w=1 rank=2 k=8 completed=759.667831493336007743673 discrepancy=1.10e-53
+N=389 w=1 rank=2 k=16 completed=2478332.64588049713378133 discrepancy=3.47e-49
+N=389 w=1 rank=2 k=32 completed=312868745187264.122745883 discrepancy=1.04e-39
+N=5077 w=-1 rank=3 k=1 completed=-3.09584120376936170708738e-70 discrepancy=1.94e-58
+N=5077 w=-1 rank=3 k=3 completed=117.837959237939507409433 discrepancy=1.80e-55
+N=5077 w=-1 rank=3 k=5 completed=1710.81727911606165431397 discrepancy=4.75e-54
+N=5077 w=-1 rank=3 k=9 completed=301256.760284647872351077 discrepancy=2.38e-52
+N=5077 w=-1 rank=3 k=17 completed=14860264064.5765012648607 discrepancy=4.62e-46
+N=5077 w=-1 rank=3 k=33 completed=185352587727761164936.261 discrepancy=1.08e-33
+N=234446 w=1 rank=4 k=4 completed=16541.5867754280829421994 discrepancy=1.82e-38
+N=19047851 w=-1 rank=5 k=5 completed=2524421.13696217992847662 discrepancy=1.01e-35
+All requested checks passed.

@@ -1,0 +1,2 @@
+Checks passed {'signed_levels': 971, 'trials': 1012, 'curves': 64687, 'traces': 1632716, 'torsion_generators': 41165, 'doubles': 77815, 'free_generators': 36650}
+Curves by number of candidate conductors {1: 28752, 2: 1534, 3: 3133, 4: 9498, 5: 920, 6: 362, 7: 14416, 9: 19, 10: 35, 12: 969, 14: 673, 15: 2, 20: 218, 21: 67, 24: 48, 28: 4041}

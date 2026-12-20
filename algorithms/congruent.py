@@ -9,6 +9,8 @@ import argparse
 from dataclasses import dataclass
 from math import isqrt
 
+from .numerals import decimal, integer
+
 
 def _positive(n: int) -> None:
     if type(n) is not int:
@@ -89,7 +91,7 @@ def is_congruent(n: int) -> bool:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("n", nargs="+", type=int, help="positive integer")
+    parser.add_argument("n", nargs="+", type=integer, help="positive integer")
     args = parser.parse_args()
     if any(n <= 0 for n in args.n):
         parser.error("inputs must be positive integers")
@@ -98,9 +100,9 @@ def main() -> None:
         small, total = ("A", "B") if result.squarefree % 2 else ("C", "D")
         verdict = "yes" if result.congruent else "no"
         print(
-            f"n={n}  r={result.squarefree}  s={result.scale}  "
-            f"{small}={result.small_count}  {total}={result.total_count}  "
-            f"coefficient={result.coefficient}  congruent={verdict}"
+            f"n={decimal(n)}  r={decimal(result.squarefree)}  s={decimal(result.scale)}  "
+            f"{small}={decimal(result.small_count)}  {total}={decimal(result.total_count)}  "
+            f"coefficient={decimal(result.coefficient)}  congruent={verdict}"
         )
 
 

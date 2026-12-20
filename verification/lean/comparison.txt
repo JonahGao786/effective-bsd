@@ -1,0 +1,4 @@
+exact_signed_counts_matched 4000
+square_reduced_answers_matched 999
+zero_convention_checked True
+lf_rows_sha256 dfc7268e03dbbb9f5b0c399971a59ae52a728cd4ece680ce2f9aa40bf6b3a714

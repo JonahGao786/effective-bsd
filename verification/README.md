@@ -1,4 +1,4 @@
-# Reproducing the first release
+# Reproducing the calculations
 
 Use Python 3.10 or later. No package installation is needed for the algorithms or tests.
 
@@ -9,7 +9,30 @@ python -B -m algorithms.fibers 0 0 0 -36 0 --height 20
 python -B -m algorithms.fibers 0 1 1 -2 0 --height 25
 ```
 
-There are 21 tests. The signed-box histograms count ordered triples in the original four forms. The series check multiplies a truncated product and a theta series using integers. The elliptic tests use independent point enumeration, a long-model tangent formula, models with rational 4-torsion and large coordinate changes. The descent tests generate finite group models with known ranks and prescribed primary factors. These tests exercise the stopping rule without making claims about Selmer orders of arithmetic examples.
+There are 40 tests. The signed-box histograms count ordered triples in the original four forms. The series check multiplies a truncated product and a theta series using integers. The elliptic tests use independent point enumeration, a long-model tangent formula, models with rational 4-torsion and large coordinate changes. The descent tests generate finite group models with known ranks and prescribed primary factors. These tests exercise the stopping rule without making claims about Selmer orders of arithmetic examples.
+
+## Analytic rank
+
+The [certificate guide](../references/analytic.md) specifies the numerical conventions and trust boundary. At the project root run
+
+```sh
+python -B -m algorithms.rank 0 1 1 -2 0
+python -B -m algorithms.rank --verify verification/examples/rank2.json 0 1 1 -2 0
+python -B -m scripts.check_ranks
+python -B -m scripts.check_ranks --all --orders --regenerate
+```
+
+The short run checks ranks 0 through 3. The last command repeats the generator and verifier for ranks 0 through 5 and performs a second integration at two quadrature orders. The [recorded results](ranks.txt) include the highest derivatives tested. The largest conductor requires substantially more time. The two quadrature rules agreeing gives an independent numerical comparison for the integration. Their shared Fourier coefficients are checked separately on smaller conductors.
+
+For the [local data comparison](../references/local.md), download Cremona's tables as described there and run `python -B -m scripts.check_cremona path/to/tables`. The script checks both SHA-256 digests and requires assertions enabled. See [the results](cremona.txt). These files are optional external references. None of the algorithms reads a database.
+
+## Congruent numbers in batches
+
+Run `python -B -m scripts.check_batch 10000000` to compare two complete arrays of signed coefficients. The [ten-million result](batch-10m.txt) includes the digest of the Boolean decisions. The [one-million comparison](batch-1m.txt) also checks a local copy of CN.rank. See [the implementation and data references](../references/batch.md).
+
+## Lean and paper
+
+The [Lean package](../lean/README.md) explains the effective theorems and remaining hypotheses. The [local proof checks](lean/README.md) and [Family 386 source audit](upstream/README.md) have separate reproduction instructions.
 
 Rebuild the manuscript from its single source with TeX Live and pdfLaTeX. The script uses three passes without shell escape, a clean temporary directory and a fixed build timestamp. The compiler, font and package versions may affect binary output. The supplied PDF was built with TeX Live 2025.
 
@@ -39,7 +62,7 @@ for j = 1, 2, ...:
         return r and e[i]-e[i+1] copies of Z/(p^i) for i = 1, ..., j-1
 ```
 
-No leading coefficient, exceptional-prime bound or effective bound on the height of a generating set is used. For the analytic alternative the schedule is Theorem 3.2. For a direct decision without Tunnell, run the two finite tests immediately after Lemma 4.1.
+No leading coefficient, exceptional-prime bound or effective bound on the height of a generating set is used. For the analytic alternative the schedule is Theorem 3.3. For a direct decision without Tunnell, run the two finite tests immediately after Lemma 4.1.
 
 ## Evidence limits
 

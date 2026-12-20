@@ -13,13 +13,9 @@ from functools import lru_cache
 from math import gcd, isqrt, lcm
 from typing import Iterator, Optional, Tuple
 
+from .numerals import decimal, integer, ratio, rational as _rat
+
 Point = Optional[Tuple[F, F]]
-
-
-def _rat(x) -> F:
-    if isinstance(x, bool) or not isinstance(x, (int, F, str)):
-        raise TypeError("use an exact rational number or string")
-    return F(x)
 
 
 def _sqrt(x: F) -> Optional[F]:
@@ -238,7 +234,7 @@ def main() -> None:
         epilog="For negative fractions, use -- before the five coefficients.",
     )
     parser.add_argument("coefficients", nargs=5, metavar="a", help="a1 a2 a3 a4 a6")
-    parser.add_argument("--height", type=int, default=20,
+    parser.add_argument("--height", type=integer, default=20,
                         help="bound on the numerator and denominator of X in lowest terms")
     args = parser.parse_args()
     try:
@@ -247,11 +243,11 @@ def main() -> None:
         t = len(curve.two_torsion())
     except (ValueError, ZeroDivisionError) as exc:
         parser.error(str(exc))
-    print(f"Integral short model: A = {curve.a}, B = {curve.b}")
+    print(f"Integral short model: A = {decimal(curve.a)}, B = {decimal(curve.b)}")
     print(f"Rational 2-torsion size: {t}")
     print(f"Distinct classes modulo 2 seen: {len(reps)}")
     for P in reps:
-        print("O" if P is None else f"({P[0]}, {P[1]})")
+        print("O" if P is None else f"({ratio(P[0])}, {ratio(P[1])})")
     print(f"Rank lower bound: {lower_bound(len(reps), t)}")
 
 

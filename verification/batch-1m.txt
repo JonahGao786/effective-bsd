@@ -1,0 +1,6 @@
+coefficients_matched=1000000
+congruent=553177
+noncongruent=446823
+mask_sha256=9ce6a257f860a04c33ff343ebf99b57ed6f7b206cf4ebd50d61a4cf93af92bc6
+lmfdb_matched=1000000
+rank_histogram={0: 446823, 1: 497599, 2: 53153, 3: 2394, 4: 31}
