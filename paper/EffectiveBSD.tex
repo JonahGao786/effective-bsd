@@ -29,33 +29,34 @@
 and the congruent number problem}
 \author{MINGZE GAO}
 \dedicatory{Mathematical proof and Lean formalization by GPT-6.3 Astra in Codex}
-\date{20 December 2026. Version 0.4.0}
+\date{20 December 2026. Version 0.5.0}
 \subjclass[2020]{Primary 11G05, 11G10. Secondary 11D25, 11Y16, 14G05}
 \keywords{Mordell--Weil rank, Selmer group, congruent number, genus one}
-\thanks{The Lean formalization is partial. The verification scope is specified in Section~7.
+\thanks{The Lean formalization is partial. The verification scope is specified in Section~\ref{experiments}.
 This preprint has not been peer reviewed.}
 \begin{abstract}
-For an abelian variety over a number field, count points distinct modulo
-doubling and compare this count with the ratio of two successive
-$2$-power Selmer orders. More than half the predicted number of classes
-certifies the rank and the order of the entire $2$-primary
-Tate--Shafarevich group. Finiteness of this primary group guarantees
-termination. Over the rationals we implement an independent rank
-algorithm. One evaluation point separates all candidate conductors and
-signs. A second implementation uses only traces at good primes and
-a logarithmic trapezoidal rule. In both versions one derivative per
-stage suffices. We also give
-a finite-fiber decision procedure for torsors, a basis algorithm and
-a uniform test for triangles with prescribed rational cosine.
-For congruent numbers we spell out the signed counts in Tunnell's theorem
-and implement the test with integer arithmetic. An independent Lean proof
-derives Turing decidability from the rank identity by uniformly
-approximating a Gaussian lattice sum. We verify an executable search
-by the same method. For $5,6,7$ modulo $8$, the lower
-rank inequality suffices. The rank and finiteness inputs are the announced
-results of OpenAI, Family~386, whose rank paper already states the
-congruent number criterion and rank computability over the rationals.
+For an abelian variety over a number field, compare the number of
+exhibited point classes modulo doubling with the ratio of two
+successive $2$-power Selmer orders. More than half the predicted
+number certifies both the rank and the order of the full $2$-primary
+Tate--Shafarevich group. Finiteness of that group guarantees
+termination. We use the rank to find generators and to decide point
+existence on torsors. Over $\Q$ we give a second rank algorithm
+using one incomplete Mellin moment per stage and no bad Euler factors.
+We also show how to recover all omitted factors, the conductor and
+the sign from one finite-precision evaluation. A finite table of good
+traces suffices for computing ranks over every finite extension.
+
+Our Lean proofs derive Turing computability of rational elliptic curve
+rank from the rank identity and modularity, and congruent-number
+decidability from the rank identity alone. The latter proof verifies
+an executable search using Gaussian lattice sums. We also implement
+Tunnell's integer test and give a uniform algorithm for prescribed
+rational cosines. The rank and finiteness inputs are the announced
+results of OpenAI, Family~386, whose rank paper already states rank
+computability over $\Q$ and the congruent number criterion.
 \end{abstract}
+
 \maketitle
 
 \section{Inputs and results}
@@ -672,6 +673,243 @@ working precision eventually gives the desired width, since all
 denominators are nonzero and the widening and final rounding add
 at most $10\epsilon$ in total.
 
+\subsection{Recovering the omitted factors}\label{recovery}
+One can reverse the omission in Proposition~\ref{moment} without a
+model. Let $S$ be any finite set of primes containing the bad ones.
+Set
+\[
+ R=\prod_{p\in S}p,\quad P=\max(S\cup\{1\}),\quad
+ W=2^{6[2\in S]}3^{3[3\in S]},\quad Q=R^2W.
+\]
+Here $[\,\cdot\,]$ denotes an indicator. Our input consists of $S$ and
+the traces $a_p$ for $p\notin S$, promised to arise from a single
+elliptic curve over $\Q$ with good reduction outside $S$.
+We write $w$ for the sign in the completed functional equation.
+
+\begin{theorem}\label{restore}
+A single evaluation of an explicitly truncated exponential sum, to
+finite precision, suffices to recover the conductor $N$, the sign $w$
+and all omitted Euler polynomials $P_p$. The largest trace index
+requested is $O(R^2P\log^2(2R))$. This assertion uses modularity alone
+among the analytic inputs.
+\end{theorem}
+\begin{proof}
+For the moment keep the omitted data as unknowns. Put
+\[
+ M=\prod_{p\in S}p^{\deg P_p},\quad U=\operatorname{rad} M,\qquad
+ \prod_{p\in S}P_p(p^{-s})=\sum_{d\mid M}c_dd^{-s}.
+\]
+Then $|c_M|=M/U$ and $R^2\mid NM\mid Q$. Indeed, $v_p(N)+\deg P_p$
+equals two at good and multiplicative primes. At additive primes
+$\deg P_p=0$ and $2\le v_p(N)\le2+6v_p(2)+3v_p(3)$
+\cite[slide 18]{sutherland}. Set $\delta=w\,\operatorname{sgn}c_M$.
+
+Let $b_n=a_n$ for $(n,R)=1$ and zero otherwise. Write
+\[
+ G(t)=t\sum_{n\ge1}a_ne^{-2\pi nt},\qquad
+ F(t)=t\sum_{n\ge1}b_ne^{-2\pi nt}.
+\]
+Thus $F$ is computable from the input. By finite convolution
+$F(t)=\sum_{d\mid M}(c_d/d)G(dt)$. Since $G(1/(Nt))=wG(t)$, putting
+$k=M/d$ gives
+\begin{align*}
+ F(1/(NMy))
+ &=\frac{wy}{M}\sum_{k\mid M} k^2c_{M/k}
+               \sum_{j\ge1}a_j e^{-2\pi kjy}
+   =\frac{\delta y}{U}\sum_{n\ge1}B_n e^{-2\pi ny},\\
+ B_n&=\sum_{k\mid(n,M)}\frac{k^2c_{M/k}}{c_M}a_{n/k}.
+\end{align*}
+This is the divisor reversal for the Fricke operator
+\cite[Lemma 4.5]{zywina}. The multiplier of $a_{n/k}$ is
+multiplicative in $k$ when extended by zero off the divisors of $M$.
+At each omitted prime the positive-degree coefficients of this
+multiplier and the first two coefficients of $B$ are as follows.
+\[
+\begin{array}{lccc}
+\toprule
+ &\text{multiplier at }p,p^2 & B_p & B_{p^2}\\
+\midrule
+ \text{good} & -p a_p,\ p^3 &(1-p)a_p &(p-1)(p(p+1)-a_p^2)\\
+ \text{multiplicative} &-p^2 a_p,\ 0 &(1-p^2)a_p &1-p^2\\
+ \text{additive}&0,\ 0&0&0\\
+\bottomrule
+\end{array}
+\]
+Thus $B$ is integral and multiplicative, $B_1=1$ and
+$|B_n|\le n^2$. For the bound, use $|a_p|\le p$ and check the first
+two powers in the table. From the third power on, the good recurrence
+bounds the absolute value by $p^{2j-1}+p^{2j-3}\le p^{2j}$ at $p^j$.
+The other recurrences give the bound immediately. At primes outside
+$S$ use the original coefficients. These estimates also justify the
+series operations.
+
+Write $r=Q/(NM)$, a divisor of $W$. Substitution of $y=rt$ gives
+\[
+ H(t)=\frac R t F(1/(Qt))=\sum_{j\ge1} C_j e^{-2\pi jt},
+ \quad C_{rn}=\delta\frac{rR}{U} B_n,\qquad C_j=0\quad(r\nmid j).
+\]
+These integers satisfy $|C_j|\le Rj^2$. The first nonzero term has
+index $r$, so its coefficient gives $U=rR/|C_r|$ and
+$\delta=\operatorname{sgn} C_r$. For $p\in S$ the test $p\nmid U$
+detects additive reduction, even in the presence of omitted good
+primes of trace zero. For $p\mid U$ read $B_p=C_{rp}/C_r$.
+Multiplicative reduction gives $|B_p|=p^2-1$, larger than the good
+bound $p(p-1)$. The table now gives each polynomial, hence $M$,
+$N=Q/(rM)$ and $w=\delta\,\operatorname{sgn}c_M$.
+
+It remains to determine $C_1,\ldots,C_L$ for $L=WP$. Take the least
+$b\ge1$ with $T=2^b>64R(L+1)^2$ and $t=(\log T)/(2\pi)$. Then
+\[
+ \left|T^L H(t)-\sum_{j=1}^L C_jT^{L-j}\right|
+ \le R(L+1)^2\sum_{i\ge1}i^2T^{-i}<1/16.
+\]
+Indeed $L+i\le (L+1)i$ and the sum is less than $4/T$.
+The nearest integer determines all the digits by successive centered
+remainders since $|C_j|<T/2$.
+
+To compute it, use
+\[
+ H(t)=\frac{R}{Qt^2}\sum_{n\ge1} b_n e^{-2\pi n/(Qt)}.
+\]
+As $b/16<t<b/8$, set $A=256R/(Qb^2)$, $x=48/(Qb)$ and
+$q=(1+x)^{-1}$. For the first omitted index $m$ the absolute tail is
+at most
+\begin{equation}\label{packbound}
+ A m^2\frac{1+q}{(1-q)^3}\,2^{-\lfloor xm\rfloor}.
+\end{equation}
+Use $m+j\le m(1+j)$, $e^{-x}\le q$ and $e^{-xm}\le2^{-xm}$.
+For example, take $m=QbV$ with
+\[
+ V=bL+\lceil\log_2(64R)\rceil+
+          5\lceil\log_2(1+Qb)\rceil+1 .
+\]
+Then $xm=48V$, $(1+q)/(1-q)^3\le2(1+Qb)^3$ and $V^2\le2^{2V}$.
+Substituting shows that \eqref{packbound} is at most $2^{-bL-4}$.
+Enclose the scaled finite sum to width less than $1/4$ by the
+rational interval operations above. Widen the interval by $1/8$ on
+each side for the two tails. It contains exactly one integer.
+Only primes below $m$ were used, and $W\le1728$ gives the stated
+index bound.
+\end{proof}
+
+Two evaluations can reduce the length of the expansion. First take
+$L=W$ to recover $r$. Repeat at $Q/r$ with $L=P$, since the new
+first index is one. The associated software also implements an
+adaptive procedure that restores one factor at a time. For example
+for $S=\{11\}$ and the traces of $y^2+y=x^3-x^2$ it recovers
+$(N,w,P_{11})=(11,+1,1-X)$ using primes below 300. For
+$y^2+y=x^3-7$ and $S=\{2,3\}$ it finds $(27,+1,1+2X^2,1)$,
+distinguishing two missing traces of zero.
+
+Functional equations have long been used to identify missing
+invariants. See \cite[\S7]{dok}, \cite[\S5]{booker},
+\cite[\S6.2]{bradshaw} and \cite[\S5.2]{genustwo}.
+The point here is the explicit integer recovery from the leading
+coefficient and its prime multiples. The trace bound controls this
+particular evaluation. A smaller classical bound suffices for
+determination, as follows.
+
+\subsection{Finite trace certificates for rank}\label{trace}
+The input in Theorem~\ref{restore} need only specify the primes
+outside $S$ up to
+\[
+ B=\left\lfloor\frac{Q}{6}\prod_{p\in S}(1+1/p)\right\rfloor
+\]
+if we are willing to search for an equation.
+
+\begin{proposition}\label{sturm}
+Such a table determines the rational isogeny class. Its rank over
+$\Q$ is computable under \textup{(R)}. Under \textup{(F)} the same
+table works for the rank over any specified number field.
+\end{proposition}
+\begin{proof}
+Let $f$ denote the newform of a realization. The form with coefficients
+$b_n$ is $\sum_{d\mid M}c_df(dz)$. Since $Nd\mid Q$ it belongs to
+$S_2(\Gamma_0(Q))$. The input determines its coefficients through
+$B$ by multiplicativity, the good recurrence and the prescribed zeros.
+The Sturm bound \cite{agashe} gives equality of the incomplete forms
+of any two realizations. Thus the traces agree outside $S$.
+Faltings' isogeny theorem gives a rational isogeny. It persists over
+every extension and induces an isomorphism upon tensoring point
+groups with $\Q$.
+
+Enumerate integral equations with nonzero discriminant supported on
+$S$, testing the listed traces by counting points. One can restrict
+to $a_1,a_3\in\{0,1\}$ and $a_2\in\{-1,0,1\}$. Indeed a global
+minimal equation exists over $\Q$, and the substitutions
+$x=x'+r$, $y=y'+sx'+t$ replace the first three coefficients by
+$a_1+2s$, $a_2-sa_1+3r-s^2$, $a_3+ra_1+2t$. Choose $s,r,t$ in that
+order. The promise guarantees a hit. Now use Proposition~\ref{moment}
+and the search of Theorem~\ref{analyticrank}, or Theorem~\ref{main}
+over the extension.
+\end{proof}
+
+A certificate over $\Q$ consists of the matching integral model,
+the point classes and one nonzero moment. For $S=\{11\}$ the bound
+is 22. In increasing prime order the traces
+$-2,-1,1,-2,4,-2,0$ give $y^2+y=x^3-x^2$ and
+$597\le 16384 J_0\le606$, certifying rank zero.
+For $S=\{37\}$ the bound is 234. The 50 traces of $y^2+y=x^3-x$
+give the lower witness $(0,0)$ and
+$815\le16384J_1\le824$, certifying rank one.
+
+\begin{theorem}\label{extension}
+Given a number field $K$, a dimension $g>0$ and a finite set $S$ of
+finite places, one can compute a finite set $T$ disjoint from $S$
+with the following property. The Frobenius traces at $T$ of a promised
+$g$-dimensional abelian variety $A/K$ with good reduction outside $S$
+suffice, under \textup{(F)}, to compute $\rk A(L)$ for every specified
+finite extension $L/K$. For Galois $L/K$ they suffice to compute the
+character of $A(L)\otimes\Q$.
+\end{theorem}
+\begin{proof}
+We recall the effective Faltings argument
+\cite[Lemmas 6.1--6.3]{al}. Take $\ell=2$, $d=2g$ and enlarge $S$
+by the places above $\ell$. List all Galois extensions of $K$ of
+degree at most $\ell^{2d^2}$ unramified outside this enlarged set.
+Effective Hermite--Minkowski gives the list. Include $K$ itself.
+For each extension enumerate primes outside the enlarged set until
+each conjugacy class is represented by a Frobenius. Chebotarev gives
+termination. Take the union of the selected primes for $T$.
+
+For two realizations let $D$ be the $\Z_\ell$-span of the simultaneous
+image of their Tate representations in $M_d(\Z_\ell)^2$. It is an
+algebra, free of rank at most $2d^2$. Reduction of the image in
+$(D/\ell D)^\times$ cuts out a Galois extension on the list by
+N\'eron--Ogg--Shafarevich. This reduction is continuous since the
+lattice and subspace topologies agree. It is important to reduce in
+$D$ itself, which could be unsaturated in the ambient matrix algebra.
+The Frobenius elements at $T$ and their conjugates span $D/\ell D$.
+Thus their lifts span $D$ by Nakayama. The difference of traces is a
+linear functional vanishing on the lifts, hence on $D$.
+Semisimplicity and Faltings' theorem give a $K$-isogeny.
+
+Enumerate the data of Section~\ref{desc} and filter for good reduction
+outside the original $S$ and the specified traces. The effective
+arithmetic needed here is given in \cite[Theorems 7.2 and 7.4]{al}.
+The promise ensures a match. Compute the rank of this representative
+over $L$ by Theorem~\ref{main}.
+
+For Galois $L/K$, let $\chi$ denote the desired character. For each
+cyclic subgroup $C$ compute the rank $r_C$ over $L^C$. Then
+\[
+ |C|r_C=\sum_{s\in C}\chi(s)
+       =\sum_{D\le C}\varphi(|D|)\chi(s_D),
+\]
+where $s_D$ generates $D$. The first equality follows by averaging
+since invariants commute with rationalization. For the second, the
+traces on generators are Galois conjugate and rational, hence equal.
+Recursion by increasing subgroup order gives $\chi$ everywhere.
+\end{proof}
+
+For elliptic curves the promise of realization can be removed. The
+effective Shafarevich theorem \cite{vk} gives a finite list up to
+isomorphism for good reduction outside $S$. Filter it by the given
+traces. Even for a shorter table this computes the finite set of
+possible ranks over each specified extension. An empty set certifies
+impossibility. The implementations of search in this paper assume
+realizability.
+
 \section{Rational right triangles}
 Write $\mathcal C(n)$, for $n\in\Z_{>0}$, for the existence of
 $a,b,c\in\Q_{>0}$ with $a^2+b^2=c^2$ and $ab=2n$. Let
@@ -1069,6 +1307,99 @@ one must evaluate at the odd part even if the original twist is even.
 For instance, for $n=22$, $s=3$, the coefficient at $11$ is $16i$,
 so the answer is no.
 
+\subsection{When the sine is rational as well}\label{sine}
+There is a particularly short torsion test in this case. Put
+$A=n(r-s)$, $B=n(r+s)$. The condition is that $AB$ is a square.
+
+\begin{proposition}\label{anglesine}
+For positive integers $A,B$ with $AB$ square, the curve
+$y^2=x(x-A)(x+B)$ has rational torsion outside its $2$-torsion
+if and only if $A$ and $A+B$ are both squares. Consequently in
+Theorem~\ref{angles-thm}, if $\sin\theta$ is rational, these two
+square tests together with the rank test suffice.
+\end{proposition}
+\begin{proof}
+The rational torsion contains the full group killed by two.
+By Mazur's theorem a larger group contains a point of order four
+or three. See also \cite[Theorem 4]{ss} for the explicit
+classification. For $P=(x,y)$ with $y\ne0$ the duplication formula
+is
+\[
+ x(2P)=\left(\frac{x^2+AB}{2y}\right)^2 .
+\]
+If $P$ has order four, this must equal $A$, the only positive
+abscissa of a point of order two. Hence $A$ is square.
+Clearing denominators gives $(x^2-2Ax-AB)^2=0$, so
+$(x-A)^2=A(A+B)$ and $A+B$ is square. Conversely if $A=u^2$ and
+$A+B=v^2$ with $u,v>0$, the point $(x,vx)$ with $x=u^2+uv$ doubles
+to $(A,0)$.
+
+For the exclusion of order three we give a direct calculation.
+If $2P=-P$, put $u=A/x$, $v=B/x$, $z=\sqrt{AB}/x\ne0$.
+The same duplication formula gives
+\[
+ (1+z^2)^2=4(1-u)(1+v),\qquad uv=z^2 .
+\]
+In particular $4(v-u)=z^4+6z^2-3$. Setting $s=4(u+v)/(1+z^2)^2$
+and using $(u+v)^2=(v-u)^2+4z^2$ gives
+$s^2(1+z^2)=z^2+9$. Thus $s\ne\pm1$ and
+\[
+ X=2(s-1)/(s+1),\qquad Y=Xz
+ \quad\Longrightarrow\quad Y^2=X(X-1)(X-4),\qquad Y\ne0 .
+\]
+Translation by $x=X-1$ gives the first of the curves
+\[
+ F_e\colon y^2=x(x^2+2ex-3),\qquad e=-1,+1 .
+\]
+
+We show that both have rank zero and that $F_{-1}$ has only its
+$2$-torsion. The second curve is the equilateral example above.
+
+For a nontorsion point the square class of $x$ is one of
+$1,-1,3,-3$. Negative valuations are even by the leading term, and
+positive valuations away from 3 are even by the constant term in
+the quadratic. Translation by $(0,0)$ replaces $x$ by $-3/x$.
+On $F_{-1}$ translate also by $(3,0)$, and on $F_{+1}$ by the
+order-four point $(3,6)$. Either translation multiplies the class
+by 3, since the three intersection abscissas of a line of nonzero
+intercept have product equal to the square of the intercept.
+Vertical and zero-intercept exceptions would imply torsion.
+Thus translation by torsion gives a point $(t,y')$ with $t=U^2\ne0$.
+
+Write $h=y'/U$, so $h^2=t^2+2et-3$. Set $w=2t+2e+2h$.
+Its product with $2t+2e-2h$ is 16 and
+$w^2-4ew+16=4tw$. With $W=w/4$,
+\[
+ W(W^2-eW+1)=(UW)^2 .
+\]
+In particular $W>0$. All valuations of $W$ are even by the same
+leading and constant term argument. Hence $w$ is a rational square.
+Either root $\xi$ of $\xi^2-(w-2e)\xi-3=0$ is rational and nonzero
+since the discriminant is $4tw$. The point $(\xi,\xi\sqrt w)$ on
+$F_e$ has doubled abscissa
+\[
+ \frac{(\xi^2+3)^2}{4w\xi^2}=\frac{w^2-4ew+16}{4w}=t .
+\]
+After a possible negation this gives a half. Multiplication by two
+is therefore surjective on the finitely generated free quotient,
+which must vanish.
+
+The discriminant of $F_{-1}$ is $2304$. Counting modulo 5 and 7 gives
+eight points at each prime, including infinity. Injectivity on
+prime-to-residue-characteristic torsion rules out all odd orders.
+Order four would require 3 to be a square by the duplication formula.
+This excludes $Y\ne0$ and finishes the proof.
+\end{proof}
+
+For example $r=25$, $s=7$, $n=2$ give $A=36$, $B=64$.
+The point $(96,960)$ doubles to $(36,0)$ and gives sides $10,10,12$.
+Conversely if $|v_2(A)-v_2(B)|\le2$ and $AB$ is square, the two
+square tests cannot both hold. Indeed if $A$ is square then so is
+$B$. For equal valuations their sum has odd valuation, and for
+valuations differing by two its odd part is $5$ modulo $8$. This
+includes the four angles of Corollary~\ref{four}. The Lean proof of
+this last range uses the valuation of the successive doubles directly.
+
 \section{From a rank to a basis}\label{gen}
 The passage from rank to generators is classical
 \cite[\S3.5]{cremona}, \cite[Proposition 1.5]{stein}.
@@ -1289,6 +1620,50 @@ until exit or repetition. The repository also describes faster tests
 by good reduction, and an optional index bound using the lattice
 method of \cite{siksek} and height corrections as in \cite{ms}.
 
+\subsection{A torsion algorithm with integer bounds}\label{torsionalg}
+Here is an alternative to the subdivision for $J$ that is convenient
+for formal verification. It also avoids factoring $\Delta$.
+Use the two quartics $F,G_1$ of Proposition~\ref{sixth} and solve
+for two pairs of binary cubics $U_i,V_i$ with
+\[
+ U_1 F+V_1G_1=\Delta X^7,\qquad
+ U_2 F+V_2G_1=\Delta Z^7 .
+\]
+The linear map on pairs of cubics over $\Q$ is injective since
+$F,G_1$ are coprime and have degree four. Both spaces have dimension
+eight. Thus rational solutions exist and are computable. In fact
+integral solutions are available. Write $a=b_2$, $b=b_4$, $c=b_6$,
+$e=b_8$ and list coefficients in descending powers of $X$. Take
+\begin{align*}
+ U_1&=(\Delta,4(abe-ac^2-ce),-ace+12b^2e-11bc^2,6bce-6c^3),\\
+ V_1&=(-abe+ac^2+ce,-ace+5b^2e-4bc^2,-ae^2+13bce-12c^3,6be^2-6c^2e),\\
+ U_2&=(0,-48,-8a,a^2-32b),\qquad V_2=(12,-a,-10b,ab-27c).
+\end{align*}
+Expansion using $4e=ac-b^2$ gives the identities.
+Let $J'$ be the larger of the sums of absolute coefficients of
+$U_i,V_i$ for $i=1,2$. For primitive $(X,Z)$ write
+$(F,G_1)=t(X',Z')$ with $(X',Z')$ primitive. The identities imply
+$t\mid\Delta$ since $\gcd(X^7,Z^7)=1$. Taking the larger left side
+in absolute value gives
+\[
+ |\Delta| H(P)^7\le |t| J' H(P)^3 H(2P).
+\]
+Thus $J'$ works for $J$.
+
+Start from $L=J'$ and replace $L$ five times by
+$\lfloor(J'L)^{1/4}\rfloor$. Any positive integer with cube at most
+$J'$ remains below or equal to every bound. For each
+$-L\le X\le L$ test $x=X/t^2$ for $1\le t\le\sqrt L$.
+Indeed if $v_p(x)=-d<0$, the integral long equation forces
+$v_p(y)<-d$, since otherwise every term on the left has valuation
+at least $-2d$ while the right has valuation $-3d$. It follows that
+$2v_p(y)=-3d$, so the reduced denominator is square. Solve the
+quadratic for $y$, add the origin and remove duplicates. Repeatedly
+delete points whose doubles are absent. Torsion points survive and
+after as many rounds as the initial list length every survivor has
+a repeated doubling iterate. This proves correctness using only
+finite integer and rational operations.
+
 \section{From rank to a decision for torsors}
 \begin{theorem}\label{torsors}
 Given $r$ and a projective torsor $Y/K$ under $A$ with its action,
@@ -1336,7 +1711,7 @@ This includes smooth plane cubics and smooth complete intersections
 of two quadrics in $\mathbf P^3$ of genus one. It gives no such
 assertion for unrestricted systems of quadrics.
 
-\section{Reproducible finite computations}
+\section{Reproducible finite computations}\label{experiments}
 \subsection{Point search}
 The program first scales the short model to integral $a,b$.
 A reduced abscissa has the form $n/d^2$ with $d>0$, since at a
@@ -1480,29 +1855,48 @@ two by (R), independently of the theta identities. No interval
 containing zero was used to infer vanishing.
 
 \subsection*{Scope of verification}
-The software constructs and checks rank and basis certificates
-over $\Q$. The algebraic stopping test takes finite Selmer orders
-as inputs. The local Lean proof of congruent-number decidability
-has (R) as its only mathematical premise. It verifies rational
-witness enumeration, the triangle--rank equivalence, uniform central
-approximations and the two-search argument. It also proves that
-the interpreter loop returns a Boolean with the prescribed truth
-value under the same premise. A separate proof gives
-Corollary~\ref{classes} from the lower inequality of (R). The signed
-counts and their computability are formalized separately from the
-analytic identity of Tunnell.
+The local Lean theorems use the precise statements of the external
+results as explicit hypotheses. For congruent numbers the only such
+premise is (R). The proof verifies triangle enumeration, the rank
+equivalence, the central approximations of Section~\ref{cm} and
+termination and correctness of an executable Boolean search. The
+lower inequality of (R) alone suffices for Corollary~\ref{classes}.
+The signed counts and their computability are formalized separately
+from Tunnell's analytic identity. There is earlier formal work on
+the torsion problem \cite{angdinata,cabrera,cabrera2} and on exact
+central-value tests via modular symbols \cite{moist}.
 
-For general rank, the local formalization proves the rational
-point and doubling algorithms, the computation of coefficients away
-from the discriminant, and the rank search using completed derivative
-intervals supplied as input. It also proves the Kummer cardinal
-identities and successive-order search for abelian varieties, given
-the finiteness and effective data specified in the statements.
-The complete rank algorithms are proved here on paper.
-These checks exclude the proofs of (R) and (F), the analytic identity
-of Tunnell and the Python programs.
+For rational rank the two hypotheses are (R) and the modularity
+statement in the pinned library. The conclusion is Turing
+computability of the rank on all long Weierstrass codes, with a
+fixed repair of singular inputs. The proof includes the quartic
+test, point classes, good Euler factors and convergence with
+computable errors for every incomplete moment. No conductor
+algorithm, numerical procedure or level bound is supplied as an
+extra hypothesis. The formal argument obtains a level dividing
+$144|\Delta_{\rm raw}|$ directly from the modularity data.
+The exponent restrictions $8,5,2$ at $2,3,p\ge5$ have classical
+precedents for rational newforms \cite{saito,martin}.
+The construction uses rectangular sums, without the acceleration
+of Section~\ref{trap}. It also gives computability and rational
+witnesses for Theorem~\ref{angles-thm}, using a primitive recursive
+torsion list as in Section~\ref{torsionalg}.
+
+For abelian varieties the formal statements verify the Kummer
+cardinalities and successive-order search given the indicated
+finiteness and effective data. The Python implementations, the
+general descent algorithms, the theta identities, the full assertion
+of Proposition~\ref{anglesine} and the upstream proofs of (R),
+modularity and (F) are outside this local verification.
 
 \begin{thebibliography}{99}
+\bibitem{agashe} A. Agashe and W. A. Stein,
+\href{https://wstein.org/papers/generating_hecke/generating_hecke.pdf}{\emph{Generating the Hecke algebra}}, version 1.0.
+
+\bibitem{al} L. Alp\"oge and B. Lawrence,
+\href{https://arxiv.org/abs/2408.11653}{\emph{Conditional algorithmic Mordell}},
+arXiv:2408.11653, 2024.
+
 \bibitem{angdinata} D. K. Angdinata,
 \href{https://github.com/CBirkbeck/LeanBridge/blob/22e0597445330824fbc4c9f4bc3b1d4fe80f2627/LeanBridge/ForMathlib/AlgebraicGeometry/EllipticCurve/CongruentNumber/Torsion.lean}
 {\emph{CongruentNumber/Torsion.lean}}, LeanBridge,
@@ -1512,6 +1906,19 @@ revision \texttt{22e05974}, 2026.
 \href{https://doi.org/10.1007/BF03167537}{\emph{Efficient verification
 of Tunnell's criterion}}, Japan J. Indust. Appl. Math. \textbf{24}
 (2007), 229--239.
+
+\bibitem{booker} A. R. Booker,
+\href{https://people.maths.bris.ac.uk/~maarb/public/papers/modularity.pdf}{\emph{Numerical tests of modularity}},
+J. Ramanujan Math. Soc. \textbf{20} (2005), 283--339.
+
+\bibitem{genustwo} A. R. Booker, J. Sijsling, A. V. Sutherland,
+J. Voight and D. Yasaki,
+\href{https://arxiv.org/abs/1602.03715}{\emph{A database of genus 2 curves over the rational numbers}},
+LMS J. Comput. Math. \textbf{19} (2016), 235--254.
+
+\bibitem{bradshaw} R. W. Bradshaw,
+\href{https://www.sagemath.org/files/thesis/bradshaw-thesis-2010.pdf}{\emph{Provable Computation of Motivic $L$-functions}},
+Ph.D. thesis, University of Washington, 2010.
 
 \bibitem{bcdt} C. Breuil, B. Conrad, F. Diamond and R. Taylor,
 \emph{On the modularity of elliptic curves over $\Q$: wild $3$-adic
@@ -1544,6 +1951,10 @@ Cambridge University Press, Cambridge, 1997.
 densities for Weierstrass models of elliptic curves}},
 arXiv:2003.08454.
 
+\bibitem{dok} T. Dokchitser,
+\href{https://arxiv.org/abs/math/0207280}{\emph{Computing special values of motivic $L$-functions}},
+Experiment. Math. \textbf{13} (2004), 137--149.
+
 \bibitem{fujiwara} M. Fujiwara, \emph{$\theta$-congruent numbers},
 in \emph{Number Theory} (Eger, 1996), de Gruyter, Berlin, 1998,
 235--241.
@@ -1558,6 +1969,10 @@ Computer Science 6197, Springer, 2010, 186--200.
 for variants of the congruent number problem}},
 preprint, September 2026, arXiv:2609.19085v2.
 
+\bibitem{martin} K. Martin,
+\href{https://arxiv.org/abs/2302.13127}{\emph{Local conductor bounds for modular abelian varieties}},
+Acta Arith. \textbf{212} (2024), 325--336.
+
 \bibitem{deicyde} J. McCarthy and contributors,
 \href{https://github.com/Deicyde/diophantine-z-q/tree/498e451f0c602c018d511593813d702197048412}
 {\texttt{Deicyde/diophantine-z-q}}, fork of E. Glazer's project,
@@ -1568,6 +1983,10 @@ Lean source, revision \texttt{498e451f}, in particular
 {\emph{Abelian varieties}}, revised online version of the article in
 \emph{Arithmetic Geometry}, G. Cornell and J. H. Silverman, eds.,
 Springer, 1986.
+
+\bibitem{moist} MoistGavin,
+\href{https://gist.github.com/MoistGavin/e0e33bd6d035b7b9fd16fd23e8fa3ad8/e9ef00135d66fe7fe5be40cbcd43b81727b33b28}{\emph{A verified central-value vanishing test for rational congruent-number curves}},
+Lean supplement 0012, GitHub Gist, revision \texttt{e9ef0013}, 2026.
 
 \bibitem{morley}
 \href{https://github.com/rmorleysmith/morley-smith-formal/blob/71ccaa7aa308fc83feff80771e4016456f814f77/tau-track/TauTrack/BirchStephensCongruent/Solution.lean}
@@ -1611,6 +2030,14 @@ for the Brauer--Manin obstruction for curves}}, Experiment. Math.
 \href{https://www.math.uwaterloo.ca/~mrubinst/elliptic_curves/records/rank_5.html}
 {\emph{Rank 5 record curves}}, electronic table, University of Waterloo.
 
+\bibitem{saito} H. Saito,
+\href{https://doi.org/10.1017/S0027763000019097}{\emph{On a decomposition of spaces of cusp forms and trace formula of Hecke operators}},
+Nagoya Math. J. \textbf{80} (1980), 129--165.
+
+\bibitem{ss} E. Selder and K. Spindler,
+\href{https://doi.org/10.3390/math3010002}{\emph{On $\theta$-congruent numbers, rational squares in arithmetic progressions, concordant forms and elliptic curves}},
+Mathematics \textbf{3} (2015), 2--15.
+
 \bibitem{siksek} S. Siksek,
 \href{https://doi.org/10.1216/rmjm/1181072159}{\emph{Infinite descent
 on elliptic curves}}, Rocky Mountain J. Math. \textbf{25} (1995),
@@ -1638,6 +2065,10 @@ notes, \S1.2.
 {\emph{Algorithms for the arithmetic of elliptic curves using Iwasawa
 theory}}, Math. Comp. \textbf{82} (2013), 1757--1792.
 
+\bibitem{sutherland} A. V. Sutherland,
+\href{https://ocw.mit.edu/courses/18-783-elliptic-curves-spring-2021/17d693389d2ad0a5e0627da111a08428_MIT18_783S21_Slides24.pdf}{\emph{Modular forms and $L$-functions}},
+MIT 18.783, lecture 24, Spring 2021.
+
 \bibitem{tate} J. Tate, \emph{Algorithm for determining the type of a
 singular fiber in an elliptic pencil}, in \emph{Modular Functions of
 One Variable IV}, Lecture Notes in Mathematics 476, Springer, 1975,
@@ -1652,5 +2083,13 @@ SIAM Rev. \textbf{56} (2014), 385--458.
 \href{https://doi.org/10.1007/BF01389327}{\emph{A classical Diophantine
 problem and modular forms of weight $3/2$}}, Invent. Math.
 \textbf{72} (1983), 323--334.
+\bibitem{vk} R. von K\"anel,
+\href{https://arxiv.org/abs/1310.6727}{\emph{An effective proof of the hyperelliptic Shafarevich conjecture}},
+arXiv:1310.6727, 2013.
+
+\bibitem{zywina} D. Zywina,
+\href{https://arxiv.org/abs/2001.07270}{\emph{Computing actions on cusp forms}},
+arXiv:2001.07270, 2020.
+
 \end{thebibliography}
 \end{document}
