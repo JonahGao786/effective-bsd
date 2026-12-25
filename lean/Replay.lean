@@ -21,7 +21,8 @@ def readTargets : IO (List Name) := do
       let n := (s.drop start.length).trimAscii.toString.toName
       if ts.contains n then throw <| IO.userError s!"Repeated audit target {n}"
       ts := n :: ts
-  let required := [`EffectiveBSD.Executable.solve_iff, `EffectiveBSD.Executable.solve_eq,
+  let required := [`EffectiveBSD.rational_sides_algorithm, `EffectiveBSD.rank_algorithm, `EffectiveBSD.computable_code_rank,
+    `EffectiveBSD.Executable.solve_iff, `EffectiveBSD.Executable.solve_eq,
     `EffectiveBSD.computable_congruent_of_criterion,
     `EffectiveBSD.computable_tunnellDecision, `EffectiveBSD.tunnellDecision_eq_true_of_mod8,
     `EffectiveBSD.Descent.computable_rank, `EffectiveBSD.Descent.Models.search_eq,

@@ -9,3 +9,8 @@ import EffectiveBSD.Kummer.PrimeSearch
 import EffectiveBSD.Kummer.RationalRank
 import EffectiveBSD.RationalPoints.PointChecks
 import Executable.Decide
+import EffectiveBSD.B3.Fricke
+import EffectiveBSD.GoodEuler.ExactInvariants
+import EffectiveBSD.RationalPoints.TorsionChecks
+import EffectiveBSD.Small.Angles
+import EffectiveBSD.Small.Semistable
