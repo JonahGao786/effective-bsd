@@ -1,6 +1,6 @@
 # What Lean proves
 
-The standalone project uses Lean 4.34.1 and [Mathlib d13f23b7](https://github.com/leanprover-community/mathlib4/tree/d13f23b723b8a846827a245b89c10fc7d3f11612). It uses the [pinned Family 386 modules](../verification/upstream/bundled.tsv) for statements, local reduction and finite Kummer theory. Comparator challenges, the upstream rank and Sha finiteness proofs, and new axioms are excluded.
+The standalone project uses Lean 4.34.1 and [Mathlib d13f23b7](https://github.com/leanprover-community/mathlib4/tree/d13f23b723b8a846827a245b89c10fc7d3f11612). It uses the [pinned Family 386 modules](../verification/upstream/bundled.tsv) for statements, local reduction, finite Kummer theory, modularity data and auxiliary results on Fourier expansions. Comparator challenges, the upstream rank and Sha finiteness proofs, and new axioms are excluded.
 
 ## Finite arithmetic
 
@@ -50,12 +50,16 @@ From the repository root, `python -B -m scripts.check_solver` compares the three
 
 [Stopping](EffectiveBSD/Stopping.lean) and [Search](EffectiveBSD/Search.lean) prove termination and computability under the numerical hypotheses of `Descent.Models`. [Kummer](EffectiveBSD/Kummer/Kummer.lean) identifies the orders from the actual abelian-variety Kummer maps. [PrimeSearch](EffectiveBSD/Kummer/PrimeSearch.lean) combines point classes with the successive orders. A computable choice of prime may vary with the model. See [the complete statement of the inputs and proof](../references/kummer.md).
 
-For rational elliptic curves the [rank specializations](EffectiveBSD/Kummer/RationalRank.lean) return `Computable codeRank`. The function agrees with the rank of the Mathlib point group on every nonsingular code. Singular codes are repaired using the model $y^2=x^3-x$.
+The main rational result [computable_code_rank](EffectiveBSD/Small/General.lean) uses exactly the pinned statements `BSD.MainStatement` and `OAI.NumberTheory.RankCircuits.XL.Modularity`. The [rank guide](../references/rank-lean.md) gives the map through [level divisibility](EffectiveBSD/Level/SharpAssembly.lean), [analytic correction](EffectiveBSD/GoodEuler/FiniteCorrection.lean), [Mellin order](EffectiveBSD/Mellin/GoodEuler.lean), [uniform moment approximation](EffectiveBSD/B3/Moments.lean) and [the final search](EffectiveBSD/Small/Rank.lean). It proves Mathlib `Computable`, an existence statement about an algorithm on codes.
+
+[Small.Angles](EffectiveBSD/Small/Angles.lean) uses the same two inputs to obtain a decision procedure and computable rational witnesses. The geometry and the [complete torsion algorithm](EffectiveBSD/RationalPoints/TorsionEnumeration.lean) are independent of the analytic premises. [ImShin](EffectiveBSD/Angles/ImShin.lean) proves the rank criterion for each of the four angles. [Wide](EffectiveBSD/Angles/Wide.lean) extends the elementary doubling argument to an infinite family. No theta series identity from the four-angle paper is used here.
+
+For rational elliptic curves the earlier [rank specializations](EffectiveBSD/Kummer/RationalRank.lean) return `Computable codeRank`. The function agrees with the rank of the Mathlib point group on every nonsingular code. Singular codes are repaired using the model $y^2=x^3-x$.
 
 * `computable_code_rank_of_windows` requires BSD and a uniform provider of valid completed derivative intervals. [AffineGeneration](EffectiveBSD/Kummer/AffineGeneration.lean) derives finite generation from the rank bound and Mathlib height descent. No height computation is needed in the point search.
 * `computable_code_rank_of_selmer` requires `SAV.MW`, `SAV.ShaFinite`, an additive comparison with the abelian-variety points and a uniform algorithm for dyadic Selmer orders. The formal Kummer exactness result supplies the finite cardinal identities. A proof of finiteness alone would not supply their computability.
 
-[Generation](EffectiveBSD/Generation.lean) proves the sumset argument for a set larger than half the quotient and the abstract descent using two height inequalities. The explicit quartic height estimates and the Python basis and regulator routines are outside the Lean proof.
+[Generation](EffectiveBSD/Generation.lean) proves the sumset argument for a set larger than half the quotient and the abstract descent using two height inequalities. [LongQuartics](EffectiveBSD/RationalPoints/LongQuartics.lean) and [TorsionHeight](EffectiveBSD/RationalPoints/TorsionHeight.lean) give the duplication bound used for torsion. The full height argument for a generating set, the basis and the regulator routines remain outside this formalization.
 
 ## Reproduction
 

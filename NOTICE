@@ -42,3 +42,12 @@ from lean/OAI at 25d68c071b4859f800ddbe07a3d51f37830104d2.
 The upstream lean/LICENSE is Apache-2.0. See verification/upstream
 for source hashes, provenance and the scope of checking.
 https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean
+
+lean/EffectiveBSD/GoodEuler/ModularLevel.lean adapts the argument of
+OpenAI's RankCircuits/XL/Classic/Completion.lean to retain the
+original level, under the same Apache-2.0 license.
+https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/RankCircuits/XL/Classic/Completion.lean
+
+The integrality argument for changes of Weierstrass model uses a
+monic identity also used by Mathlib in r_integral_of_u_integral.
+https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/AlgebraicGeometry/EllipticCurve/Reduction.lean

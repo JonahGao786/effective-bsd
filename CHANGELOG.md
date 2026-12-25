@@ -1,5 +1,12 @@
 # Release history
 
+## 0.5.0 · 2026-12-20
+
+* Uniform Lean computability of rational elliptic curve rank from the two pinned statements of rank equality and modularity. The proof supplies the level bound, Mellin integral estimates, moment computation, lower search and termination argument.
+* Primitive recursive enumeration of all rational torsion, a uniform rational-angle decision procedure and rational witnesses. The paper gives a separate auxiliary descent for rational sine and cosine.
+* Two implementations for recovering the conductor, sign and omitted Euler factors from good traces. A finite-table rank search includes certificates for conductors 11 and 37. The paper treats finite extensions and rational Galois characters.
+* Added references on prior central-value computations, local conductor bounds and effective trace determination. The verification and literature notes distinguish the project proofs from the announced inputs.
+
 ## 0.4.0 · 2026-12-20
 
 * A Lean theorem proving Turing decidability of the rational right triangle predicate from the pinned BSD rank statement. Analytic nonvanishing is semidecided uniformly using complex Gaussian sums. The proof requires no Tunnell identity.

@@ -9,7 +9,18 @@ python -B -m algorithms.fibers 0 0 0 -36 0 --height 20
 python -B -m algorithms.fibers 0 1 1 -2 0 --height 25
 ```
 
-There are 86 tests. The signed-box histograms count ordered triples in the original four forms. The series check multiplies a truncated product and a theta series using integers. The elliptic tests use independent point enumeration, a long-model tangent formula, models with rational 4-torsion and large coordinate changes. The descent tests generate finite group models with known ranks and prescribed primary factors. These tests exercise the stopping rule without making claims about Selmer orders of arithmetic examples.
+There are 98 tests. The signed-box histograms count ordered triples in the original four forms. The series check multiplies a truncated product and a theta series using integers. The elliptic tests use independent point enumeration, a long-model tangent formula, models with rational 4-torsion and large coordinate changes. The descent tests generate finite group models with known ranks and prescribed primary factors. These tests exercise the stopping rule without making claims about Selmer orders of arithmetic examples.
+
+## Missing local factors and rank from given traces
+
+```sh
+python -B -m algorithms.recovery --packed 0 -1 1 0 0
+python -B -m algorithms.recovery --omit 2 0 0 1 0 -7
+python -B -m algorithms.trace_rank --verify verification/examples/trace11.json --omit 11 -- -2 -1 1 -2 4 -2 0
+python -B -m algorithms.trace_rank --verify verification/examples/trace37.json
+```
+
+The [recovery tests](../tests/test_recovery.py) include the good-prime traces of the weight-two eta product at conductor 11 computed independently of a curve equation. Other cases cover an omitted prime of good reduction with trace zero, an additive prime, both signs and a nonminimal model. The [trace tests](../tests/test_trace_rank.py) cover two ranks and rejection of altered certificates. The last command reads the table from inside the certificate. Passing the table as in the preceding command binds the answer to separately supplied data. See the [recovery proof](../references/recovery.md) and [trace bound](../references/traces.md).
 
 ## Analytic rank
 
