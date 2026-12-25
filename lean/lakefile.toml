@@ -1,5 +1,5 @@
 name = "effectivebsd"
-version = "0.4.0"
+version = "0.5.0"
 defaultTargets = ["EffectiveBSD"]
 
 [leanOptions]
@@ -12,7 +12,7 @@ rev = "d13f23b723b8a846827a245b89c10fc7d3f11612"
 
 [[lean_lib]]
 name = "OAI"
-roots = ["OAI.NumberTheory.BSD.Statement", "OAI.NumberTheory.ShaAV.Selmer.Finite", "OAI.NumberTheory.RankCircuits.Analytic.HW.Reduction"]
+roots = ["OAI.NumberTheory.BSD.Statement", "OAI.NumberTheory.RankCircuits.Analytic.HW.Reduction", "OAI.NumberTheory.RankCircuits.XL.Modularity", "OAI.NumberTheory.ShaAV.Descent.Interfaces", "OAI.NumberTheory.ShaAV.Pow.Points", "OAI.NumberTheory.ShaAV.Selmer.Finite", "OAI.NumberTheory.Transcendence.MixedTate.Elliptic.MCurveGalois", "OAI.NumberTheory.Transcendence.MixedTate.Elliptic.WeightedProof", "OAI.NumberTheory.Transcendence.MixedTate.Modular.Series"]
 globs = ["OAI.+"]
 
 [[lean_lib]]
