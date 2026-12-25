@@ -15,7 +15,7 @@ from typing import NamedTuple
 
 from .analytic import Bound, _finish, _nat, _series, _small_after_shift
 from .enclosure import Grid, ZERO
-from .euler import _factor, _trace, discriminant
+from .euler import _check_prime, _factor, _trace, discriminant
 from .fibers import Curve
 from .numerals import decode, encode
 from .rank import NAMES, _adjoin, _encoded_point, _int, _lower, _model, _require
@@ -35,20 +35,29 @@ def integral_model(curve: Curve):
     return tuple(a.numerator * (u**w // a.denominator) for a, w in zip(coeffs, WEIGHTS))
 
 
-class Retained:
-    """The incomplete Euler product for a given rational long equation."""
+class GoodTraces:
+    """Coefficients from a promised trace oracle outside a finite set of primes.
 
-    def __init__(self, curve: Curve):
-        self.model = integral_model(curve)
-        self.delta = abs(discriminant(self.model))
-        if self.delta == 0:
-            raise ValueError("singular curve")
-        primes = tuple(_factor(self.delta))
-        self.omitted = tuple(p for p, _ in primes)
-        # Every dilation d has N*d dividing this integer.
-        self.scale_bound = prod(p**max(2, e) for p, e in primes)
-        self.growth = 144 * 3**len(primes) * self.scale_bound**3
+    The omitted set must contain all primes of bad reduction. The built-in
+    bound uses only this set. For a model use the Retained subclass below.
+    """
+
+    def __init__(self, omitted, prime_trace):
+        primes = tuple(omitted)
+        for p in primes:
+            _check_prime(p)
+        if len(set(primes)) != len(primes):
+            raise ValueError("omitted primes must be distinct")
+        self.omitted = tuple(sorted(primes))
+        self.radical = prod(primes)
+        self.common_level = self.radical**2 * (64 if 2 in primes else 1) * (27 if 3 in primes else 1)
+        self._set_scale(self.common_level)
+        self._prime_trace = prime_trace
         self._coeffs = [0, 1]
+
+    def _set_scale(self, q):
+        self.scale_bound = q
+        self.growth = 144 * 3**len(self.omitted) * q**3
 
     def coefficients(self, limit: int):
         """All b_n, 0 <= n <= limit, with b_0 = 0."""
@@ -62,10 +71,13 @@ class Retained:
                         divisor[n] = p
             c = self._coeffs
             for n in range(start, limit + 1):
-                if gcd(n, self.delta) != 1:
+                if gcd(n, self.radical) != 1:
                     c.append(0)
                 elif not divisor[n]:
-                    c.append(_trace(self.model, self.delta, n))
+                    trace = self._prime_trace(n)
+                    if type(trace) is not int or abs(trace) > n:
+                        raise ValueError("expected an integral good trace of absolute value at most p")
+                    c.append(trace)
                 else:
                     p = divisor[n]
                     q = n // p
@@ -73,7 +85,26 @@ class Retained:
         return self._coeffs[:limit+1]
 
 
+class Retained(GoodTraces):
+    """The incomplete Euler product for a rational long equation."""
+
+    def __init__(self, curve: Curve, *, omit=()):
+        self.model = integral_model(curve)
+        self.delta = abs(discriminant(self.model))
+        if self.delta == 0:
+            raise ValueError("singular curve")
+        extra = tuple(omit)
+        for p in extra:
+            _check_prime(p)
+        primes = {p for p, _ in _factor(self.delta)}.union(extra)
+        super().__init__(primes, lambda p: _trace(self.model, self.delta, p))
+        # Every dilation d has N*d dividing lcm(D, rad(S)^2).
+        r2 = self.radical**2
+        self._set_scale(self.delta // gcd(self.delta, r2) * r2)
+
+
 class Mesh(NamedTuple):
+
     q: int
     left: int
     right: int
